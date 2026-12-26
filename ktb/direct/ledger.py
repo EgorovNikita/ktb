@@ -4,7 +4,7 @@ import http.client
 import os
 import time
 
-from . import panel
+from . import context, panel
 from .panel import need, pack, sha
 from .profile import (
     COUNTERS,
@@ -145,9 +145,50 @@ def check_prefix(folder, slots):
         need(not (folder / "start.json").exists(), "missing setup history")
 
 
+def setup_revision(folder, spec, revision, raw):
+    prior = decode(raw)["revision"]
+    need(raw == open_plan(spec, prior), "different plan, source or settings")
+    if prior != revision:
+        # Only the pre-scoring transport check changed for the initial calibration.
+        need(
+            prior == {**revision, "head": "a41276f5cddf2e517245e0cd8397a10efcfb39ae"},
+            "unknown setup revision",
+        )
+        if not (folder / "scoring.json").exists():
+            need(
+                not (folder / "start.json").exists()
+                and {p.name for p in (folder / "ledger").iterdir()}
+                == {f"setup-{i}.{k}" for i in range(4) for k in ("request", "response")},
+                "only completed setup can cross revisions",
+            )
+    return prior
+
+
+def scoring_plan(folder, setup, revision, prior, trace):
+    check_calibration(setup, trace)
+    evidence = {
+        "scored_revision": revision,
+        "setup_revision": prior,
+        "transport": "llama.cpp lengths, timing and truncation flags",
+        "setup_trace": trace,
+        "setup_sha256": sha(pack(setup)),
+    }
+    if prior != revision:
+        root = folder.parent / "local" / folder.name
+        first = sorted(root.glob("server-*.log"))[0].read_bytes()
+        need(
+            len(list(context.timings(first.decode(errors="replace")))) == 4, "setup must precede scoring"
+        )
+        evidence["setup_log_sha256"] = digest(first)
+    return blob(evidence)
+
+
 def capture(folder, spec, client, revision, guard, *, preload):
     folder.mkdir(exist_ok=True, parents=True)
-    freeze(folder / "plan.json", open_plan(spec, revision))
+    plan_path = folder / "plan.json"
+    if not plan_path.exists():
+        write(plan_path, open_plan(spec, revision))
+    prior = setup_revision(folder, spec, revision, plan_path.read_bytes())
     if not (folder / "load.json").exists():
         write(folder / "load.json", blob(preload))
     slots = folder / "ledger"
@@ -158,7 +199,8 @@ def capture(folder, spec, client, revision, guard, *, preload):
     for name, message in tasks():
         scored = name.startswith("slot")
         if name == "slot-000":
-            check_calibration(setup)
+            proof = scoring_plan(folder, setup, revision, prior, context.records(folder)[:4])
+            freeze(folder / "scoring.json", proof)
             need(len(calibration()[-1].encode()) >= panel.plan()["max_bytes"], "short calibration")
             clock = folder / "start.json"
             if not clock.exists():
@@ -201,7 +243,7 @@ def replay(folder, model, revision):
     """Read each slot once. Rebuild requests from the public generator, never stored labels."""
     raw = (folder / "plan.json").read_bytes()
     spec = profile(model, decode(raw)["profile"]["inventory"])
-    need(raw == open_plan(spec, revision), "different plan, source or settings")
+    prior = setup_revision(folder, spec, revision, raw)
     slots = folder / "ledger"
     inventory = {name + "." + suffix for name, _ in tasks() for suffix in ("request", "response")}
     need(
@@ -281,6 +323,14 @@ def replay(folder, model, revision):
                 **answer["counters"],
             }
         )
+    trace = context.records(folder)
+    proof = scoring_plan(folder, setup, revision, prior, trace[:4])
+    need((folder / "scoring.json").read_bytes() == proof, "setup or scored revision changed")
+    inputs["scoring.json"] = digest(proof)
+    processed = context.correlate(setup + results, trace)
+    inputs["engine_timing_sha256"] = sha(pack(trace))
+    for row, count in zip(results, processed[4:], strict=True):
+        row["processed_tokens"] = count
     need(len(placements) == 1, "changing device profile")
     need(sum(r["elapsed_ns"] for r in results) <= times[1] - times[0], "inconsistent elapsed times")
     info = {
@@ -288,7 +338,8 @@ def replay(folder, model, revision):
         "model_sha256": MODELS[model],
         "fingerprint": export[0]["fingerprint"],
         "placement": placements.pop(),
-        "prompt_basis": check_calibration(setup),
+        "prompt_basis": check_calibration(setup, trace[:4]),
+        "setup_revision": prior,
         "cold_scored_ordinals": [r["ordinal"] for r in results if r["cold"]],
         "cold_load_ns": load["elapsed_ns"],
         "warmup_load_ns": setup[0]["load_duration"],
@@ -334,7 +385,7 @@ def verify(folder, model, revision=None):
         need((folder / name).read_bytes() == expected, f"{name} differs from replay")
     need(
         {p.name for p in folder.iterdir()}
-        == set(outputs) | {"plan.json", "ledger", "start.json", "end.json", "load.json"},
+        == set(outputs) | {"plan.json", "ledger", "start.json", "end.json", "load.json", "scoring.json"},
         "capture inventory",
     )
     return summary

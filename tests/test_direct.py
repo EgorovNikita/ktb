@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from unittest.mock import patch
 
-from ktb.direct import cli, ledger, panel, profile, runtime, score
+from ktb.direct import cli, context, ledger, panel, profile, runtime, score
 from ktb.direct.cli import main
 
 MODEL = next(iter(profile.MODELS))
@@ -150,6 +150,30 @@ class Panel(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "prefix evidence"):
             profile.check_calibration([row] * 4)
 
+    def test_log_corroboration_requires_full_evaluation(self):
+        text = """slot | task 5 | new prompt, n_ctx_slot = 8192, n_keep = 4, task.n_tokens = 6000
+slot | task 5 | prompt eval time = 3.50 ms / 6000 tokens
+slot | task 5 | eval time = 50.00 ms / 20 tokens
+slot | task 5 | stop processing: n_tokens = 6020, truncated = 0
+"""
+        (first,) = context.timings(text)
+        second = {**first, "prompt": 10}
+        row = {
+            "content": ABSTAIN,
+            "eval_count": 20,
+            "prompt_eval_count": 6000,
+            "finish": "stop",
+            "prompt_eval_duration": 3500000,
+            "eval_duration": 50000000,
+        }
+        self.assertEqual(profile.check_calibration([row] * 4, [first] * 3 + [second]), "full")
+        self.assertEqual(profile.calibration_evidence([row] * 4), [False] * 4)
+        for key in ("length", "output", "prompt", "output_ns"):
+            with self.assertRaises(ValueError):
+                profile.check_calibration([row] * 4, [first] * 2 + [{**first, key: 1}, second])
+        with self.assertRaisesRegex(ValueError, "truncation"):
+            list(context.timings(text.replace("truncated = 0", "truncated = 1")))
+
     def test_no_live_by_default(self):
         with (
             redirect_stderr(io.StringIO()),
@@ -171,6 +195,17 @@ class LocalServer(unittest.TestCase):
         self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)
         threading.Thread(target=server.serve_forever, daemon=True).start()
+
+        # Deterministic engine-side accounting for the fake HTTP server.
+        def trace(_):
+            return [
+                {"length": 5100, "prompt": 5100, "output": 30, "prompt_ns": 400, "output_ns": 500}
+                for _ in server.calls
+            ]
+
+        engine = patch("ktb.direct.context.records", side_effect=trace)
+        engine.start()
+        self.addCleanup(engine.stop)
         self.client = runtime.Local(server.server_port, MODEL)
 
     def capture(self, guard=lambda: None):

@@ -31,6 +31,7 @@ def cell(rows, full):
     for key in (
         "message_bytes",
         "request_bytes",
+        "processed_tokens",
         "input_tokens",
         "output_tokens",
         "prompt_eval_duration",
@@ -48,6 +49,7 @@ def cell(rows, full):
     result.update(
         median_ms=round(median(ms), 2),
         p95_ms=round(ms[(95 * len(ms) - 1) // 100], 2),
+        uncached_tps=ratio(10**9 * result["processed_tokens"], result["prompt_eval_duration"]),
         prompt_tps=ratio(10**9 * result["input_tokens"], result["prompt_eval_duration"]),
         generation_tps=ratio(10**9 * result["output_tokens"], result["eval_duration"]),
     )
@@ -136,11 +138,11 @@ def markdown(summary):
         )
     lines += [
         "",
-        "Cell | Calls | Body B | Request B | Input | Output | Total | Per 1k input | Per 1k total | Per 1k B | Median ms | p95 ms | Prompt t/s | Output t/s",
-        "---|---|---|---|---|---|---|---|---|---|---|---|---|---",
+        "Cell | Calls | Body B | Request B | Input | Output | Total | Per 1k input | Per 1k total | Per 1k B | Median ms | p95 ms | Full t/s | Uncached t/s | Output t/s",
+        "---|---|---|---|---|---|---|---|---|---|---|---|---|---|---",
     ]
     for label, s in entries:
-        keys = "calls message_bytes request_bytes input_tokens output_tokens total_tokens per_1000_input_tokens per_1000_total_tokens per_1000_message_bytes median_ms p95_ms prompt_tps generation_tps"
+        keys = "calls message_bytes request_bytes input_tokens output_tokens total_tokens per_1000_input_tokens per_1000_total_tokens per_1000_message_bytes median_ms p95_ms prompt_tps uncached_tps generation_tps"
         lines.append(
             " | ".join([label] + [str(s[k]) if s[k] is not None else "n/a" for k in keys.split()])
         )

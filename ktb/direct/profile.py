@@ -117,7 +117,7 @@ def calibration():
     return [first, second, long + "End 1", long + "End 2"]
 
 
-def check_calibration(rows):
+def check_calibration(rows, trace=None):
     need(len(rows) == 4, "incomplete calibration")
     for row in rows:
         need(row["finish"] == "stop" and row["eval_count"] < 384, "setup truncation or refusal")
@@ -134,7 +134,13 @@ def check_calibration(rows):
         )
     a, b = [row["prompt_eval_count"] for row in rows[-2:]]
     need(3000 < a < 8192 - 384 and b < 8192 - 384, "long context probe outside safe range")
-    need(all(calibration_evidence(rows)[-2:]), "long input prefix evidence missing")
+    if trace is None:
+        need(all(calibration_evidence(rows)[-2:]), "long input prefix evidence missing")
+    else:
+        from .context import correlate
+
+        correlate(rows, trace)
+
     # Same tokenizer and template, identical prefix except final digit. Cached-only
     # counters cannot establish density on subsequent prompts.
     return "full" if a == b else "backend_only"
