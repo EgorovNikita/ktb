@@ -1,67 +1,76 @@
-# Knowledge Transfer Benchmark · 0.7.0
+# Knowledge Transfer Benchmark
 
-KTB measures whether a reader can recover typed answers **and the evidence behind them** after a history passes through a transport. All shipped examples are synthetic. [KTB-006/1](REPRESENT.md) compares representations separately from the accepted [KTB-005/2 score](GENERALIZE.md).
+**Can a system still explain a decision after its history has been compressed, transferred, and read under a different access policy?**
 
-[KTB-007/1](DIRECT.md) tests direct local reading with one fresh message per request. Read the [paired model results](DIRECT_RESULTS.md). Planning, verification and tests run offline. Only the explicit live command can submit prompts.
+KTB is a collection of reproducible experiments with synthetic histories. A sender encodes a history. A reader receives it and answers questions. The evaluator checks the typed answer, the exact supporting events and sources, and how much information survived the transfer.
 
-[KTB-008/1](NECESSITY.md) checks which single changes force a different action or proof. Generate and verify paired histories offline with a deterministic message-only reader.
+[Run an experiment](#reproduce-the-comparison) · [Study a counterexample](SUFFICIENCY.md#distinguishing-examples) · [Inspect the model pilot](DIRECT_RESULTS.md) · [Cite KTB](CITATION.cff)
 
-[KTB-009/1](SUFFICIENCY.md) measures which facts a receiver needs to answer a family of questions. Compare release evidence, decision memory and exact recovery over 320 synthetic histories.
+## A result you can reproduce
 
-[KTB-010/1](TRANSFER.md) varies effective dates, registration dates and local access independently. Generate new synthetic chains, compare paid dictionaries and inspect a collision for each loss.
+A team records an earlier decision in March. Suppose you replace its exact registration date with a single bit saying whether it was recorded by March 10. How much does that cost in accuracy?
 
-Read the [measured results](RESULTS.md) for the pilot reconciliation, control failures and transfer comparison.
+- **Ask about March 10 alone.** The bit suffices for decision memory on all 320 histories.
+- **Add March 11.** At most 240 of 320 histories can now get both answers right. The bit merges histories that require different answers.
+- **Ask for the release decision and its evidence.** All 320 remain answerable in this design, even if the registration date of the first decision is removed.
+
+The [finite experiment](SUFFICIENCY.md#measured-results) counts a history as correct only when its whole answer vector matches. The ceiling follows from groups of identical messages. It applies to this equally weighted design. To see the effect of a second time axis and changing permissions, try [the transfer experiment](TRANSFER.md).
+
+In a [separate pilot with two local models](DIRECT_RESULTS.md), positional JSON used about 37% fewer input tokens with the original keys. Both readers produced fewer fully supported answers. Report input size and supported answers together.
 
 ## Reproduce the comparison
 
-Run from the root of a clean Git clone. The tested environment is CPython 3.12.6 x64 and Node 24.15.0. Use a virtual environment outside the checkout. Install dependencies once, then run offline. Use fresh sibling output directories or ignored directories under `runs/`. Keep other output and edits outside the checkout between the two runs so their Git status agrees.
+Use a clean checkout, CPython 3.12 and Node.js with npm. The example uses a POSIX shell and a fresh virtual environment. On Windows, activate an equivalent Python 3.12 environment first. Dependency installation needs package access. These experiments run locally without model credentials.
 
 ```sh
+git clone https://github.com/EgorovNikita/ktb.git
+cd ktb
+python3.12 -m venv ../ktb-env
+. ../ktb-env/bin/activate
 python -m pip install --only-binary=:all: --require-hashes -r requirements-ktb002.txt
 python -m pip install --only-binary=:all: msgpack==1.2.4
 npm ci --ignore-scripts --no-audit --no-fund
-python -m ktb represent --mode public --seed 416005 --out ../comparison
-python -m ktb verify-representation --out ../comparison
-python -m ktb represent --mode public --seed 416006 --out ../transfer
-python -m ktb verify-representation --out ../transfer
-python review/transfer_006.py ../comparison ../transfer
+python -B -m ktb.sufficiency run ../ktb-study
+python -B -m ktb.sufficiency verify ../ktb-study
 ```
 
-Open `summary.md` for selected readings, `metrics.csv` for all profiles, `contrasts.csv` for matched costs and `pairs.csv` for subgroup outcomes. The JSON summary includes the frontiers and the primary run's two diagnostics. Verification regenerates every packet from the same revision and dependencies. Keep both runs separate. Software decoding and symbolic readers supply the observed answers. KTB-006 contains no direct model observations.
+Open `../ktb-study/summary.json`. Compare the `cut10` and `full` projections. Use a fresh output directory for each run. Record `git rev-parse HEAD`, the question family, access policy, encoding and tokenizer with any result.
 
-## Check the release and baseline
+## Try a change in permissions
 
-```sh
-python check_release.py
-python -m unittest -q
-python controls/005/KTB_004_review/test_ktb_004_review.py
-python controls/005/review/test_ktb_005_review.py
-python controls/005/controls/check_scope.py
-python controls/005/controls/check_queries.py
-python review/verify_witnesses.py
-python tests/check_public_witness.py --self-test
-python review/fixtures.py ../public-controls
-python tests/check_public_witness.py ../public-controls/context-005/public_witness.json
-python review/recount_005.py ../public-controls/public-005
-python review/check_panel.py ../public-controls/public-005 --mode public
-python -m ktb generalize --mode public --seed 416005 --out ../fresh-public
-python review/check_panel.py ../fresh-public --current --mode public
-python -m ktb generalize --mode audit --seed 261208 --out ../simulation
-python review/check_panel.py ../simulation --current --mode audit
+A receiver can reuse a message. The application supplies a new local access decision for each read. Run this Python snippet in the same environment from the repository root.
+
+```python
+from ktb.transfer import design, wire
+
+history = design.cases(34, 1)[1]["history"]
+packet = wire.encode(history, "positional", "full", "short")
+receiver = wire.Receiver(packet)
+for access in ("open", "O2", "open"):
+    row = design.question(10, 10, access)
+    result = receiver.read(row["query"], design.policy(history, row))
+    print(result["memory"]["trace"]["issue"])
 ```
 
-Use all dependencies for acceptance. Any skipped SDK tests leave that gate open. [Source provenance](PROVENANCE.md) identifies the original release. The Git release checker scans tracked files, verifies decompressed public fixtures, and checks the four archived panels. The immutable archive checker accepts the original release ZIP as its argument. No private data is required. The earlier isolated attempt is consumed. No additional isolated execution is part of this procedure.
+Expect `None`, `denied`, `None`. The middle read hides the decisive observation. The receiver must avoid promoting an older observation to take its place. These fixtures assume a trusted receiver allowed to hold the full history.
 
-## Earlier public commands
+## For researchers
 
-```sh
-python review/balanced_005.py --seed 416005 --out ../balanced
-python -m ktb.mixed --seed 416005 --out ../mixed
-python -m ktb verify --suite acceptance --seed 416 --out ../verify
-python -m ktb compare --suite acceptance --seed 416 --out ../compare
-python run_lumen.py ../lumen
-python -m ktb study --suite acceptance --challenge challenge --seed 416 --out ../study
-python -m ktb.replay --repeat ../study/report.json --out ../repeat
-```
+- [Representations](REPRESENT.md) measures bytes and tokens at explicit message boundaries. [Direct reading](DIRECT.md) describes the separate model protocol.
+- [Necessity](NECESSITY.md) changes one fact at a time. [Sufficiency](SUFFICIENCY.md) asks which questions are still answerable from identical messages.
+- [Transfer](TRANSFER.md) varies effective dates, registration dates and local access. Start with the small offline run, then use fresh seeds for evaluation.
+- [Baseline results](RESULTS.md), [generalization](GENERALIZE.md) and [provenance](PROVENANCE.md) document earlier controls. The package version and experiment identifiers evolve separately.
 
-The [mapping](ktb/MAPPING.md) and [study](ktb/STUDY.md) describe the exchange profiles. The strict OMP return manifest still lacks the required file list. Diagnostic recovery alone cannot establish strict interoperability.
+## For developers
+
+Start with a [synthetic history](ktb/sufficiency/depot.json) and a [reader](ktb/transfer/reader.py). Define what your application must preserve before comparing encodings. For a release gate, require exact citations. For archival use, compare the reconstructed history including types. For a model, count the final text it receives as well as the transmitted bytes.
+
+The [mapping guide](ktb/MAPPING.md) explains the exchange profiles and limits. [Personal Intelligence Memory](https://github.com/EgorovNikita/pim) provides a standalone decision-history reader. [Agent Communication Benchmark](https://github.com/EgorovNikita/acb) studies when agents need to exchange information.
+
+For the repository checks, run `python check_release.py` and `python -m unittest -q`. The [verification workflow](.github/workflows/sufficiency.yml) includes intentionally corrupted evidence. The [historical reproduction commands](REPRODUCING.md) cover the original comparisons and controls.
+
+## Author, citation and license
+
+Created by [Nikita Egorov](https://github.com/EgorovNikita). If you use KTB in research, cite **Nikita Egorov, *Knowledge Transfer Benchmark*** and include the commit you studied and the experiment identifier. The [citation file](CITATION.cff) provides machine-readable metadata.
+
+Copyright 2026 Nikita Egorov. Original project materials are licensed under [Apache-2.0](LICENSE). Third-party materials and dependencies retain their respective licenses and notices.
