@@ -36,6 +36,35 @@ python -B -m ktb.sufficiency verify ../ktb-study
 
 Open `../ktb-study/summary.json`. Compare the `cut10` and `full` projections. Use a fresh output directory for each run. Record `git rev-parse HEAD`, the question family, access policy, encoding and tokenizer with any result.
 
+## Can you drop the time of a revocation?
+
+A version exception is withdrawn on day 5 and the report arrives on day
+7. A review of day 6 can change from `allow` to `block` when the report
+arrives. Hiding that report must yield `denied` with no citations.
+
+Run the [dependency study](COMPATIBILITY.md) from a checkout with Python
+3.12. This study needs only the standard library. Use new paths.
+
+```sh
+python -B -m ktb.compat plan ../design.json --seed 211 --question-seed 613 --blocks 16
+python -B -m ktb.compat run ../design.json ../compat-study
+python -B -m ktb.compat verify ../design.json ../compat-study
+python -I -B controls/recount_compat.py ../compat-study
+```
+
+On these 16 synthetic blocks, every representation answers the six
+familiar probes for **128/128** histories. Move the probes between the
+early and late dates and the full representation still gets **128/128**.
+Without the revocation's registration date at most **96/128** exact
+vectors remain recoverable. Keeping only the final revocation state
+lowers that ceiling to **80/128**. Each vector includes all six decisions
+and their complete citations. The variants within a block are related.
+
+To integrate the reader, call `ktb.compat.decide(history, query)` inside a
+trusted application with a fresh local policy. For a separate answer
+process, use [the scoped packet interface](COMPATIBILITY.md#using-a-reader).
+The output includes per-question scores, byte costs and collision pairs.
+
 ## Try a change in permissions
 
 A receiver can reuse a message. The application supplies a new local access decision for each read. Run this Python snippet in the same environment from the repository root.

@@ -1,7 +1,7 @@
 name: Verify KTB
 on:
   push:
-    branches: [ktb-009, ktb-010, main]
+    branches: [ktb-009, ktb-010, ktb-011, main]
   pull_request:
     branches: [main]
 permissions:
@@ -68,3 +68,26 @@ jobs:
           PY
           if python -B -m ktb.transfer verify "$out" 2>"$RUNNER_TEMP/rejection-010"; then exit 1; fi
           grep -F 'changed trials-0.jsonl' "$RUNNER_TEMP/rejection-010"
+      - name: Check dependency profiles and independently recount exact vectors
+        run: |
+          plan="$RUNNER_TEMP/compatibility.json"
+          out="$RUNNER_TEMP/compatibility"
+          python -B -m ktb.compat plan "$plan" --seed 211 --question-seed 613 --blocks 1
+          python -B -m ktb.compat run "$plan" "$out"
+          python -B -m ktb.compat verify "$plan" "$out"
+          python -I -B controls/recount_compat.py "$out"
+          python -B - "$out" <<'PY'
+          import json, pathlib, sys
+          from ktb.compat.schema import line
+          from ktb.compat.study import manifest
+          root = pathlib.Path(sys.argv[1])
+          data = root / "trials.jsonl"
+          items = data.read_bytes().splitlines(keepends=True)
+          trial = json.loads(items[0])
+          trial["answers"]["familiar"][0]["sources"][0] = "forged"
+          items[0] = line(trial)
+          data.write_bytes(b"".join(items))
+          (root / "manifest.json").write_bytes(manifest(root))
+          PY
+          if python -B -m ktb.compat verify "$plan" "$out" 2>"$RUNNER_TEMP/rejection-011"; then exit 1; fi
+          grep -F 'changed trials.jsonl' "$RUNNER_TEMP/rejection-011"
