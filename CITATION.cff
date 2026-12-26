@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this project and include the exact revision used."
+title: "Knowledge Transfer Benchmark"
+authors:
+  - family-names: "Egorov"
+    given-names: "Nikita"
+    website: "https://github.com/EgorovNikita"
+repository-code: "https://github.com/EgorovNikita/ktb"
+license: Apache-2.0
+abstract: "Reproducible experiments on the preservation of decisions, typed answers and evidence across history representations."
