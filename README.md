@@ -8,6 +8,8 @@ KTB measures whether a reader can recover typed answers **and the evidence behin
 
 [KTB-009/1](SUFFICIENCY.md) measures which facts a receiver needs to answer a family of questions. Compare release evidence, decision memory and exact recovery over 320 synthetic histories.
 
+[KTB-010/1](TRANSFER.md) varies effective dates, registration dates and local access independently. Generate new synthetic chains, compare paid dictionaries and inspect a collision for each loss.
+
 Read the [measured results](RESULTS.md) for the pilot reconciliation, control failures and transfer comparison.
 
 ## Reproduce the comparison

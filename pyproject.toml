@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "knowledge-transfer-benchmark"
 version = "0.7.0"
-description = "KTB-007 local transfer benchmark"
+description = "Knowledge Transfer Benchmark with offline transfer experiments through KTB-010"
 requires-python = ">=3.11"
 dependencies = []
 
 [tool.setuptools]
-packages = ["ktb", "ktb.represent", "ktb.direct", "ktb.necessity", "ktb.sufficiency", "review"]
+packages = ["ktb", "ktb.represent", "ktb.direct", "ktb.necessity", "ktb.sufficiency", "ktb.transfer", "review"]
 
 [project.optional-dependencies]
 represent = ["msgpack==1.2.4", "portable-memory==0.5.0"]

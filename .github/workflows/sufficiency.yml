@@ -1,7 +1,7 @@
 name: Verify KTB
 on:
   push:
-    branches: [ktb-009, main]
+    branches: [ktb-009, ktb-010, main]
   pull_request:
     branches: [main]
 permissions:
@@ -44,3 +44,27 @@ jobs:
           PY
           if python -B -m ktb.sufficiency verify "$out" 2>"$RUNNER_TEMP/rejection"; then exit 1; fi
           grep -F 'changed summary.json' "$RUNNER_TEMP/rejection"
+      - name: Replay KTB-010 and reject altered evidence with fresh hashes
+        run: |
+          src="$RUNNER_TEMP/design"
+          out="$RUNNER_TEMP/transfer"
+          python -B -m ktb.transfer generate "$src" --seed 91 --question-seed 26 --groups 1 --smoke
+          python -B -m ktb.transfer run "$src" "$out"
+          python -B -m ktb.transfer verify "$out"
+          python - "$out" <<'PY'
+          import hashlib, json, pathlib, sys
+          from ktb.transfer.experiment import line
+          root = pathlib.Path(sys.argv[1])
+          path = root / "trials-0.jsonl"
+          rows = list(map(json.loads, path.read_bytes().splitlines()))
+          reply = rows[0]["raw"]["10@10/open"]["memory"]
+          assert reply["evidence_source"] is not None
+          reply["evidence_source"] = "changed"
+          path.write_bytes(b"".join(map(line, rows)))
+          seal = root / "complete.json"
+          hashes = json.loads(seal.read_bytes())
+          hashes[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+          seal.write_bytes(line(hashes))
+          PY
+          if python -B -m ktb.transfer verify "$out" 2>"$RUNNER_TEMP/rejection-010"; then exit 1; fi
+          grep -F 'changed trials-0.jsonl' "$RUNNER_TEMP/rejection-010"
