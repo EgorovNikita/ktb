@@ -135,7 +135,7 @@ def compare(rows, raw):
         need(dump(got) == dump(r), f"packet {i} {r['panel']}/{r['codec']} differs from replay")
 
 
-def verify(out):
+def snapshot(out):
     need(
         {p.name for p in out.iterdir()} == FILES | {"complete.json"}
         and all(p.is_file() and not p.is_symlink() for p in out.iterdir()),
@@ -144,11 +144,20 @@ def verify(out):
     raw = {name: (out / name).read_bytes() for name in FILES}
     need(receipt(raw) == (out / "complete.json").read_bytes(), "completion receipt")
     seed = json.loads(raw["plan.json"], object_pairs_hook=strict)["seed"]
-    need(seed in (416005, 416006), "unknown seed")
+    need(type(seed) is int and seed in (416005, 416006), "unknown seed")
     spec = plan(seed, out)
     need(dump(spec) == raw["plan.json"], "different revision, environment or protocol")
-    rows = list(rebuild(seed))
+    return spec, raw
+
+
+def verified_snapshot(spec, raw):
+    rows = list(rebuild(spec["seed"]))
     compare(rows, raw["rows.jsonl"])
     expected = exports(spec, rows, recount(rows))
     for name in sorted(FILES):
         need(raw[name] == expected[name], f"{name}: mismatch against source recount")
+    return json.loads(expected["summary.json"])["panels"]
+
+
+def verify(out):
+    return verified_snapshot(*snapshot(out))

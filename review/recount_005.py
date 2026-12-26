@@ -1,4 +1,4 @@
-"""Standalone recount of the public record. No KTB imports or stored score flags."""
+"""Standalone recount of the public record. Independent projections and scoring with fixed implementation replay."""
 
 import json
 import sys
@@ -124,10 +124,59 @@ def projections(frame, series, axis):
     return result
 
 
-def audit(root):
+# Reviewed observation bytes include replies. Check reader identity first for diagnostics.
+REFERENCES = {
+    416005: "f7b15b4b635f6741e6ef7f2392e3837bd994db28e4706566cceb5f165f5a5ef7",
+    416006: "1eb37ad3f88c3f41734b5cc26f25196c61f31597b971e7ab90b69cb58510e700",
+}
+
+
+def population(seed):
+    """Regenerate every public series without invoking the report writer or scoring."""
+    import random
+
+    from ktb import contrasts_005, generalize, invariance
+
+    rng = random.Random(seed)
+    primary = generalize.generate(rng, True, {})
+    series = dict(generalize.pilot(), development=primary, fields=contrasts_005.series(rng))
+    series.update(invariance.series(primary, rng))
+    for name, pairs in series.items():
+        for pair in pairs:
+            yield {
+                "series": name,
+                "axis": pair.case["axis"],
+                "status": pair.case["group"],
+                "split": pair.split,
+                "features": pair.features,
+                "witness": pair.witness,
+                "packet": pair.packet,
+                "required": pair.proofs,
+                "sha256": pair.digests,
+                "inputs": [{p: json.loads(w) for p, w in lane.items()} for lane in pair.inputs],
+            }
+
+
+def bind_seed(seed, rows, identity):
+    if type(seed) is not int:
+        raise ValueError("invalid public seed type")
+    if seed in REFERENCES:
+        if identity != REFERENCES[seed]:
+            raise ValueError(f"public population differs from reviewed seed {seed}")
+    else:
+        for index, (row, expected) in enumerate(zip(rows, population(seed), strict=True)):
+            actual = {k: v for k, v in row.items() if k != "observations"}
+            if pack(actual) != pack(expected):
+                raise ValueError(f"public population differs from seed {seed} at observation {index}")
+
+
+def audit(root, *, report=None):
+    from ktb.generalize import local
+
     blob = (root / "observations.json").read_bytes()
     rows = json.loads(blob, object_pairs_hook=strict)
-    report = json.loads((root / "report.json").read_bytes(), object_pairs_hook=strict)
+    if report is None:
+        report = json.loads((root / "report.json").read_bytes(), object_pairs_hook=strict)
     plan = json.loads((root / "plan.json").read_bytes(), object_pairs_hook=strict)
     require(report["mode"] == "public" and report["status"] == "PASS" and plan == report["plan"])
     require(digest(plan) == report["plan_sha256"] and plan["protocol"] == "KTB-005/2")
@@ -148,7 +197,7 @@ def audit(root):
         }
     )
     probes = defaultdict(list)
-    for row in rows:
+    for index, row in enumerate(rows):
         require(
             set(row)
             == set(
@@ -191,7 +240,12 @@ def audit(root):
             for i, lane in enumerate((a, b)):
                 response = row["observations"][policy][i]["response"]
                 key = (policy, pack(lane[policy]))
-                require(calls.setdefault(key, response) == response)
+                if key not in calls:
+                    calls[key] = pack(json.loads(local(*key), object_pairs_hook=strict))
+                if calls[key] != pack(response):
+                    raise ValueError(
+                        f"fixed reader mismatch: {series}/{policy} observation {index} side {i}"
+                    )
                 exact = response["value"] == truth[i]["value"] and response["status"] == "known"
                 supported = response == truth[i]
                 observation = row["observations"][policy][i]
@@ -238,6 +292,7 @@ def audit(root):
                 loc = series, policy, tag
                 stats[loc].update(count)
                 distinct[loc].update((pack(a[policy]), pack(b[policy])))
+    bind_seed(report["seed"], rows, sha256(blob).hexdigest())
     require(len(set(probes["matched_reference"])) == 32)
     require(set(probes["matched_reference"]).issubset(set(probes["development"])))
     for mode in ("expired_notice", "other_scope"):
@@ -264,4 +319,5 @@ def audit(root):
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     print(json.dumps(audit(Path(sys.argv[1])), indent=2))

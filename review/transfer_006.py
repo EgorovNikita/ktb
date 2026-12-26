@@ -5,17 +5,24 @@ import sys
 from itertools import combinations
 from pathlib import Path
 
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 
 def compare(first, second):
-    plans = [json.loads((d / "plan.json").read_bytes()) for d in (first, second)]
-    a, b = plans
+    from review.recount_006 import snapshot, verified_snapshot
+
+    snapshots = [snapshot(folder) for folder in (first, second)]
+    a, b = [spec for spec, _ in snapshots]
     if (a["seed"], b["seed"]) != (416005, 416006) or {
         **a,
         "seed": b["seed"],
         "population": b["population"],
     } != b:
         raise ValueError("unmatched protocol or source")
-    summaries = [json.loads((d / "summary.json").read_bytes())["panels"] for d in (first, second)]
+    if a["dirty"] or b["dirty"]:
+        raise ValueError("clean source required")
+    summaries = [verified_snapshot(*item) for item in snapshots]
     result = {}
     for panel in ("development", "fields"):
         old, new = (summary[panel] for summary in summaries)
@@ -40,4 +47,7 @@ def compare(first, second):
 
 
 if __name__ == "__main__":
-    print(json.dumps(compare(*map(Path, sys.argv[1:])), indent=2))
+    try:
+        print(json.dumps(compare(*map(Path, sys.argv[1:])), indent=2))
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        sys.exit(f"FAIL: {exc}")

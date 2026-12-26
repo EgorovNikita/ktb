@@ -1,6 +1,8 @@
-# Knowledge Transfer Benchmark · 0.6.0
+# Knowledge Transfer Benchmark · 0.7.0
 
 KTB measures whether a reader can recover typed answers **and the evidence behind them** after a history passes through a transport. All shipped examples are synthetic. [KTB-006/1](REPRESENT.md) compares representations separately from the accepted [KTB-005/2 score](GENERALIZE.md).
+
+[KTB-007/1](DIRECT.md) tests direct local reading with one fresh message per request. Planning, verification and tests run offline. Only the explicit live command can submit prompts.
 
 Read the [measured results](RESULTS.md) for the pilot reconciliation, control failures and transfer comparison.
 
@@ -19,7 +21,7 @@ python -m ktb verify-representation --out ../transfer
 python review/transfer_006.py ../comparison ../transfer
 ```
 
-Open `summary.md` for selected readings, `metrics.csv` for all profiles, `contrasts.csv` for matched costs and `pairs.csv` for subgroup outcomes. The JSON summary includes the frontiers and the primary run's two diagnostics. Verification regenerates every packet from the same revision and dependencies. Keep both runs separate. Software decoding and symbolic readers supply the observed answers. Model reading remains untested.
+Open `summary.md` for selected readings, `metrics.csv` for all profiles, `contrasts.csv` for matched costs and `pairs.csv` for subgroup outcomes. The JSON summary includes the frontiers and the primary run's two diagnostics. Verification regenerates every packet from the same revision and dependencies. Keep both runs separate. Software decoding and symbolic readers supply the observed answers. KTB-006 contains no direct model observations.
 
 ## Check the release and baseline
 

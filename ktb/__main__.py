@@ -46,13 +46,17 @@ def summary(report):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "direct":
+        from .direct.cli import main as direct
+
+        return direct(argv[1:])
     if argv and argv[0] in ("represent", "verify-representation"):
         from .represent.cli import main as represent
 
         return represent(argv)
 
     cli = argparse.ArgumentParser(
-        prog="python -m ktb", epilog="See also represent --help and verify-representation --help."
+        prog="python -m ktb", epilog="See also direct --help, represent --help and verify-representation --help."
     )
     cli.add_argument("command", choices=["verify", "compare", "study", "context", "generalize"])
     cli.add_argument("--suite", type=Path)

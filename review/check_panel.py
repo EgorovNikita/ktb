@@ -17,7 +17,8 @@ from review import fixtures, recount_005  # noqa: E402
 from review.panel_bounds import NOISE, check_series, count, cross_series, require  # noqa: E402
 
 PLAN = "61c6253f7aa12e6c89d2578a3a14e81c233098c096f13bd9144880bbfcc3a39c"
-CURRENT = "a41c2302a982946c7a380b48a9d21f460afa3d7c4172ba43f36af38aacb4c58f"
+CURRENT = "a05aebaa0c8192d0e85cc53dd3b5ff330648e3c9ee0c036a39a802dd2859abc9"
+PREVIOUS = "a41c2302a982946c7a380b48a9d21f460afa3d7c4172ba43f36af38aacb4c58f"
 SUITE = "ebcb2268d491c92c3d96c3c22e221f2da4b7deb3cc5192cb22071148fdd94877"
 MAPPING = "b5b07a92cba6fc8abb4f661388a8029b07d36c0ce95e60b812fdd78fd9f16776"
 ADAPTER = "c9313a99a89f016be0c777031d07e8a21748cc64acad51e6e195898b705eb598"
@@ -53,9 +54,10 @@ def provenance(root, r, current):
     )
     require(r["sdk"] == "0.5.0" and r["adapter_sha256"] == ADAPTER, "SDK or adapter drift")
     historical = digest(raw) == PLAN
-    require(not (current and historical), "historical profile cannot qualify current run")
+    previous = digest(raw) == PREVIOUS
+    require(not (current and (historical or previous)), "historical profile cannot qualify current run")
     require(
-        (historical or raw == live)
+        (historical or previous or raw == live)
         and generalize.encode(r["plan"]) == raw
         and r["plan_sha256"] == digest(raw),
         "unrecognized plan",
@@ -64,11 +66,17 @@ def provenance(root, r, current):
     require(
         r["snapshot"]
         == digest(generalize.encode(components))
-        == (fixtures.SNAPSHOT if historical else runner.snapshot()),
+        == (
+            fixtures.SNAPSHOT
+            if historical
+            else "77f619fea3b8fa79006e3c78713cd48042a76ccde100ce9b9047b43aa2e950c0"
+            if previous
+            else runner.snapshot()
+        ),
         "snapshot mismatch",
     )
     require(
-        r["core"] == ("0.5.1" if historical else "0.6.0")
+        r["core"] == ("0.5.1" if historical else "0.6.0" if previous else "0.7.0")
         and count(r["report_version"])
         and r["report_version"] == 6,
         "revision mismatch",
@@ -189,7 +197,7 @@ def _validate(root, require_private, current, expected_mode, *, generated=None):
         )
         raise ValueError(f"summary.md mismatch on line {1 + expected[:i].count(chr(10))}")
     if public:
-        recount_005.audit(root)
+        recount_005.audit(root, report=r)
     if generated is not None:
         require(generalize.encode(r) == generalize.encode(generated), "generated report drift")
     elif private:
@@ -203,6 +211,13 @@ def _validate(root, require_private, current, expected_mode, *, generated=None):
         "mode": mode,
         "snapshot": r["snapshot"],
         "groups": checked,
+        "verification": (
+            "pinned archive"
+            if historical
+            else "public seed and fixed reader replay"
+            if public
+            else "aggregate bounds only"
+        ),
         "report_sha256": digest(blob),
         "totals": {s: {p: g["all"] for p, g in data[s].items()} for s in series},
     }
