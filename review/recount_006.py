@@ -145,7 +145,7 @@ def verify(out):
     need(receipt(raw) == (out / "complete.json").read_bytes(), "completion receipt")
     seed = json.loads(raw["plan.json"], object_pairs_hook=strict)["seed"]
     need(seed in (416005, 416006), "unknown seed")
-    spec = plan(seed)
+    spec = plan(seed, out)
     need(dump(spec) == raw["plan.json"], "different revision, environment or protocol")
     rows = list(rebuild(seed))
     compare(rows, raw["rows.jsonl"])

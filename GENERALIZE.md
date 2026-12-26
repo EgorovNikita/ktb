@@ -52,8 +52,8 @@ From the project root, run the following Python snippet. The zero-based indices 
 
 ```python
 import json
-from pathlib import Path
-batch = json.loads(Path("runs/public-005/observations.json").read_bytes())
+from review.fixtures import read
+batch = json.loads(read("public-005/observations.json"))
 index = {"as_of": 30, "known_at": 28, "subject": 25, "attribute": 26,
          "target": 152, "expiry": 168, "priority": 153, "registration": 155,
          "scope": 154, "predecessor": 159, "role": 149, "absence": 157}

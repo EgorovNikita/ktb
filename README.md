@@ -1,62 +1,59 @@
-# Knowledge Transfer Benchmark · 0.5.1
+# Knowledge Transfer Benchmark · 0.6.0
 
-**KTB-005/2 is a local acceptance candidate.** The two review findings have regression coverage. Local validation passed. Independent review and a fresh Windows AppContainer measurement remain open. No external model, deployment or release is involved.
+KTB measures whether a reader can recover typed answers **and the evidence behind them** after a history passes through a transport. All shipped examples are synthetic. [KTB-006/1](REPRESENT.md) compares representations separately from the accepted [KTB-005/2 score](GENERALIZE.md).
 
-Start with [results](RESULT.md), [protocol and examples](GENERALIZE.md) and [the Windows closeout](KTB_005_CLOSEOUT.md). [Review notes](REVIEW.md) identify the two changes and their limits. The earlier [mapping](ktb/MAPPING.md) and [study](ktb/STUDY.md) describe the compatible exchange profiles.
+Read the [measured results](RESULTS.md) for the pilot reconciliation, control failures and transfer comparison.
 
-## Check the delivered results
+## Reproduce the comparison
 
-Use the unpacked project root, Python 3.11 or later and an environment outside the tree. The recorded Linux run used CPython 3.12.16 and portable-memory 0.5.0. For a cached wheel use `python -m pip install --no-index --find-links ../wheels --only-binary=:all: --no-deps --require-hashes -r requirements-ktb002.txt`. Run offline. The archive excludes the environment and wheel.
+Run from the root of a clean Git clone. The tested environment is CPython 3.12.6 x64 and Node 24.15.0. Use a virtual environment outside the checkout. Install dependencies once, then run offline. Use fresh sibling output directories or ignored directories under `runs/`. Keep other output and edits outside the checkout between the two runs so their Git status agrees.
 
-```bash
+```sh
+python -m pip install --only-binary=:all: --require-hashes -r requirements-ktb002.txt
+python -m pip install --only-binary=:all: msgpack==1.2.4
+npm ci --ignore-scripts --no-audit --no-fund
+python -m ktb represent --mode public --seed 416005 --out ../comparison
+python -m ktb verify-representation --out ../comparison
+python -m ktb represent --mode public --seed 416006 --out ../transfer
+python -m ktb verify-representation --out ../transfer
+python review/transfer_006.py ../comparison ../transfer
+```
+
+Open `summary.md` for selected readings, `metrics.csv` for all profiles, `contrasts.csv` for matched costs and `pairs.csv` for subgroup outcomes. The JSON summary includes the frontiers and the primary run's two diagnostics. Verification regenerates every packet from the same revision and dependencies. Keep both runs separate. Software decoding and symbolic readers supply the observed answers. Model reading remains untested.
+
+## Check the release and baseline
+
+```sh
 python check_release.py
 python -m unittest -q
 python controls/005/KTB_004_review/test_ktb_004_review.py
 python controls/005/review/test_ktb_005_review.py
 python controls/005/controls/check_scope.py
 python controls/005/controls/check_queries.py
-python review/recount_005.py runs/public-005
-python review/check_panel.py runs/public-005
-python review/check_panel.py runs/audit-005
-python review/check_panel.py runs/audit-second-005
-python review/check_panel.py runs/audit-third-005
 python review/verify_witnesses.py
-```
-
-The public recount uses the standard library and re-derives decisions from accepted records. The aggregate checker validates counts and source pins. The witness replay uses the SDK to reconstruct the seeded local interventions. None requires a private draw. Skipped SDK tests cannot qualify a build.
-
-## Reproduce the local panels
-
-Choose new output directories outside the project. Local seeds and cases are public. The audit schedules include the reserved interactions, so the family names and semantics are known to anyone reading this package.
-
-```bash
-python -m ktb generalize --mode public --seed 416005 --out ../fresh/public-005
-python review/recount_005.py ../fresh/public-005
-python -m ktb generalize --mode audit --seed 261205 --out ../fresh/audit-005
-python -m ktb generalize --mode audit --seed 261206 --out ../fresh/audit-second-005
-python -m ktb generalize --mode audit --seed 261207 --out ../fresh/audit-third-005
-python review/balanced_005.py --seed 416005 --out ../fresh/balanced-005
-python -m ktb.mixed --seed 416005 --out ../fresh/mixed-005
-```
-
-The five-operation panel and context size ladder are auxiliary public diagnostics. Neither changes the six-policy primary plan. Keep them separate when interpreting results. The fixed public observations are in `runs/public-005/observations.json`. The timing and validation logs are in `runs/checks-005`. Each report includes its actual revision or points to a source digest.
-
-## Earlier contracts
-
-```bash
 python tests/check_public_witness.py --self-test
-python -m ktb verify --suite acceptance --seed 416 --out ../fresh/verify
-python -m ktb compare --suite acceptance --seed 416 --out ../fresh/compare
-python run_lumen.py ../fresh/lumen
-python -m ktb study --suite acceptance --challenge challenge --seed 416 --out ../fresh/study
-python -m ktb context --mode public --study ../fresh/study/report.json --seed 416 --out ../fresh/context
-python tests/check_public_witness.py ../fresh/context/public_witness.json
-python -m ktb.replay --repeat ../fresh/study/report.json --out ../fresh/repeat
+python review/fixtures.py ../public-controls
+python tests/check_public_witness.py ../public-controls/context-005/public_witness.json
+python review/recount_005.py ../public-controls/public-005
+python review/check_panel.py ../public-controls/public-005 --mode public
+python -m ktb generalize --mode public --seed 416005 --out ../fresh-public
+python review/check_panel.py ../fresh-public --current --mode public
+python -m ktb generalize --mode audit --seed 261208 --out ../simulation
+python review/check_panel.py ../simulation --current --mode audit
 ```
 
-The legacy public context run reports isolation as blocked on Linux. Its symbolic results and the strict OMP return-manifest failure are recorded separately. The older `runs/*-004` fixtures and [version 0.5.0 evidence](reference/005-original/README.md) are historical.
+Use all dependencies for acceptance. Any skipped SDK tests leave that gate open. [Source provenance](PROVENANCE.md) identifies the original release. The Git release checker scans tracked files, verifies decompressed public fixtures, and checks the four archived panels. The immutable archive checker accepts the original release ZIP as its argument. No private data is required. The earlier isolated attempt is consumed. No additional isolated execution is part of this procedure.
 
-## Identity and rollback
+## Earlier public commands
 
-`python check_release.py path/to/archive.zip` checks inventory, digests and decoded text. The runtime snapshot covers `ktb/*.py` and `ktb/suite.sha256`. The archive manifest also covers review scripts, tests, reports and documentation. These checks detect drift. Trust in the sender requires a separate channel. Preserve the prior tree and discard this separate copy to roll back.
+```sh
+python review/balanced_005.py --seed 416005 --out ../balanced
+python -m ktb.mixed --seed 416005 --out ../mixed
+python -m ktb verify --suite acceptance --seed 416 --out ../verify
+python -m ktb compare --suite acceptance --seed 416 --out ../compare
+python run_lumen.py ../lumen
+python -m ktb study --suite acceptance --challenge challenge --seed 416 --out ../study
+python -m ktb.replay --repeat ../study/report.json --out ../repeat
+```
 
+The [mapping](ktb/MAPPING.md) and [study](ktb/STUDY.md) describe the exchange profiles. The strict OMP return manifest still lacks the required file list. Diagnostic recovery alone cannot establish strict interoperability.

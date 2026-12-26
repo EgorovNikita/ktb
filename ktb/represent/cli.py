@@ -15,7 +15,7 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
-def plan(seed):
+def plan(seed, out=None):
     from ktb import runner
     from review.fixtures import inventory
 
@@ -30,11 +30,18 @@ def plan(seed):
     )
     npm = json.loads((ROOT / "node_modules/js-tiktoken/package.json").read_bytes())
     need(npm["version"] == "1.0.21", "run npm ci")
+    # Exclude only the newly created output directory from the source status.
+    output = out.resolve() if out is not None else None
+    status_args = ["status", "--porcelain", "--", "."]
+    if output and output.is_relative_to(ROOT):
+        status_args.append(":(exclude,literal)" + output.relative_to(ROOT).as_posix())
     scripts = {
         p.relative_to(ROOT).as_posix(): sha(p.read_bytes())
         for name in ("ktb", "review", "acceptance", "challenge")
         for p in (ROOT / name).rglob("*")
-        if p.is_file() and p.suffix in (".py", ".cjs", ".json", ".sha256", ".md")
+        if output not in p.parents
+        and p.is_file()
+        and p.suffix in (".py", ".cjs", ".json", ".sha256", ".md")
     }
     scripts["package-lock.json"] = sha((ROOT / "package-lock.json").read_bytes())
     return {
@@ -42,7 +49,7 @@ def plan(seed):
         "seed": seed,
         "mode": "public",
         "head": git("rev-parse", "HEAD"),
-        "dirty": bool(git("status", "--porcelain")),
+        "dirty": bool(git(*status_args)),
         "snapshot": runner.snapshot(),
         "scripts": scripts,
         "public_inputs": inventory(),
@@ -81,12 +88,12 @@ def run(out, seed):
     from .report import dump, exports
 
     out.mkdir(parents=True, exist_ok=False)
-    spec = plan(seed)
+    spec = plan(seed, out)
     (out / "plan.json").write_bytes(dump(spec))
     rows, strings = measures(ROOT, seed)
     tokenize(rows, strings)
     files = exports(spec, rows, aggregate(rows))
-    need(plan(seed) == spec, "source changed during measurement")
+    need(plan(seed, out) == spec, "source changed during measurement")
     for name, data in files.items():
         if name != "plan.json":
             with (out / name).open("xb") as f:
