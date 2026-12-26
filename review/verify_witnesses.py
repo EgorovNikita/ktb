@@ -9,6 +9,8 @@ from itertools import product
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from review.fixtures import fixtures, SNAPSHOT
+from review.check_panel import inspect
 from ktb import admission, boundary, histories, receiver, runner
 from ktb.model import ACTIONS, canonical, unique
 from ktb.physical import require
@@ -86,7 +88,7 @@ def verify(case):
 def audit(path):
     report = json.loads(path.read_bytes())
     require(
-        report["mode"] == "audit" and report["snapshot"] == runner.snapshot(), "local revision mismatch"
+        report["mode"] == "audit" and inspect(path.parent, expected_mode="audit")["snapshot"] == SNAPSHOT, "local revision mismatch"
     )
     require(report["construction"]["attempts"] == 128, "local replay needs the original schedule")
     counts = Counter()
@@ -101,7 +103,7 @@ def audit(path):
 
 
 if __name__ == "__main__":
-    reports = sorted(Path("runs").glob("audit*-005/report.json"))
+    reports = sorted(fixtures().glob("audit*-005/report.json"))
     require(len(reports) == 3, "local audit inventory")
     print(
         json.dumps(

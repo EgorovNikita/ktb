@@ -45,6 +45,11 @@ def summary(report):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in ("represent", "verify-representation"):
+        from .represent.cli import main as represent
+        return represent(argv)
+
     cli = argparse.ArgumentParser(prog="python -m ktb")
     cli.add_argument("command", choices=["verify", "compare", "study", "context", "generalize"])
     cli.add_argument("--suite", type=Path)
@@ -133,6 +138,9 @@ def main(argv=None):
         if args.command == "study":
             with (args.out / "report.sha256").open("x", encoding="ascii") as checksum:
                 checksum.write(digest((args.out / "report.json").read_bytes()))
+        if args.command == "generalize" and report["status"] == "PASS":
+            from review.check_panel import inspect
+            inspect(args.out, current=True, expected_mode=args.mode)
     except (OSError, ValueError) as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 2

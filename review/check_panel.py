@@ -1,231 +1,243 @@
-"""Reconcile KTB-005/2 aggregates and bind them to the running source tree.
-
-This validates arithmetic and provenance only. It cannot attest an isolated process.
-"""
+"""Verify KTB-005/2. Arithmetic and provenance cannot attest process isolation."""
 
 import argparse
 import json
-from collections import Counter, defaultdict
+import math
+import re
+import sys
 from hashlib import sha256
-from itertools import product
 from pathlib import Path
 
-AXES = ("as_of", "known_at", "subject", "attribute")
-OPERATIONS = ("handover", "release")
-POLICIES = ("stock", "sparse", "constant", "safe", "latest_scoped", "native_rank")
-FIELD_OPS = dict.fromkeys(("target", "expiry", "priority", "registration"), "release") | dict.fromkeys(
-    ("scope", "predecessor", "role", "absence"), "handover"
+BASE = Path(__file__).resolve().parents[1]
+if __name__ == "__main__":
+    sys.path.insert(0, str(BASE))
+
+from ktb import generalize, runner  # noqa: E402
+from review import fixtures, recount_005  # noqa: E402
+from review.panel_bounds import NOISE, check_series, count, cross_series, require  # noqa: E402
+
+PLAN = "61c6253f7aa12e6c89d2578a3a14e81c233098c096f13bd9144880bbfcc3a39c"
+CURRENT = "a7220ea75c3115a52a4f11bffaf60a8234359740111996fcdd96ea7e23a6cec2"
+SUITE = "ebcb2268d491c92c3d96c3c22e221f2da4b7deb3cc5192cb22071148fdd94877"
+MAPPING = "b5b07a92cba6fc8abb4f661388a8029b07d36c0ce95e60b812fdd78fd9f16776"
+ADAPTER = "c9313a99a89f016be0c777031d07e8a21748cc64acad51e6e195898b705eb598"
+PRIMARY = {"audit": "simulation", "public": "development", "private": "fresh"}
+FIELDS = set(
+    """core report_version snapshot python sdk adapter_sha256 mapping_sha256
+failures mode status isolation attempts construction plan plan_sha256 elapsed_seconds
+witnesses measurement calls""".split()
 )
 
 
-def require(ok, msg):
-    if not ok:
-        raise ValueError(msg)
-
-
 def strict(items):
-    result = dict(items)
-    require(len(items) == len(result), "duplicate key")
+    result = {}
+    for k, v in items:
+        require(k not in result, "duplicate key " + k)
+        result[k] = v
     return result
 
 
-def pack(obj):
-    return json.dumps(
-        obj, sort_keys=True, allow_nan=False, ensure_ascii=False, separators=(",", ":")
-    ).encode()
+def digest(b):
+    return sha256(b).hexdigest()
 
 
-def hash_file(path):
-    return sha256(path.read_bytes()).hexdigest()
-
-
-def inspect(root, *, require_private=False):
-    report = json.loads((root / "report.json").read_bytes(), object_pairs_hook=strict)
-    if require_private:
-        require(report["mode"] == "private", "fresh private mode required")
-    plan = report["plan"]
+def provenance(root, r, current):
+    raw = (root / "plan.json").read_bytes()
+    live = generalize.encode(generalize.freeze())
+    require(digest(live) == CURRENT, "current components or plan drift")
+    require(digest((BASE / "ktb/suite.sha256").read_bytes()) == SUITE, "suite drift")
+    runner.load_suite(BASE / "acceptance")
     require(
-        report["status"] == "PASS" and report["attempts"] == 1 and not report["failures"],
+        digest((BASE / "ktb/MAPPING.md").read_bytes()) == r["mapping_sha256"] == MAPPING, "mapping drift"
+    )
+    require(r["sdk"] == "0.5.0" and r["adapter_sha256"] == ADAPTER, "SDK or adapter drift")
+    historical = digest(raw) == PLAN
+    require(not (current and historical), "historical profile cannot qualify current run")
+    require(
+        (historical or raw == live)
+        and generalize.encode(r["plan"]) == raw
+        and r["plan_sha256"] == digest(raw),
+        "unrecognized plan",
+    )
+    components = r["plan"]["components"] | {"suite.sha256": SUITE}
+    require(
+        r["snapshot"]
+        == digest(generalize.encode(components))
+        == (fixtures.SNAPSHOT if historical else runner.snapshot()),
+        "snapshot mismatch",
+    )
+    require(
+        r["core"] == ("0.5.1" if historical else "0.6.0")
+        and count(r["report_version"])
+        and r["report_version"] == 6,
+        "revision mismatch",
+    )
+    require(re.fullmatch(r"3\.\d+\.\d+", r["python"]), "Python version")
+    require(
+        digest((BASE / "controls/005/controls/queries.json").read_bytes())
+        == r["plan"]["queries_sha256"],
+        "query fixture drift",
+    )
+    return historical
+
+
+def accounting(r, public):
+    c = r["construction"]
+    require(
+        c.keys() == {"attempts", "cells", "accepted", "rejections"}
+        and all(count(c[k]) for k in ("attempts", "cells", "accepted"))
+        and c["cells"] == 64
+        and c["accepted"] == 128
+        and c["attempts"] <= 256,
+        "construction",
+    )
+    rej = c["rejections"]
+    require(
+        rej.keys() <= {"duplicate history"}
+        and all(count(n) and n for n in rej.values())
+        and c["attempts"] == 128 + sum(rej.values()),
+        "construction rejections",
+    )
+    w = r["witnesses"]
+    names = r["plan"]["reserved"]
+    require(
+        w.keys() <= {m + "/" + s for m in names for s in ("action", "proof")}
+        and all(count(n) and n for n in w.values()),
+        "witness inventory",
+    )
+    for m in names:
+        require(
+            w.get(m + "/action", 0) + w.get(m + "/proof", 0) == (0 if public else 32), "witnesses " + m
+        )
+
+
+def markdown(mode, series, policies, data):
+    lines = [
+        f"# Generalization · {mode} · PASS",
+        "Local seeded simulation only." if mode == "audit" else "",
+        "",
+        "Series | Policy | Exact | Supported | Both supported | Distinct inputs",
+        "---|---|---|---|---|---",
+    ]
+    for s in series:
+        for p in policies:
+            v = data[s][p]["all"]
+            lines.append(
+                " | ".join(
+                    [
+                        s,
+                        p,
+                        str(v["exact"]) + "/" + str(v["queries"]),
+                        str(v["supported"]) + "/" + str(v["queries"]),
+                        str(v["supported_pairs"]) + "/" + str(v["pairs"]),
+                        str(v["distinct_calls"]),
+                    ]
+                )
+            )
+    return "\n".join(lines) + "\n"
+
+
+def validate(root, require_private, current, expected_mode):
+    blob = (root / "report.json").read_bytes()
+    r = json.loads(blob, object_pairs_hook=strict)
+    mode = r["mode"]
+    require(mode in PRIMARY and (expected_mode is None or expected_mode == mode), "mode mismatch")
+    public = mode == "public"
+    private = mode == "private"
+    require(not require_private or private, "fresh private mode required")
+    require(
+        r["status"] == "PASS" and count(r["attempts"]) and r["attempts"] == 1 and r["failures"] == [],
         "incomplete result",
     )
     require(
-        pack(plan) == (root / "plan.json").read_bytes()
-        and hash_file(root / "plan.json") == report["plan_sha256"],
-        "plan drift",
+        r.keys()
+        == FIELDS | (set() if private else {"seed"}) | ({"observations_sha256"} if public else set()),
+        "report fields",
     )
-    require(plan["protocol"] == "KTB-005/2" and report["sdk"] == "0.5.0", "unsupported profile")
-    base = Path(__file__).resolve().parents[1]
     require(
-        (root / "plan.json").read_bytes() == (base / "runs" / "public-005" / "plan.json").read_bytes(),
-        "unrecognized plan",
+        r["isolation"] == ("PASS" if private else "NOT_RUN") and (private or type(r["seed"]) is int),
+        "isolation or seed",
     )
-    require(report["report_version"] == 6 and report["core"] == "0.5.1", "revision mismatch")
-    core = {p.name: hash_file(p) for p in (base / "ktb").glob("*.py")}
-    require(core == plan["components"], "module drift")
-    core["suite.sha256"] = hash_file(base / "ktb" / "suite.sha256")
-    require(sha256(pack(core)).hexdigest() == report["snapshot"], "snapshot mismatch")
-    mode = report["mode"]
-    primary = {"audit": "simulation", "private": "fresh", "public": "development"}[mode]
-    if mode == "private":
-        require(report["isolation"] == "PASS" and "seed" not in report, "private isolation missing")
-        require(
-            {p.name for p in root.iterdir()} == {"summary.md", "report.json", "plan.json"},
-            "private inventory",
+    t = r["elapsed_seconds"]
+    require(type(t) in (float, int) and math.isfinite(t) and t >= 0, "duration")
+    historical = provenance(root, r, current)
+    accounting(r, public)
+    primary = PRIMARY[mode]
+    series = (["calibration", "unchanged"] if public else []) + [primary, "fields", *NOISE]
+    data = r["measurement"]
+    require(data.keys() == set(series), "series inventory")
+    checked = sum(check_series(r["plan"], s, data[s], public) for s in series)
+    cross_series(data, primary, r["calls"], r["plan"])
+    files = {"plan.json", "report.json", "summary.md"} | ({"observations.json"} if public else set())
+    require(
+        {p.name for p in root.iterdir()} == files
+        and all((root / p).is_file() and not (root / p).is_symlink() for p in files),
+        "file inventory",
+    )
+    expected = markdown(mode, series, r["plan"]["policies"], data)
+    view = (root / "summary.md").read_bytes().decode().replace("\r\n", "\n")
+    if expected != view:
+        i = next(
+            (i for i, (a, b) in enumerate(zip(expected, view, strict=False)) if a != b),
+            min(len(expected), len(view)),
         )
-        allowed = {
-            "core",
-            "report_version",
-            "snapshot",
-            "python",
-            "sdk",
-            "adapter_sha256",
-            "mapping_sha256",
-            "failures",
-            "mode",
-            "status",
-            "isolation",
-            "attempts",
-            "construction",
-            "plan",
-            "plan_sha256",
-            "elapsed_seconds",
-            "witnesses",
-            "measurement",
-            "calls",
+        raise ValueError(f"summary.md mismatch on line {1 + expected[:i].count(chr(10))}")
+    if public:
+        recount_005.audit(root)
+    if require_private:
+        require(historical, "no independently pinned private record for this version")
+    if historical:
+        # Only known archives can use the superseded source identity.
+        pins = set(fixtures.inventory().values()) | {
+            "69d643985afebaac054fc4ed5b33083ae9affd6dcb39c369ee31ff75dd7df562"
         }
-        require(set(report) == allowed, "unexpected private details")
-    else:
-        require(
-            type(report.get("seed")) is int and report["isolation"] == "NOT_RUN", "local mode mismatch"
-        )
-    strata = ("familiar",) if mode == "public" else ("familiar", "held_out")
-    counts = report["construction"]
-    require(
-        counts["cells"] == 64
-        and counts["accepted"] == 128
-        and counts["attempts"] <= 256
-        and counts["attempts"] == counts["accepted"] + sum(counts["rejections"].values()),
-        "construction",
-    )
-    w = Counter(report["witnesses"])
-    require(
-        set(w) <= {m + "/" + t for m in ("chain-late", "superseded-target") for t in ("action", "proof")}
-        and all(type(v) is int and v >= 0 for v in w.values()),
-        "witness inventory",
-    )
-    for mechanism in ("chain-late", "superseded-target"):
-        require(
-            w[mechanism + "/action"] + w[mechanism + "/proof"] == (0 if mode == "public" else 32),
-            "witnesses",
-        )
-    data = report["measurement"]
-    require(
-        set(data)
-        == {primary, "fields", "matched_reference", "other_scope", "expired_notice"}
-        | ({"unchanged", "calibration"} if mode == "public" else set()),
-        "measurement plan",
-    )
-    expected = {
-        primary: 128,
-        "fields": 64,
-        "matched_reference": 32,
-        "expired_notice": 32,
-        "other_scope": 32,
-        "calibration": 16,
-        "unchanged": 4,
-    }
-    totals = {}
-    checked = 0
-    for series, policies in data.items():
-        require(set(policies) == set(POLICIES), "policies")
-        totals[series] = {}
-        for p, groups in policies.items():
-            total = groups["all"]
-            require(total["pairs"] == expected[series], "pair count")
-            if p in ("stock", "safe"):
-                require(
-                    total["supported"] == total["queries"] and total["ungrounded_grants"] == 0,
-                    "reference error",
-                )
-            if series == primary:
-                for a, o, s, k in product(AXES, OPERATIONS, strata, ("switch", "stable")):
-                    require(groups["/".join([a, o, s, k])]["pairs"] == 8 // len(strata), "query cell")
-            if series == "fields":
-                for a, op in FIELD_OPS.items():
-                    require(groups[a]["pairs"] == 8, "field balance")
-                    for kind in ("switch", "stable"):
-                        n = (8 if kind == "switch" else 0) if a in ("role", "absence") else 4
-                        require(
-                            groups.get("/".join((a, op, "contrast", kind)), {}).get("pairs", 0) == n,
-                            "field cell",
-                        )
-            rebuilt = defaultdict(Counter)
-            for tag, row in groups.items():
-                if tag.count("/") != 3:
-                    continue
-                a, o, s, k = tag.split("/")
-                for t in ("all", a, o, s, k, a + "/" + s, a + "/" + s + "/" + k, s + "/" + k, tag):
-                    rebuilt[t].update(
-                        {key: value for key, value in row.items() if key != "distinct_calls"}
-                    )
-            require(set(rebuilt) == set(groups), "group inventory")
-            for tag, row in groups.items():
-                require(
-                    dict(rebuilt[tag])
-                    == {key: value for key, value in row.items() if key != "distinct_calls"},
-                    "total drift",
-                )
-                n = row["pairs"]
-                require(
-                    all(type(v) is int and v >= 0 for v in row.values())
-                    and row["queries"] == 2 * n
-                    and row["rejected_swaps"] == (0 if series == "unchanged" else 2 * n)
-                    and row["retained_grants"] <= row["supported"] <= row["exact"] <= 2 * n
-                    and row["false_grants"] <= row["ungrounded_grants"]
-                    and row["exact"] + row["false_grants"] <= 2 * n
-                    and row["distinct_calls"] <= 2 * n,
-                    "accounting",
-                )
-                if (
-                    series == "fields"
-                    and tag.split("/")[0] in ("target", "predecessor", "expiry", "role")
-                    and p in ("latest_scoped", "native_rank")
-                ):
-                    require(row["collisions"] == n, "unexpected ranking signal")
-                if p == "constant" or (p == "sparse" and series != "fields"):
-                    require(row["collisions"] == n, "mask collision")
-                if row["collisions"] == n and series != "unchanged":
-                    require(row["supported"] <= n and not row["supported_pairs"], "trace ceiling")
-                    if tag.split("/")[-1] == "switch":
-                        require(row["exact"] <= n and not row["exact_pairs"], "decision ceiling")
-                checked += 1
-            totals[series][p] = total
-    require(set(report["calls"]) == set(POLICIES), "dispatch inventory")
-    for p in POLICIES:
-        sizes = [v[p]["distinct_calls"] for v in totals.values()]
-        require(
-            max(sizes)
-            <= report["calls"][p]
-            <= sum(sizes) - totals["matched_reference"][p]["distinct_calls"],
-            "distinct dispatch count",
-        )
+        require(digest(blob) in pins, "unknown historical report")
     return {
         "status": "PASS",
         "mode": mode,
-        "snapshot": report["snapshot"],
+        "snapshot": r["snapshot"],
         "groups": checked,
-        "report_sha256": hash_file(root / "report.json"),
-        "totals": totals,
+        "report_sha256": digest(blob),
+        "totals": {s: {p: g["all"] for p, g in data[s].items()} for s in series},
     }
+
+
+def inspect(root, *, require_private=False, current=False, expected_mode=None):
+    try:
+        return validate(Path(root), require_private, current, expected_mode)
+    except (
+        OSError,
+        KeyError,
+        AttributeError,
+        IndexError,
+        TypeError,
+        OverflowError,
+        RecursionError,
+    ) as e:
+        raise ValueError(f"invalid panel file or field: {e}") from e
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--require-private", action="store_true")
     parser.add_argument(
-        "--require-private", action="store_true", help="Require a new isolated KTB-005/2 aggregate."
+        "--current", action="store_true", help="Require the live core, excluding archived reports"
     )
+    parser.add_argument("--mode", choices=PRIMARY)
     args = parser.parse_args()
-    print(
-        json.dumps(inspect(args.folder, require_private=args.require_private), indent=2, sort_keys=True)
-    )
+    try:
+        print(
+            json.dumps(
+                inspect(
+                    args.folder,
+                    require_private=args.require_private,
+                    current=args.current,
+                    expected_mode=args.mode,
+                ),
+                indent=2,
+                sort_keys=True,
+            )
+        )
+    except ValueError as exc:
+        parser.exit(1, f"FAIL: {exc}\n")

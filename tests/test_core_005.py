@@ -1,5 +1,4 @@
 """Independent acceptance checks for KTB-005/2 and regressions for both review findings."""
-
 import json
 import random
 import tempfile
@@ -12,6 +11,7 @@ from pathlib import Path
 from ktb import admission, contrasts_005, generalize, histories, invariance, judge, relevance, runner
 from ktb.model import unique
 from review.check_panel import inspect
+from review.fixtures import fixtures
 
 SDK = find_spec("portable_memory") is not None
 
@@ -73,7 +73,7 @@ class Structural(unittest.TestCase):
         )
 
     def test_aggregate_tamper(self):
-        original = Path("runs/audit-005")
+        original = (fixtures() / "audit-005")
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             (root / "plan.json").write_bytes((original / "plan.json").read_bytes())
@@ -84,7 +84,7 @@ class Structural(unittest.TestCase):
                 inspect(root)
 
     def test_mixed_scale_controls(self):
-        data = json.loads(Path("runs/mixed-005/report.json").read_bytes())
+        data = json.loads((fixtures() / "mixed-005/report.json").read_bytes())
         self.assertEqual(data["status"], "PASS")
         baseline = None
         for n in (10, 20, 40):

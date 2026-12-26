@@ -1,5 +1,4 @@
 """Adversarial tests for versioned scope, query admission and single dispatch."""
-
 import json
 import random
 import tempfile
@@ -11,6 +10,7 @@ from unittest.mock import patch
 
 from ktb import admission, boundary, generalize, histories, isolation, judge, receiver, runner
 from ktb.model import Answer, canonical
+from review.fixtures import SNAPSHOT, fixtures
 from tests.test_release import HISTORICAL, check_revision
 
 
@@ -241,14 +241,14 @@ class StrictScope(unittest.TestCase):
 class Revision(unittest.TestCase):
     def test_both_pins(self):
         for historical, want, wrong in (
-            (True, HISTORICAL, runner.snapshot()),
-            (False, runner.snapshot(), HISTORICAL),
+            (True, HISTORICAL, SNAPSHOT),
+            (False, SNAPSHOT, HISTORICAL),
         ):
             check_revision({"snapshot": want}, historical)
             for bad in (wrong, "0" * 64):
                 with self.assertRaises(ValueError):
                     check_revision({"snapshot": bad}, historical)
-        for folder in Path("runs").glob("*-005"):
+        for folder in fixtures().glob("*-005"):
             for path in (folder / "report.json", folder / "result.json"):
                 if path.is_file():
                     check_revision(json.loads(path.read_bytes()), False)

@@ -149,6 +149,13 @@ def audit(root):
     )
     probes = defaultdict(list)
     for row in rows:
+        require(
+            set(row)
+            == set(
+                "series axis status split features witness packet inputs sha256 required observations".split()
+            )
+        )
+        require(all(len(row[k]) == 2 for k in ("inputs", "required", "sha256")))
         series, axis, split, status = (row[k] for k in ("series", "axis", "split", "status"))
         field = series == "fields"
         require(split == ("contrast" if field else "familiar") and row["witness"] is None)
@@ -172,6 +179,7 @@ def audit(root):
         probes[series].append((digest([q, t, truth]), row["packet"]))
         require(set(row["observations"]) == set(policies))
         for policy in policies:
+            require(len(row["observations"][policy]) == 2)
             same = pack(a[policy]) == pack(b[policy])
             if policy in ("stock", "safe"):
                 require(not same)
@@ -187,7 +195,19 @@ def audit(root):
                 exact = response["value"] == truth[i]["value"] and response["status"] == "known"
                 supported = response == truth[i]
                 observation = row["observations"][policy][i]
-                require(observation["exact"] == exact and observation["supported"] == supported)
+                require(set(observation) == {"response", "exact", "supported", "proof_error"})
+                require(set(response) == set(truth[i]) and isinstance(response["detail"], str))
+                require(observation["exact"] is exact and observation["supported"] is supported)
+                reason = (
+                    None
+                    if supported
+                    else (
+                        "source set differs"
+                        if response["sources"] != truth[i]["sources"]
+                        else "original: event trace does not justify response | restored: event trace does not justify response"
+                    )
+                )
+                require(observation["proof_error"] == reason)
                 grant = response["value"] in ("close", "issue")
                 count.update(
                     exact=int(exact),

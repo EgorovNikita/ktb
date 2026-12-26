@@ -85,6 +85,23 @@ if __name__ == "__main__":
             ):
                 raise ValueError("Archive layout")
             check({n.split("/", 1)[1]: archive.read(n) for n in names})
+    elif (Path(__file__).parent / ".git").exists():
+        import subprocess
+        from review import fixtures
+        from review.check_panel import inspect
+
+        root = Path(__file__).resolve().parent
+        names = subprocess.check_output(["git","ls-files","-z"],cwd=root).decode().split("\0")[:-1]
+        subprocess.run(["git","diff","--exit-code","HEAD","--quiet"],cwd=root,check=True)
+        for name in names:
+            if name.endswith(".xz"):
+                key=name.removeprefix("fixtures/005/").removesuffix(".xz")
+                scan(key,fixtures.read(key))
+            else:
+                scan(name,(root/name).read_bytes())
+        for name in ("public-005","audit-005","audit-second-005","audit-third-005"):
+            inspect(fixtures.fixtures()/name,expected_mode="public" if name.startswith("public") else "audit")
+        print("PASS",len(names),"tracked files and four public controls")
     else:
         root = Path(__file__).parent
         check(

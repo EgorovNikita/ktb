@@ -1,5 +1,4 @@
 """Public diagnostic coverage and provenance checks."""
-
 import json
 import tempfile
 import unittest
@@ -10,20 +9,24 @@ from pathlib import Path
 from ktb import runner
 from ktb.model import canonical
 from review.check_panel import inspect
+from review.fixtures import SNAPSHOT, fixtures
 
 
 class ReviewPanel(unittest.TestCase):
     def test_require_private(self):
         for folder in ("public-005", "audit-005", "audit-second-005", "audit-third-005"):
             with self.assertRaisesRegex(ValueError, "fresh private mode required"):
-                inspect(Path("runs") / folder, require_private=True)
+                inspect(fixtures() / folder, require_private=True)
         with self.assertRaisesRegex(ValueError, "incomplete result"):
-            inspect(Path("runs/preflight-005"), require_private=True)
+            with tempfile.TemporaryDirectory() as work:
+                root = Path(work)
+                (root/"report.json").write_text('{"mode":"private","status":"BLOCKED","attempts":0}')
+                inspect(root, require_private=True)
 
     def test_recomputed_plan_digest_does_not_authorize_another_plan(self):
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work)
-            report = json.loads(Path("runs/audit-005/report.json").read_bytes())
+            report = json.loads((fixtures() / "audit-005/report.json").read_bytes())
             report["plan"]["field_pairs_per_axis"] = 4
             plan = canonical(report["plan"]).encode()
             report["plan_sha256"] = runner.digest(plan)
@@ -34,12 +37,12 @@ class ReviewPanel(unittest.TestCase):
 
     def test_reconcile_all_seeded_runs(self):
         for folder in ("public-005", "audit-005", "audit-second-005", "audit-third-005"):
-            row = inspect(Path("runs") / folder)
+            row = inspect(fixtures() / folder)
             self.assertEqual(row["groups"], 1584 if folder == "public-005" else 2016)
 
     def test_five_operations_and_four_states(self):
-        data = json.loads(Path("runs/balanced-005/report.json").read_bytes())
-        self.assertEqual(data["snapshot"], runner.snapshot())
+        data = json.loads((fixtures() / "balanced-005/report.json").read_bytes())
+        self.assertEqual(data["snapshot"], SNAPSHOT)
         self.assertEqual(
             data["script_sha256"], runner.digest(Path("review/balanced_005.py").read_bytes())
         )
