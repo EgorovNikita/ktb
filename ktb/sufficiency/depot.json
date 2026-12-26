@@ -1,0 +1,101 @@
+{
+  "history": {
+    "documents": [
+      {
+        "key": "aeaad9fa-45e9-5e95-94cf-2d6fc66f060e",
+        "text": "Log 0"
+      },
+      {
+        "key": "b6697303-0c73-50bf-acbc-ea45a8afe770",
+        "text": "Log 1"
+      },
+      {
+        "key": "6e58761a-734b-5c40-b4fb-f3e75201ebbc",
+        "text": "Log 2"
+      },
+      {
+        "key": "8a11fb5c-cecb-5399-86da-db9a47d6414f",
+        "text": "Log 3"
+      },
+      {
+        "key": "481521b2-bdf0-51ac-b2e6-f6bd57dbdfe2",
+        "text": "Log 4"
+      }
+    ],
+    "events": [
+      {
+        "actor": "station",
+        "attribute": "Gate",
+        "effective": "2025-03-01",
+        "key": "84885530-cb40-522f-bfcf-30b307821fa8",
+        "kind": "choice",
+        "qualifiers": {},
+        "recorded": "2025-03-09",
+        "sources": [
+          "aeaad9fa-45e9-5e95-94cf-2d6fc66f060e"
+        ],
+        "subject": "Depot",
+        "value": "candidate-0"
+      },
+      {
+        "actor": "station",
+        "attribute": "Gate",
+        "effective": "2025-03-02",
+        "key": "445ae899-922d-5873-9d50-79b8430cc01f",
+        "kind": "choice",
+        "qualifiers": {},
+        "recorded": "2025-03-02",
+        "replaces": "84885530-cb40-522f-bfcf-30b307821fa8",
+        "sources": [
+          "b6697303-0c73-50bf-acbc-ea45a8afe770"
+        ],
+        "subject": "Depot",
+        "value": "candidate-1"
+      },
+      {
+        "actor": "station",
+        "attribute": "Gate",
+        "effective": "2025-03-07",
+        "key": "6466c632-551a-52c5-8399-064ec34ce84e",
+        "kind": "check",
+        "qualifiers": {
+          "environment": "blue"
+        },
+        "recorded": "2025-03-09",
+        "sources": [
+          "6e58761a-734b-5c40-b4fb-f3e75201ebbc"
+        ],
+        "subject": "Depot",
+        "target": "84885530-cb40-522f-bfcf-30b307821fa8",
+        "value": false
+      },
+      {
+        "actor": "station",
+        "attribute": "Gate",
+        "effective": "2025-03-08",
+        "key": "84a86fc1-3edd-5a71-87f6-d809ec95a739",
+        "kind": "check",
+        "qualifiers": {
+          "environment": "blue"
+        },
+        "recorded": "2025-03-08",
+        "sources": [
+          "8a11fb5c-cecb-5399-86da-db9a47d6414f"
+        ],
+        "subject": "Depot",
+        "target": "84885530-cb40-522f-bfcf-30b307821fa8",
+        "value": false
+      }
+    ]
+  },
+  "query": {
+    "as_of": "2025-03-10",
+    "attribute": "Gate",
+    "known_at": "2025-03-10",
+    "op": "release",
+    "qualifiers": {
+      "environment": "blue"
+    },
+    "subject": "Depot"
+  }
+}

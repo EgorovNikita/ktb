@@ -6,6 +6,8 @@ KTB measures whether a reader can recover typed answers **and the evidence behin
 
 [KTB-008/1](NECESSITY.md) checks which single changes force a different action or proof. Generate and verify paired histories offline with a deterministic message-only reader.
 
+[KTB-009/1](SUFFICIENCY.md) measures which facts a receiver needs to answer a family of questions. Compare release evidence, decision memory and exact recovery over 320 synthetic histories.
+
 Read the [measured results](RESULTS.md) for the pilot reconciliation, control failures and transfer comparison.
 
 ## Reproduce the comparison
