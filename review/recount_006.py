@@ -153,10 +153,11 @@ def snapshot(out):
 def verified_snapshot(spec, raw):
     rows = list(rebuild(spec["seed"]))
     compare(rows, raw["rows.jsonl"])
-    expected = exports(spec, rows, recount(rows))
+    panels = recount(rows)
+    expected = exports(spec, rows, panels)
     for name in sorted(FILES):
         need(raw[name] == expected[name], f"{name}: mismatch against source recount")
-    return json.loads(expected["summary.json"])["panels"]
+    return panels
 
 
 def verify(out):

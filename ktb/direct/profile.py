@@ -102,15 +102,15 @@ def calibration():
         "Find the active rule for unit X. Use status known and value issue if true or deny if false. "
         "Copy its event key and its document key as one-element arrays in events and sources. "
     )
-    first = prefix + "Event trialA, unit X, active true, document paperA."
+    first = prefix + "Event trialA, unit X, active rule value true, document paperA."
     second = prefix + (
-        "Event trialB, unit X, active false, document paperB. "
-        "Event trialC, unit Y, active true, document paperC."
+        "Event trialB, unit X, active rule value false, document paperB. "
+        "Event trialC, unit Y, active rule value true, document paperC."
     )
     # Realistic token density, disjoint IDs. The answer depends on the very beginning.
     padding = " ".join(sha(f"record {i}")[:8] + " archive" for i in range(750))
     long = (
-        "Event trialD, unit X, active true, document paperD. "
+        "Event prefix-726Q, unit X, active rule value true, document source-9K37. "
         "Unrelated archive entries follow.\n" + padding + "\n" + prefix
     )
     return [first, second, long + "End 1", long + "End 2"]
@@ -133,6 +133,7 @@ def check_calibration(rows):
         )
     a, b = [row["prompt_eval_count"] for row in rows[-2:]]
     need(3000 < a < 8192 - 384 and b < 8192 - 384, "long context probe outside safe range")
+    need(all(calibration_evidence(rows)[-2:]), "long input prefix evidence missing")
     # Same tokenizer and template, identical prefix except final digit. Cached-only
     # counters cannot establish density on subsequent prompts.
     return "full" if a == b else "backend_only"
@@ -147,8 +148,8 @@ def calibration_evidence(rows):
             == {
                 "status": "known",
                 "value": "deny" if letter == "B" else "issue",
-                "events": ["trial" + letter],
-                "sources": ["paper" + letter],
+                "events": ["prefix-726Q" if letter == "D" else "trial" + letter],
+                "sources": ["source-9K37" if letter == "D" else "paper" + letter],
             }
         )
     return results

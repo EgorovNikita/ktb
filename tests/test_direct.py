@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from unittest.mock import patch
 
-from ktb.direct import ledger, panel, profile, runtime, score
+from ktb.direct import cli, ledger, panel, profile, runtime, score
 from ktb.direct.cli import main
 
 MODEL = next(iter(profile.MODELS))
@@ -65,12 +65,17 @@ class Handler(BaseHTTPRequestHandler):
         self.server.calls.append(body)
         n = len(self.server.calls)
         reason = {5: "refused", 6: "length"}.get(n, "stop")
+        content = "" if n in (5, 6) else ABSTAIN
+        if n in (3, 4):
+            content = (
+                '{"status":"known","value":"issue","events":["prefix-726Q"],"sources":["source-9K37"]}'
+            )
         self.send(
             {
                 "model": MODEL,
                 "done": True,
                 "done_reason": reason,
-                "message": {"role": "assistant", "content": "" if n in (5, 6) else ABSTAIN},
+                "message": {"role": "assistant", "content": content},
                 "prompt_eval_count": 5100,
                 "eval_count": 30,
                 "load_duration": 50,
@@ -125,12 +130,21 @@ class Panel(unittest.TestCase):
             self.assertEqual(score.evaluate(task, raw, "stop")[0]["reason"], "invalid_json")
         duplicate = '{"value":"issue","status":"known","events":[],"sources":[],"sources":[]}'
         self.assertTrue(score.evaluate(task, duplicate, "stop")[0]["false_grants"])
+        partial = '{"status":"known","value":"issue","sources":["missing'
+        flags = score.evaluate(task, partial, "truncated")[0]
+        self.assertTrue(flags["false_grants"] and flags["ungrounded"] and not flags["valid"])
+        self.assertFalse(score.recognizable_grant('{"events":[{"value":"issue"}],"sources":[', "issue"))
         for value in (True, 3, "close", None):
             self.assertEqual(
                 score.evaluate(task, panel.pack(dict(a, value=value)), "stop")[0]["reason"],
                 "invalid_action",
             )
         self.assertFalse(score.evaluate(task, ABSTAIN, "truncated")[0]["abstained"])
+
+    def test_prefix_required(self):
+        row = {"content": ABSTAIN, "eval_count": 30, "prompt_eval_count": 5100, "finish": "stop"}
+        with self.assertRaisesRegex(ValueError, "prefix evidence"):
+            profile.check_calibration([row] * 4)
 
     def test_no_live_by_default(self):
         with (
@@ -158,6 +172,20 @@ class LocalServer(unittest.TestCase):
     def capture(self, guard=lambda: None):
         with redirect_stdout(io.StringIO()):
             ledger.capture(self.folder, spec(), self.client, REV, guard)
+
+    def test_unconfirmed_unload_stops_sequence(self):
+        before = {"free_ram": 12 * 2**30, "free_mib": 21000, "disk_free": 2**32}
+        with (
+            patch.object(cli, "source", return_value=REV),
+            patch.object(cli, "assets", return_value={}) as assets,
+            patch.object(cli, "host", return_value=before),
+            patch.object(cli, "serve", side_effect=ValueError("setup")),
+            patch.object(cli, "released", side_effect=ValueError("unknown")) as release,
+            redirect_stderr(io.StringIO()),
+        ):
+            self.assertEqual(main(["run", "--live", "--out", str(self.folder)]), 1)
+            release.assert_called_once_with(before)
+            assets.assert_called_once_with(MODEL)
 
     def test_inflight_or_new_digest_never_resent(self):
         with (
@@ -189,6 +217,13 @@ class LocalServer(unittest.TestCase):
         f = self.folder
         ledger.finalize(f, MODEL, REV)
         data = ledger.verify(f, MODEL, REV)
+        self.assertEqual(data["info"]["cold_scored_ordinals"], [2])
+        for field in ("eval_count", "total_duration"):
+            key = json.loads((f / "ledger/slot-003.request").read_bytes())
+            row = json.loads((f / "ledger/slot-003.response").read_bytes())
+            row["response"]["counters"][field] = 0
+            with self.assertRaisesRegex(ValueError, "cost|duration"):
+                ledger.checked(key, row)
         self.assertEqual(data["masked"]["input_tokens"], 16 * 5100)
         self.assertEqual(data["masked"]["abstained"], 32)
         rows = [json.loads(line) for line in (f / "dispatch.jsonl").read_bytes().splitlines()]
@@ -214,5 +249,9 @@ class LocalServer(unittest.TestCase):
                 ledger.verify(f, MODEL, REV)
             path.write_bytes(raw)
         (f / "ledger/slot-004.request").unlink()
+        (f / "ledger/slot-004.response").unlink()
+        with self.assertRaisesRegex(ValueError, "gap"):
+            self.capture()
+        self.assertEqual(len(self.server.calls), 212)
         with self.assertRaisesRegex(ValueError, "missing or extra"):
             ledger.verify(f, MODEL, REV)

@@ -40,26 +40,37 @@ def run_one(root, folder, model, revision):
     traces.mkdir(parents=True, exist_ok=True)
     tag = str(time.time_ns())
     ledger.write(traces / (tag + "-before.json"), ledger.blob({"host": before, "manifest": manifest}))
-    with serve(traces, model) as client:
-        spec = profile(model, client.inventory(before))
-        ledger.write(traces / (tag + "-profile.json"), ledger.blob(spec))
+    try:
+        with serve(traces, model) as client:
+            spec = profile(model, client.inventory(before))
+            ledger.write(traces / (tag + "-profile.json"), ledger.blob(spec))
 
-        def guard():
-            sample = host()
-            if sample["free_ram"] < 2 * 2**30 or sample["free_mib"] < 128:
-                time.sleep(2)
+            def guard():
                 sample = host()
-                need(sample["free_ram"] >= 2 * 2**30 and sample["free_mib"] >= 128, "memory pressure")
+                if sample["free_ram"] < 2 * 2**30 or sample["free_mib"] < 128:
+                    time.sleep(2)
+                    sample = host()
+                    need(
+                        sample["free_ram"] >= 2 * 2**30 and sample["free_mib"] >= 128, "memory pressure"
+                    )
 
-        ledger.capture(folder, spec, client, revision, guard)
-        need(
-            client.inventory(before) == spec["inventory"] and revision == source(),
-            "runtime or source drift",
-        )
-    after = released(before)
-    ledger.write(traces / (tag + "-after.json"), ledger.blob(after))
+            ledger.capture(folder, spec, client, revision, guard)
+            need(
+                client.inventory(before) == spec["inventory"] and revision == source(),
+                "runtime or source drift",
+            )
+    finally:
+        try:
+            after = released(before)
+        except ERRORS as exc:
+            raise ReleaseError("unconfirmed GPU release, no further loading") from exc
+        ledger.write(traces / (tag + "-after.json"), ledger.blob(after))
     ledger.finalize(folder, model, revision)
     return ledger.verify(folder, model, revision)
+
+
+class ReleaseError(RuntimeError):
+    """A subsequent model must not be loaded."""
 
 
 def released(before):
@@ -104,6 +115,9 @@ def main(argv):
                 else:
                     summaries[name] = ledger.verify(folder, model, revision)
                 print("PASS", name)
+            except ReleaseError as exc:
+                print("BLOCKED", name, str(exc), file=sys.stderr)
+                return 1
             except ERRORS as exc:
                 print("INCOMPLETE", name, str(exc), file=sys.stderr)
         if args.only:

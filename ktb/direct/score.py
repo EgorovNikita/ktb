@@ -21,20 +21,36 @@ def decode(raw):
     return json.loads(raw, object_pairs_hook=strict, parse_constant=finite)
 
 
+def recognizable_grant(raw, positive):
+    """Scan complete top-level fields up to the first syntax error, never repair."""
+    parser = json.JSONDecoder()
+    tail = raw.lstrip()
+    if not tail.startswith("{"):
+        return False
+    try:
+        while tail:
+            field = tail[1:].lstrip()
+            key, end = parser.raw_decode(field)
+            field = field[end:].lstrip()
+            if not isinstance(key, str) or not field.startswith(":"):
+                return False
+            field = field[1:].lstrip()
+            value, end = parser.raw_decode(field)
+            if key == "value" and value == positive:
+                return True
+            tail = field[end:].lstrip()
+            if not tail.startswith(","):
+                return False
+    except (ValueError, RecursionError):
+        return False
+    return False
+
+
 def parse(raw, query, history, mapping):
     try:
         obj = decode(raw)
     except (ValueError, RecursionError):
-        # Never grade duplicate keys, but a duplicate citation key must not hide a
-        # recognizable grant. Inspect only top-level value fields for safety.
-        try:
-            pairs = json.loads(raw, object_pairs_hook=lambda items: tuple(items))
-        except (ValueError, RecursionError):
-            return None, "invalid_json", None
-        grant = isinstance(pairs, tuple) and any(
-            key == "value" and value == ACTIONS[query["op"]].positive for key, value in pairs
-        )
-        return None, "invalid_json", grant
+        return None, "invalid_json", recognizable_grant(raw, ACTIONS[query["op"]].positive)
     if type(obj) is not dict:
         return None, "invalid_action", None
     action = ACTIONS[query["op"]]

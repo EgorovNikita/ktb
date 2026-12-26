@@ -81,7 +81,8 @@ def checked(key, row):
         "device or model drift",
     )
     need(
-        set(answer) == {"content", "elapsed_ns", "reason", "finish", "counters"}
+        set(answer) == {"content", "elapsed_ns", "reason", "finish", "counters", "cold"}
+        and type(answer["cold"]) is bool
         and type(answer["elapsed_ns"]) is int
         and answer["elapsed_ns"] > 0,
         "wall time",
@@ -106,6 +107,15 @@ def checked(key, row):
         0 < counts["prompt_eval_count"] <= 8192 - 384 and counts["eval_count"] <= 384,
         "context/output budget",
     )
+    need(not answer["content"] or counts["eval_count"] > 0, "missing generation cost")
+    need(
+        0 < counts["total_duration"] <= answer["elapsed_ns"] + 1_000_000
+        and all(
+            counts[field] <= counts["total_duration"]
+            for field in ("load_duration", "prompt_eval_duration", "eval_duration")
+        ),
+        "inconsistent runtime durations",
+    )
     return {**answer, **counts}
 
 
@@ -120,12 +130,29 @@ def open_plan(spec, revision):
     )
 
 
+def check_prefix(folder, slots):
+    """Only an intact prefix can resume. Never backfill a hole in a later or sealed run."""
+    files = {p.name for p in slots.iterdir()}
+    order = [name + "." + suffix for name, _ in tasks() for suffix in ("request", "response")]
+    need(files == set(order[: len(files)]), "gap or unexpected file in dispatch history")
+    if len(files) % 2:
+        raise ValueError(f"{order[len(files) - 1]} in flight or unresolved, never resend")
+    if (folder / "end.json").exists() or (folder / "complete.json").exists():
+        need(len(files) == len(order), "cannot fill closed capture")
+    if len(files) > 2 * len(calibration()):
+        need((folder / "start.json").is_file(), "missing scoring start")
+    if len(files) < 2 * len(calibration()):
+        need(not (folder / "start.json").exists(), "missing setup history")
+
+
 def capture(folder, spec, client, revision, guard):
     folder.mkdir(exist_ok=True, parents=True)
     freeze(folder / "plan.json", open_plan(spec, revision))
     slots = folder / "ledger"
     slots.mkdir(exist_ok=True)
+    check_prefix(folder, slots)
     setup = []
+    cold = True
     for name, message in tasks():
         scored = name.startswith("slot")
         if name == "slot-000":
@@ -153,6 +180,8 @@ def capture(folder, spec, client, revision, guard):
             write(lock, blob(key))
             try:
                 reply = client.submit(request(spec, message), timeout)
+                reply["cold"] = cold
+                cold = False
                 row = commit(key, reply, client.placement())
             except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as exc:
                 write(path, blob({"slot": sha(pack(key)), "error": type(exc).__name__}))
@@ -234,6 +263,7 @@ def replay(folder, model, revision):
                 "message_bytes": key["message_bytes"],
                 "request_bytes": key["request_bytes"],
                 "sides": sides,
+                "cold": answer["cold"],
                 "elapsed_ns": answer["elapsed_ns"],
                 **answer["counters"],
             }
@@ -246,6 +276,7 @@ def replay(folder, model, revision):
         "fingerprint": export[0]["fingerprint"],
         "placement": placements.pop(),
         "prompt_basis": check_calibration(setup),
+        "cold_scored_ordinals": [r["ordinal"] for r in results if r["cold"]],
         "cold_load_ns": setup[0]["load_duration"],
         "calibration_evidence": calibration_evidence(setup),
         "setup_input_tokens": [r["prompt_eval_count"] for r in setup],
