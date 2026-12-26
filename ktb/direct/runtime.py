@@ -114,6 +114,27 @@ class Local:
         need(row["digest"] == MODELS[self.model] and row["name"] == self.model, "resident model changed")
         return {key: row[key] for key in ("digest", "size", "size_vram", "context_length")}
 
+    def preload(self, spec):
+        """Load the selected runner without any user tokens before starting a chat."""
+        body = {
+            "model": self.model,
+            "stream": False,
+            "keep_alive": spec["settings"]["keep_alive"],
+            "options": spec["settings"]["options"],
+        }
+        start = time.perf_counter_ns()
+        obj = self.api("generate", pack(body).encode(), timeout=spec["preload_timeout_s"])
+        elapsed = time.perf_counter_ns() - start
+        need(
+            obj["done"] is True
+            and obj["done_reason"] == "load"
+            and not obj.get("response")
+            and not obj.get("eval_count")
+            and not obj.get("prompt_eval_count"),
+            "unexpected preload response",
+        )
+        return {"elapsed_ns": elapsed, "placement": self.placement(), "reason": "load"}
+
     def submit(self, body, timeout):
         start = time.perf_counter_ns()
         obj = self.api("chat", body, timeout)
@@ -159,6 +180,7 @@ def serve(folder, model):
     env.update(
         OLLAMA_HOST=f"127.0.0.1:{port}",
         OLLAMA_NO_CLOUD="1",
+        OLLAMA_LOAD_TIMEOUT="10m",
         OLLAMA_NOPRUNE="1",
         OLLAMA_MAX_LOADED_MODELS="1",
         OLLAMA_NUM_PARALLEL="1",
@@ -209,5 +231,13 @@ def serve(folder, model):
                             time.sleep(0.25)
                         need(not client.api("ps")["models"], "unload failed")
                 finally:
-                    child.terminate()
+                    # A timed-out startup can leave a runner invisible to /api/ps.
+                    # Restrict tree termination to the still-running server we own.
+                    if child.poll() is None:
+                        subprocess.run(
+                            ["taskkill", "/PID", str(child.pid), "/T", "/F"],
+                            stdout=log,
+                            stderr=log,
+                            check=True,
+                        )
                     child.wait(timeout=15)

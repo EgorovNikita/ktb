@@ -54,7 +54,11 @@ def run_one(root, folder, model, revision):
                         sample["free_ram"] >= 2 * 2**30 and sample["free_mib"] >= 128, "memory pressure"
                     )
 
-            ledger.capture(folder, spec, client, revision, guard)
+            # A prompt-free cold load is separate from the per-message timeout.
+            guard()
+            load = client.preload(spec)
+            ledger.write(traces / (tag + "-load.json"), ledger.blob(load))
+            ledger.capture(folder, spec, client, revision, guard, preload=load)
             need(
                 client.inventory(before) == spec["inventory"] and revision == source(),
                 "runtime or source drift",

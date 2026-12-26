@@ -86,6 +86,7 @@ def profile(model, inventory):
         "parallel": 1,
         "cache": CACHE,
         "watchdog_s": 3600,
+        "preload_timeout_s": 600,
         "timeout_s": 120,
     }
 

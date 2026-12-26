@@ -145,9 +145,11 @@ def check_prefix(folder, slots):
         need(not (folder / "start.json").exists(), "missing setup history")
 
 
-def capture(folder, spec, client, revision, guard):
+def capture(folder, spec, client, revision, guard, *, preload):
     folder.mkdir(exist_ok=True, parents=True)
     freeze(folder / "plan.json", open_plan(spec, revision))
+    if not (folder / "load.json").exists():
+        write(folder / "load.json", blob(preload))
     slots = folder / "ledger"
     slots.mkdir(exist_ok=True)
     check_prefix(folder, slots)
@@ -208,6 +210,17 @@ def replay(folder, model, revision):
         "missing or extra dispatches",
     )
     inputs = {"plan.json": digest(raw)}
+    load_data = (folder / "load.json").read_bytes()
+    load = decode(load_data)
+    need(
+        load["reason"] == "load"
+        and type(load["elapsed_ns"]) is int
+        and load["elapsed_ns"] > 0
+        and load["placement"]["digest"] == MODELS[model]
+        and load["placement"]["context_length"] == 8192,
+        "unexpected cold load",
+    )
+    inputs["load.json"] = digest(load_data)
     times = []
     for label in ("start.json", "end.json"):
         data = (folder / label).read_bytes()
@@ -277,7 +290,8 @@ def replay(folder, model, revision):
         "placement": placements.pop(),
         "prompt_basis": check_calibration(setup),
         "cold_scored_ordinals": [r["ordinal"] for r in results if r["cold"]],
-        "cold_load_ns": setup[0]["load_duration"],
+        "cold_load_ns": load["elapsed_ns"],
+        "warmup_load_ns": setup[0]["load_duration"],
         "calibration_evidence": calibration_evidence(setup),
         "setup_input_tokens": [r["prompt_eval_count"] for r in setup],
         "setup_ns": sum(a["elapsed_ns"] for a in setup),
@@ -320,7 +334,7 @@ def verify(folder, model, revision=None):
         need((folder / name).read_bytes() == expected, f"{name} differs from replay")
     need(
         {p.name for p in folder.iterdir()}
-        == set(outputs) | {"plan.json", "ledger", "start.json", "end.json"},
+        == set(outputs) | {"plan.json", "ledger", "start.json", "end.json", "load.json"},
         "capture inventory",
     )
     return summary

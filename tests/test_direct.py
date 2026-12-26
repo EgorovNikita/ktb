@@ -62,6 +62,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.path == "/api/generate":
+            self.server.preload = body
+            self.send({"done": True, "done_reason": "load"})
+            return
         self.server.calls.append(body)
         n = len(self.server.calls)
         reason = {5: "refused", 6: "length"}.get(n, "stop")
@@ -171,7 +175,10 @@ class LocalServer(unittest.TestCase):
 
     def capture(self, guard=lambda: None):
         with redirect_stdout(io.StringIO()):
-            ledger.capture(self.folder, spec(), self.client, REV, guard)
+            load = self.client.preload(spec())
+            self.assertNotIn("prompt", self.server.preload)
+            self.assertNotIn("messages", self.server.preload)
+            ledger.capture(self.folder, spec(), self.client, REV, guard, preload=load)
 
     def test_unconfirmed_unload_stops_sequence(self):
         before = {"free_ram": 12 * 2**30, "free_mib": 21000, "disk_free": 2**32}
