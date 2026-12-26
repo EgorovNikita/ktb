@@ -53,7 +53,7 @@ def memberships(leaves):
     return dict(groups)
 
 
-def row_bounds(row, where, incompatible=True, switch=False):
+def row_bounds(row, where, incompatible=True, switch=False, stable=False):
     def check(ok, why):
         require(ok, f"{where}: {why}")
 
@@ -90,6 +90,10 @@ def row_bounds(row, where, incompatible=True, switch=False):
         check(max(0, x - n) <= both <= x // 2, f"impossible {key} pairs")
     check(0 <= ep - sp <= e - s, "pair support loss")
     check(c <= n and 1 + (c < n) <= d <= q - c, "distinct inputs or collisions")
+    if stable or not incompatible:
+        check(e - 2 * ep <= n - c, "stable collision with one exact side")
+    if not incompatible:
+        check(s - 2 * sp <= n - c, "unchanged collision with one supported side")
     if incompatible:
         check(sp <= n - c and s <= q - c, "incompatible trace collision")
     if switch:
@@ -151,7 +155,13 @@ def check_series(plan, series, policies, public):
                 require(
                     row[metric] == sum(part[metric] for part in parts), where + ": total drift " + metric
                 )
-            row_bounds(row, where, series != "unchanged", all(x[-1] == "switch" for x in group))
+            row_bounds(
+                row,
+                where,
+                series != "unchanged",
+                switch=all(x[-1] == "switch" for x in group),
+                stable=all(x[-1] == "stable" for x in group),
+            )
             require(
                 row["justified_grants"] == policies["stock"][key]["justified_grants"],
                 where + ": policy truth",

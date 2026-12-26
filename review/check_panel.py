@@ -17,10 +17,11 @@ from review import fixtures, recount_005  # noqa: E402
 from review.panel_bounds import NOISE, check_series, count, cross_series, require  # noqa: E402
 
 PLAN = "61c6253f7aa12e6c89d2578a3a14e81c233098c096f13bd9144880bbfcc3a39c"
-CURRENT = "a7220ea75c3115a52a4f11bffaf60a8234359740111996fcdd96ea7e23a6cec2"
+CURRENT = "a41c2302a982946c7a380b48a9d21f460afa3d7c4172ba43f36af38aacb4c58f"
 SUITE = "ebcb2268d491c92c3d96c3c22e221f2da4b7deb3cc5192cb22071148fdd94877"
 MAPPING = "b5b07a92cba6fc8abb4f661388a8029b07d36c0ce95e60b812fdd78fd9f16776"
 ADAPTER = "c9313a99a89f016be0c777031d07e8a21748cc64acad51e6e195898b705eb598"
+PRIVATE = "69d643985afebaac054fc4ed5b33083ae9affd6dcb39c369ee31ff75dd7df562"
 PRIMARY = {"audit": "simulation", "public": "development", "private": "fresh"}
 FIELDS = set(
     """core report_version snapshot python sdk adapter_sha256 mapping_sha256
@@ -137,7 +138,12 @@ def markdown(mode, series, policies, data):
     return "\n".join(lines) + "\n"
 
 
-def validate(root, require_private, current, expected_mode):
+def check_generated(folder, report, mode):
+    """Check writer output against the in-process result, without certifying an archive."""
+    _validate(Path(folder), False, True, mode, generated=report)
+
+
+def _validate(root, require_private, current, expected_mode, *, generated=None):
     blob = (root / "report.json").read_bytes()
     r = json.loads(blob, object_pairs_hook=strict)
     mode = r["mode"]
@@ -184,13 +190,13 @@ def validate(root, require_private, current, expected_mode):
         raise ValueError(f"summary.md mismatch on line {1 + expected[:i].count(chr(10))}")
     if public:
         recount_005.audit(root)
-    if require_private:
-        require(historical, "no independently pinned private record for this version")
+    if generated is not None:
+        require(generalize.encode(r) == generalize.encode(generated), "generated report drift")
+    elif private:
+        require(historical and digest(blob) == PRIVATE, "unrecognized private aggregate")
     if historical:
         # Only known archives can use the superseded source identity.
-        pins = set(fixtures.inventory().values()) | {
-            "69d643985afebaac054fc4ed5b33083ae9affd6dcb39c369ee31ff75dd7df562"
-        }
+        pins = {v for k, v in fixtures.inventory().items() if k.endswith("/report.json")} | {PRIVATE}
         require(digest(blob) in pins, "unknown historical report")
     return {
         "status": "PASS",
@@ -204,7 +210,7 @@ def validate(root, require_private, current, expected_mode):
 
 def inspect(root, *, require_private=False, current=False, expected_mode=None):
     try:
-        return validate(Path(root), require_private, current, expected_mode)
+        return _validate(Path(root), require_private, current, expected_mode)
     except (
         OSError,
         KeyError,

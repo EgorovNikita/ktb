@@ -80,6 +80,24 @@ class Bounds(unittest.TestCase):
             with self.assertRaises(ValueError):
                 row_bounds({**row, k: v}, k, switch=True)
 
+    def test_partial_stable_and_unchanged_collisions(self):
+        r = tally([0, 0, 1, 2], [(True, None), (True, 2), (False, 3)])
+        row_bounds(r, "partial", stable=True)
+        changed = {
+            **r,
+            "distinct_calls": 2,
+            "collisions": 2,
+            "supported": 0,
+            "supported_pairs": 0,
+            "retained_grants": 0,
+            "ungrounded_grants": 1,
+        }
+        with self.assertRaisesRegex(ValueError, "stable collision"):
+            row_bounds(changed, "complete", stable=True)
+        unchanged = {**changed, "rejected_swaps": 0, "exact": 2, "supported": 1}
+        with self.assertRaisesRegex(ValueError, "unchanged collision"):
+            row_bounds(unchanged, "unchanged", incompatible=False)
+
     def test_partition_and_equal_membership(self):
         groups = {"all": {"queries": 8, "collisions": 0, "distinct_calls": 4}}
         for name in ("left", "same", "right"):
@@ -139,6 +157,35 @@ class Reports(unittest.TestCase):
         )
         self.save()
         self.assertEqual(inspect(self.folder, current=True)["groups"], 2016)
+
+    def test_current_simulation_disguised_as_private(self):
+        self.r.update(mode="private", isolation="PASS")
+        del self.r["seed"]
+        data = self.r["measurement"]
+        self.r["measurement"] = {("fresh" if k == "simulation" else k): v for k, v in data.items()}
+        self.summary = generalize.summary(self.r).encode()
+        self.save()
+        for flags in ({}, {"current": True, "expected_mode": "private"}, {"require_private": True}):
+            with self.assertRaisesRegex(ValueError, "unrecognized private"):
+                inspect(self.folder, **flags)
+
+    def test_one_sided_exact_on_colliding_stable_leaf(self):
+        groups = self.r["measurement"]["simulation"]["constant"]
+        for key in (
+            "all",
+            "as_of",
+            "release",
+            "familiar",
+            "stable",
+            "as_of/familiar",
+            "as_of/familiar/stable",
+            "familiar/stable",
+            "as_of/release/familiar/stable",
+        ):
+            groups[key]["exact_pairs"] -= 1
+        self.save()
+        with self.assertRaisesRegex(ValueError, "stable collision"):
+            inspect(self.folder, current=True)
 
     def test_six_failures_with_current_source(self):
         for case in range(1, 7):
