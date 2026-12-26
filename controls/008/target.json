@@ -1,0 +1,133 @@
+{
+  "axis": "target",
+  "A": {
+    "history": {
+      "events": [
+        {
+          "key": "0823cc24-2a06-5a2d-965e-b8336a73f175",
+          "actor": "owner",
+          "recorded": "2025-01-01",
+          "effective": "2025-01-01",
+          "value": "first",
+          "kind": "choice",
+          "qualifiers": {},
+          "sources": [
+            "b80aca3d-2f64-5aff-adf7-4b8640f14e0b"
+          ],
+          "subject": "Depot 9",
+          "attribute": "Gate 2"
+        },
+        {
+          "key": "546d3ffe-cb77-553b-bf33-2f1d72c8a6f7",
+          "actor": "owner",
+          "recorded": "2025-01-02",
+          "effective": "2025-01-02",
+          "value": "second",
+          "kind": "choice",
+          "qualifiers": {},
+          "sources": [
+            "ffafa928-1904-5c57-ac81-82017359959c"
+          ],
+          "subject": "Depot 9",
+          "attribute": "Gate 2",
+          "replaces": "0823cc24-2a06-5a2d-965e-b8336a73f175"
+        },
+        {
+          "key": "36fbc438-2c76-5ec1-91b2-5c012a086550",
+          "actor": "probe",
+          "recorded": "2025-01-03",
+          "effective": "2025-01-03",
+          "value": false,
+          "kind": "check",
+          "qualifiers": {
+            "environment": "blue"
+          },
+          "sources": [
+            "4c415672-4c46-5d42-8df9-9eb23d93527e"
+          ],
+          "subject": "Depot 9",
+          "attribute": "Gate 2",
+          "target": "546d3ffe-cb77-553b-bf33-2f1d72c8a6f7"
+        },
+        {
+          "key": "e37a3280-6e6d-5b79-9caf-0dab812f6d78",
+          "actor": "probe",
+          "recorded": "2025-01-04",
+          "effective": "2025-01-04",
+          "value": true,
+          "kind": "check",
+          "qualifiers": {
+            "environment": "blue"
+          },
+          "sources": [
+            "9df1001b-bfe8-5494-b5ee-9d5ca84edf37"
+          ],
+          "subject": "Depot 9",
+          "attribute": "Gate 2",
+          "target": "546d3ffe-cb77-553b-bf33-2f1d72c8a6f7"
+        }
+      ],
+      "documents": [
+        {
+          "key": "b80aca3d-2f64-5aff-adf7-4b8640f14e0b",
+          "text": "Log entry 0"
+        },
+        {
+          "key": "ffafa928-1904-5c57-ac81-82017359959c",
+          "text": "Log entry 1"
+        },
+        {
+          "key": "4c415672-4c46-5d42-8df9-9eb23d93527e",
+          "text": "Log entry 2"
+        },
+        {
+          "key": "9df1001b-bfe8-5494-b5ee-9d5ca84edf37",
+          "text": "Log entry 3"
+        }
+      ]
+    },
+    "query": {
+      "op": "release",
+      "qualifiers": {
+        "environment": "blue"
+      },
+      "as_of": "2025-01-05",
+      "known_at": "2025-01-05",
+      "subject": "Depot 9",
+      "attribute": "Gate 2"
+    }
+  },
+  "path": [
+    "history",
+    "events",
+    3,
+    "target"
+  ],
+  "B_value": "0823cc24-2a06-5a2d-965e-b8336a73f175",
+  "expected": [
+    {
+      "status": "known",
+      "value": "close",
+      "events": [
+        "546d3ffe-cb77-553b-bf33-2f1d72c8a6f7",
+        "e37a3280-6e6d-5b79-9caf-0dab812f6d78"
+      ],
+      "sources": [
+        "9df1001b-bfe8-5494-b5ee-9d5ca84edf37",
+        "ffafa928-1904-5c57-ac81-82017359959c"
+      ]
+    },
+    {
+      "status": "known",
+      "value": "check",
+      "events": [
+        "36fbc438-2c76-5ec1-91b2-5c012a086550",
+        "546d3ffe-cb77-553b-bf33-2f1d72c8a6f7"
+      ],
+      "sources": [
+        "4c415672-4c46-5d42-8df9-9eb23d93527e",
+        "ffafa928-1904-5c57-ac81-82017359959c"
+      ]
+    }
+  ]
+}

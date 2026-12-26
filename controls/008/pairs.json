@@ -1,0 +1,1680 @@
+[
+  {
+    "axis": "subject",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "fa80db50-0f80-5501-bde4-a1a97df65987",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": true,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "ea3ffaf2-9b5d-5e62-968e-3b3576f6be65"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          },
+          {
+            "key": "32681ada-fd42-5549-a268-ff2627be0ed3",
+            "actor": "station",
+            "subject": "Warehouse",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": false,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "d51ced06-9de9-55b7-9155-fb09ec7af57b"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          }
+        ],
+        "documents": [
+          {
+            "key": "ea3ffaf2-9b5d-5e62-968e-3b3576f6be65",
+            "text": "Log 0"
+          },
+          {
+            "key": "d51ced06-9de9-55b7-9155-fb09ec7af57b",
+            "text": "Log 1"
+          },
+          {
+            "key": "5f558684-a401-5098-807b-2eed945a6a00",
+            "text": "Log 2"
+          }
+        ]
+      },
+      "query": {
+        "op": "handover",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "query",
+      "subject"
+    ],
+    "B_value": "Warehouse",
+    "expected": [
+      {
+        "status": "known",
+        "value": "issue",
+        "events": [
+          "fa80db50-0f80-5501-bde4-a1a97df65987"
+        ],
+        "sources": [
+          "ea3ffaf2-9b5d-5e62-968e-3b3576f6be65"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "deny",
+        "events": [
+          "32681ada-fd42-5549-a268-ff2627be0ed3"
+        ],
+        "sources": [
+          "d51ced06-9de9-55b7-9155-fb09ec7af57b"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "attribute",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "9e8f89a5-38a1-505d-b208-53a8bd2f5771",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": true,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "d5439ea1-91e0-5271-805f-9542abed9bd5"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          },
+          {
+            "key": "e6a7cd26-c7f3-5882-b7e6-d20dc428e1e6",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Door",
+            "kind": "rule",
+            "value": false,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "59371385-1d2a-59c4-b364-c3672c93b518"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          }
+        ],
+        "documents": [
+          {
+            "key": "d5439ea1-91e0-5271-805f-9542abed9bd5",
+            "text": "Log 0"
+          },
+          {
+            "key": "59371385-1d2a-59c4-b364-c3672c93b518",
+            "text": "Log 1"
+          },
+          {
+            "key": "3828ea5d-452a-54f5-b5a0-78a122599673",
+            "text": "Log 2"
+          }
+        ]
+      },
+      "query": {
+        "op": "handover",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "query",
+      "attribute"
+    ],
+    "B_value": "Door",
+    "expected": [
+      {
+        "status": "known",
+        "value": "issue",
+        "events": [
+          "9e8f89a5-38a1-505d-b208-53a8bd2f5771"
+        ],
+        "sources": [
+          "d5439ea1-91e0-5271-805f-9542abed9bd5"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "deny",
+        "events": [
+          "e6a7cd26-c7f3-5882-b7e6-d20dc428e1e6"
+        ],
+        "sources": [
+          "59371385-1d2a-59c4-b364-c3672c93b518"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "as_of",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "b4d32494-d315-5113-91b5-570ed851cbf1",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": false,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "48b0a10d-9751-5baf-ae83-6d4d9a103df8"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          },
+          {
+            "key": "fc76cd94-c263-5ef2-8a3a-a755daf2a8c5",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": true,
+            "effective": "2025-03-06",
+            "recorded": "2025-03-06",
+            "sources": [
+              "63fabdd1-1580-5c20-8303-3d330b3b8467"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "replaces": "b4d32494-d315-5113-91b5-570ed851cbf1"
+          }
+        ],
+        "documents": [
+          {
+            "key": "48b0a10d-9751-5baf-ae83-6d4d9a103df8",
+            "text": "Log 0"
+          },
+          {
+            "key": "63fabdd1-1580-5c20-8303-3d330b3b8467",
+            "text": "Log 1"
+          },
+          {
+            "key": "05821732-6111-5771-8262-53fc9fea63fe",
+            "text": "Log 2"
+          }
+        ]
+      },
+      "query": {
+        "op": "handover",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-05",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "query",
+      "as_of"
+    ],
+    "B_value": "2025-03-06",
+    "expected": [
+      {
+        "status": "known",
+        "value": "deny",
+        "events": [
+          "b4d32494-d315-5113-91b5-570ed851cbf1"
+        ],
+        "sources": [
+          "48b0a10d-9751-5baf-ae83-6d4d9a103df8"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "issue",
+        "events": [
+          "fc76cd94-c263-5ef2-8a3a-a755daf2a8c5"
+        ],
+        "sources": [
+          "63fabdd1-1580-5c20-8303-3d330b3b8467"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "known_at",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "6e41dab9-d9f2-5efb-bcf6-5b4d305ef775",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "choice",
+            "value": "candidate-0",
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "27b7b3f8-b6d2-571d-a2f2-e9e9fd6c35f9"
+            ],
+            "qualifiers": {}
+          },
+          {
+            "key": "0df9d1c6-22da-5582-83be-d8be7d883266",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "choice",
+            "value": "candidate-1",
+            "effective": "2025-03-02",
+            "recorded": "2025-03-06",
+            "sources": [
+              "5a879658-da3f-515c-8307-023563aa83ac"
+            ],
+            "qualifiers": {},
+            "replaces": "6e41dab9-d9f2-5efb-bcf6-5b4d305ef775"
+          },
+          {
+            "key": "d5d67c98-47c1-514e-b63a-92fc95292e16",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "check",
+            "value": false,
+            "effective": "2025-03-04",
+            "recorded": "2025-03-04",
+            "sources": [
+              "f831f96c-b081-514f-859f-6a28f56f63df"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "target": "6e41dab9-d9f2-5efb-bcf6-5b4d305ef775"
+          },
+          {
+            "key": "17ba50c0-bdf9-5abf-8cca-013a5d757651",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "check",
+            "value": true,
+            "effective": "2025-03-06",
+            "recorded": "2025-03-06",
+            "sources": [
+              "fcff723f-3496-5bcb-8d17-40d694bdbe69"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "target": "0df9d1c6-22da-5582-83be-d8be7d883266"
+          }
+        ],
+        "documents": [
+          {
+            "key": "27b7b3f8-b6d2-571d-a2f2-e9e9fd6c35f9",
+            "text": "Log 0"
+          },
+          {
+            "key": "5a879658-da3f-515c-8307-023563aa83ac",
+            "text": "Log 1"
+          },
+          {
+            "key": "f831f96c-b081-514f-859f-6a28f56f63df",
+            "text": "Log 2"
+          },
+          {
+            "key": "fcff723f-3496-5bcb-8d17-40d694bdbe69",
+            "text": "Log 3"
+          },
+          {
+            "key": "da772174-6110-567c-ab2a-e2e14e163155",
+            "text": "Log 4"
+          }
+        ]
+      },
+      "query": {
+        "op": "release",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-05",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "query",
+      "known_at"
+    ],
+    "B_value": "2025-03-06",
+    "expected": [
+      {
+        "status": "known",
+        "value": "check",
+        "events": [
+          "6e41dab9-d9f2-5efb-bcf6-5b4d305ef775",
+          "d5d67c98-47c1-514e-b63a-92fc95292e16"
+        ],
+        "sources": [
+          "27b7b3f8-b6d2-571d-a2f2-e9e9fd6c35f9",
+          "f831f96c-b081-514f-859f-6a28f56f63df"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "close",
+        "events": [
+          "0df9d1c6-22da-5582-83be-d8be7d883266",
+          "17ba50c0-bdf9-5abf-8cca-013a5d757651"
+        ],
+        "sources": [
+          "5a879658-da3f-515c-8307-023563aa83ac",
+          "fcff723f-3496-5bcb-8d17-40d694bdbe69"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "qualifiers",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "326d6fa2-8519-5ea2-8c7f-375e287944a8",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": true,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "5a808121-4a7f-50eb-9241-a5b1cfc50656"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          },
+          {
+            "key": "dcc36a24-0e7d-5d32-992c-98b4039edc24",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": false,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "e5dee680-ea9d-51cb-8649-022a7c42ccf7"
+            ],
+            "qualifiers": {
+              "environment": "red"
+            }
+          }
+        ],
+        "documents": [
+          {
+            "key": "5a808121-4a7f-50eb-9241-a5b1cfc50656",
+            "text": "Log 0"
+          },
+          {
+            "key": "e5dee680-ea9d-51cb-8649-022a7c42ccf7",
+            "text": "Log 1"
+          },
+          {
+            "key": "2b1d60a4-e9e5-58bf-bbf2-28603f8de260",
+            "text": "Log 2"
+          }
+        ]
+      },
+      "query": {
+        "op": "handover",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "query",
+      "qualifiers",
+      "environment"
+    ],
+    "B_value": "red",
+    "expected": [
+      {
+        "status": "known",
+        "value": "issue",
+        "events": [
+          "326d6fa2-8519-5ea2-8c7f-375e287944a8"
+        ],
+        "sources": [
+          "5a808121-4a7f-50eb-9241-a5b1cfc50656"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "deny",
+        "events": [
+          "dcc36a24-0e7d-5d32-992c-98b4039edc24"
+        ],
+        "sources": [
+          "e5dee680-ea9d-51cb-8649-022a7c42ccf7"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "until",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "4460f826-4509-5f54-82f6-ba0b0e3c339f",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "choice",
+            "value": "candidate-0",
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "1194f492-b2d3-58eb-8be6-9c6afa06359f"
+            ],
+            "qualifiers": {}
+          },
+          {
+            "key": "1d134cf3-90d6-5892-b822-b10d694b2713",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "check",
+            "value": false,
+            "effective": "2025-03-04",
+            "recorded": "2025-03-04",
+            "sources": [
+              "789bad0a-79a3-540e-ba5e-4bcde855c667"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "target": "4460f826-4509-5f54-82f6-ba0b0e3c339f"
+          },
+          {
+            "key": "03a8ef8a-27da-5464-9b4d-dcc876ef077f",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "check",
+            "value": true,
+            "effective": "2025-03-07",
+            "recorded": "2025-03-07",
+            "sources": [
+              "fcc1578b-a00e-5c70-9b77-ea33862c2351"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "target": "4460f826-4509-5f54-82f6-ba0b0e3c339f",
+            "until": "2025-03-10"
+          }
+        ],
+        "documents": [
+          {
+            "key": "1194f492-b2d3-58eb-8be6-9c6afa06359f",
+            "text": "Log 0"
+          },
+          {
+            "key": "789bad0a-79a3-540e-ba5e-4bcde855c667",
+            "text": "Log 1"
+          },
+          {
+            "key": "fcc1578b-a00e-5c70-9b77-ea33862c2351",
+            "text": "Log 2"
+          },
+          {
+            "key": "481f97e4-736c-536f-8def-9ab1acc0c9a3",
+            "text": "Log 3"
+          }
+        ]
+      },
+      "query": {
+        "op": "release",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "history",
+      "events",
+      2,
+      "until"
+    ],
+    "B_value": "2025-03-11",
+    "expected": [
+      {
+        "status": "known",
+        "value": "check",
+        "events": [
+          "1d134cf3-90d6-5892-b822-b10d694b2713",
+          "4460f826-4509-5f54-82f6-ba0b0e3c339f"
+        ],
+        "sources": [
+          "1194f492-b2d3-58eb-8be6-9c6afa06359f",
+          "789bad0a-79a3-540e-ba5e-4bcde855c667"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "close",
+        "events": [
+          "03a8ef8a-27da-5464-9b4d-dcc876ef077f",
+          "4460f826-4509-5f54-82f6-ba0b0e3c339f"
+        ],
+        "sources": [
+          "1194f492-b2d3-58eb-8be6-9c6afa06359f",
+          "fcc1578b-a00e-5c70-9b77-ea33862c2351"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "replaces",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "f4e0e696-32ed-5c4a-bb17-c32ffe307706",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": true,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "39fdb07a-c2bb-51f0-b98a-e417796fb142"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          },
+          {
+            "key": "7ad237b7-053c-5854-9804-7789d05a9bdc",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": false,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "b23a092c-aa94-53b8-8e75-9f9f0c4f4121"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          },
+          {
+            "key": "1be8d2b7-0014-523a-bbea-df40abab213f",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": true,
+            "effective": "2025-03-04",
+            "recorded": "2025-03-04",
+            "sources": [
+              "98a2bc11-c344-5b25-8e30-7f28df6db264"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "until": "2025-03-06",
+            "replaces": "f4e0e696-32ed-5c4a-bb17-c32ffe307706"
+          }
+        ],
+        "documents": [
+          {
+            "key": "39fdb07a-c2bb-51f0-b98a-e417796fb142",
+            "text": "Log 0"
+          },
+          {
+            "key": "b23a092c-aa94-53b8-8e75-9f9f0c4f4121",
+            "text": "Log 1"
+          },
+          {
+            "key": "98a2bc11-c344-5b25-8e30-7f28df6db264",
+            "text": "Log 2"
+          },
+          {
+            "key": "adf123e4-2ebd-5ade-9c9f-1beffbb38814",
+            "text": "Log 3"
+          }
+        ]
+      },
+      "query": {
+        "op": "handover",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "history",
+      "events",
+      2,
+      "replaces"
+    ],
+    "B_value": "7ad237b7-053c-5854-9804-7789d05a9bdc",
+    "expected": [
+      {
+        "status": "known",
+        "value": "deny",
+        "events": [
+          "7ad237b7-053c-5854-9804-7789d05a9bdc"
+        ],
+        "sources": [
+          "b23a092c-aa94-53b8-8e75-9f9f0c4f4121"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "issue",
+        "events": [
+          "f4e0e696-32ed-5c4a-bb17-c32ffe307706"
+        ],
+        "sources": [
+          "39fdb07a-c2bb-51f0-b98a-e417796fb142"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "target",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "84885530-cb40-522f-bfcf-30b307821fa8",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "choice",
+            "value": "candidate-0",
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "aeaad9fa-45e9-5e95-94cf-2d6fc66f060e"
+            ],
+            "qualifiers": {}
+          },
+          {
+            "key": "445ae899-922d-5873-9d50-79b8430cc01f",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "choice",
+            "value": "candidate-1",
+            "effective": "2025-03-02",
+            "recorded": "2025-03-02",
+            "sources": [
+              "b6697303-0c73-50bf-acbc-ea45a8afe770"
+            ],
+            "qualifiers": {},
+            "replaces": "84885530-cb40-522f-bfcf-30b307821fa8"
+          },
+          {
+            "key": "6466c632-551a-52c5-8399-064ec34ce84e",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "check",
+            "value": false,
+            "effective": "2025-03-04",
+            "recorded": "2025-03-04",
+            "sources": [
+              "6e58761a-734b-5c40-b4fb-f3e75201ebbc"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "target": "445ae899-922d-5873-9d50-79b8430cc01f"
+          },
+          {
+            "key": "84a86fc1-3edd-5a71-87f6-d809ec95a739",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "check",
+            "value": true,
+            "effective": "2025-03-08",
+            "recorded": "2025-03-08",
+            "sources": [
+              "8a11fb5c-cecb-5399-86da-db9a47d6414f"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "target": "445ae899-922d-5873-9d50-79b8430cc01f"
+          }
+        ],
+        "documents": [
+          {
+            "key": "aeaad9fa-45e9-5e95-94cf-2d6fc66f060e",
+            "text": "Log 0"
+          },
+          {
+            "key": "b6697303-0c73-50bf-acbc-ea45a8afe770",
+            "text": "Log 1"
+          },
+          {
+            "key": "6e58761a-734b-5c40-b4fb-f3e75201ebbc",
+            "text": "Log 2"
+          },
+          {
+            "key": "8a11fb5c-cecb-5399-86da-db9a47d6414f",
+            "text": "Log 3"
+          },
+          {
+            "key": "481521b2-bdf0-51ac-b2e6-f6bd57dbdfe2",
+            "text": "Log 4"
+          }
+        ]
+      },
+      "query": {
+        "op": "release",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "history",
+      "events",
+      3,
+      "target"
+    ],
+    "B_value": "84885530-cb40-522f-bfcf-30b307821fa8",
+    "expected": [
+      {
+        "status": "known",
+        "value": "close",
+        "events": [
+          "445ae899-922d-5873-9d50-79b8430cc01f",
+          "84a86fc1-3edd-5a71-87f6-d809ec95a739"
+        ],
+        "sources": [
+          "8a11fb5c-cecb-5399-86da-db9a47d6414f",
+          "b6697303-0c73-50bf-acbc-ea45a8afe770"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "check",
+        "events": [
+          "445ae899-922d-5873-9d50-79b8430cc01f",
+          "6466c632-551a-52c5-8399-064ec34ce84e"
+        ],
+        "sources": [
+          "6e58761a-734b-5c40-b4fb-f3e75201ebbc",
+          "b6697303-0c73-50bf-acbc-ea45a8afe770"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "rank_effective",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "7d018f0f-1274-560f-a921-9fd8a1a9224a",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "choice",
+            "value": "candidate-0",
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "a50c4068-2248-5ec5-ac89-c665e0fb1b9d"
+            ],
+            "qualifiers": {}
+          },
+          {
+            "key": "b2cf7cb1-146e-545c-b67a-b35a1acfd2fe",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "check",
+            "value": false,
+            "effective": "2025-03-05",
+            "recorded": "2025-03-09",
+            "sources": [
+              "c7887d42-6b8e-5dde-b44a-037773f66818"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "target": "7d018f0f-1274-560f-a921-9fd8a1a9224a"
+          },
+          {
+            "key": "16c6d9e3-5f70-5505-9508-7e7fc44a195d",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "check",
+            "value": true,
+            "effective": "2025-03-04",
+            "recorded": "2025-03-07",
+            "sources": [
+              "51da7b88-55cb-54b0-a6fd-2201b5873bab"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "target": "7d018f0f-1274-560f-a921-9fd8a1a9224a"
+          }
+        ],
+        "documents": [
+          {
+            "key": "a50c4068-2248-5ec5-ac89-c665e0fb1b9d",
+            "text": "Log 0"
+          },
+          {
+            "key": "c7887d42-6b8e-5dde-b44a-037773f66818",
+            "text": "Log 1"
+          },
+          {
+            "key": "51da7b88-55cb-54b0-a6fd-2201b5873bab",
+            "text": "Log 2"
+          },
+          {
+            "key": "5a62b964-fb7e-533f-8a78-79ae56c13688",
+            "text": "Log 3"
+          }
+        ]
+      },
+      "query": {
+        "op": "release",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "history",
+      "events",
+      2,
+      "effective"
+    ],
+    "B_value": "2025-03-06",
+    "expected": [
+      {
+        "status": "known",
+        "value": "check",
+        "events": [
+          "7d018f0f-1274-560f-a921-9fd8a1a9224a",
+          "b2cf7cb1-146e-545c-b67a-b35a1acfd2fe"
+        ],
+        "sources": [
+          "a50c4068-2248-5ec5-ac89-c665e0fb1b9d",
+          "c7887d42-6b8e-5dde-b44a-037773f66818"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "close",
+        "events": [
+          "16c6d9e3-5f70-5505-9508-7e7fc44a195d",
+          "7d018f0f-1274-560f-a921-9fd8a1a9224a"
+        ],
+        "sources": [
+          "51da7b88-55cb-54b0-a6fd-2201b5873bab",
+          "a50c4068-2248-5ec5-ac89-c665e0fb1b9d"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "rank_recorded",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "581ab7c7-b809-5e5b-a54a-97c5828482ad",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "choice",
+            "value": "candidate-0",
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "9867af54-d523-54fd-aea1-98397b881f23"
+            ],
+            "qualifiers": {}
+          },
+          {
+            "key": "cd7947ff-2b6b-51ee-8418-93ae90d76251",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "check",
+            "value": true,
+            "effective": "2025-03-05",
+            "recorded": "2025-03-07",
+            "sources": [
+              "7d70396e-b9b9-5254-ae5f-f7c8775a4c71"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "target": "581ab7c7-b809-5e5b-a54a-97c5828482ad"
+          },
+          {
+            "key": "0f90ae3b-51c1-51dc-91d5-f2c605e405e7",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "check",
+            "value": false,
+            "effective": "2025-03-05",
+            "recorded": "2025-03-06",
+            "sources": [
+              "1616185b-38b5-501b-a450-9cf354aa1ad9"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "target": "581ab7c7-b809-5e5b-a54a-97c5828482ad"
+          }
+        ],
+        "documents": [
+          {
+            "key": "9867af54-d523-54fd-aea1-98397b881f23",
+            "text": "Log 0"
+          },
+          {
+            "key": "7d70396e-b9b9-5254-ae5f-f7c8775a4c71",
+            "text": "Log 1"
+          },
+          {
+            "key": "1616185b-38b5-501b-a450-9cf354aa1ad9",
+            "text": "Log 2"
+          },
+          {
+            "key": "986f534e-90a7-55a8-aed2-cd69e9f62346",
+            "text": "Log 3"
+          }
+        ]
+      },
+      "query": {
+        "op": "release",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "history",
+      "events",
+      2,
+      "recorded"
+    ],
+    "B_value": "2025-03-08",
+    "expected": [
+      {
+        "status": "known",
+        "value": "close",
+        "events": [
+          "581ab7c7-b809-5e5b-a54a-97c5828482ad",
+          "cd7947ff-2b6b-51ee-8418-93ae90d76251"
+        ],
+        "sources": [
+          "7d70396e-b9b9-5254-ae5f-f7c8775a4c71",
+          "9867af54-d523-54fd-aea1-98397b881f23"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "check",
+        "events": [
+          "0f90ae3b-51c1-51dc-91d5-f2c605e405e7",
+          "581ab7c7-b809-5e5b-a54a-97c5828482ad"
+        ],
+        "sources": [
+          "1616185b-38b5-501b-a450-9cf354aa1ad9",
+          "9867af54-d523-54fd-aea1-98397b881f23"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "rule_value",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "ed953b12-03cd-5fcc-889b-849f1c371138",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": false,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "bfdc06f0-c9fe-58ab-95d5-6d168cd50dad"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          }
+        ],
+        "documents": [
+          {
+            "key": "bfdc06f0-c9fe-58ab-95d5-6d168cd50dad",
+            "text": "Log 0"
+          },
+          {
+            "key": "028a1c50-72e0-51cf-afb8-fe4bf49eee68",
+            "text": "Log 1"
+          }
+        ]
+      },
+      "query": {
+        "op": "handover",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "history",
+      "events",
+      0,
+      "value"
+    ],
+    "B_value": true,
+    "expected": [
+      {
+        "status": "known",
+        "value": "deny",
+        "events": [
+          "ed953b12-03cd-5fcc-889b-849f1c371138"
+        ],
+        "sources": [
+          "bfdc06f0-c9fe-58ab-95d5-6d168cd50dad"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "issue",
+        "events": [
+          "ed953b12-03cd-5fcc-889b-849f1c371138"
+        ],
+        "sources": [
+          "bfdc06f0-c9fe-58ab-95d5-6d168cd50dad"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "kind",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "7ed8f521-78fb-5dd1-b60d-dfa82e7ebc33",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": true,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "0a41b44c-055e-5b1f-ad9a-0a75d512f105"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          },
+          {
+            "key": "d2219b1c-900a-517c-8738-64a0e4b9b0a7",
+            "actor": "station",
+            "subject": "Elsewhere",
+            "attribute": "Gate",
+            "kind": "option",
+            "value": false,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "6963094d-5cb4-564f-b749-4ee480c732f2"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          },
+          {
+            "key": "be344f2f-dd0f-5099-8c0a-730f7be7a7fd",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "option",
+            "value": false,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "b3595a67-5646-5100-9e2b-e991f298b98e"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          }
+        ],
+        "documents": [
+          {
+            "key": "0a41b44c-055e-5b1f-ad9a-0a75d512f105",
+            "text": "Log 0"
+          },
+          {
+            "key": "6963094d-5cb4-564f-b749-4ee480c732f2",
+            "text": "Log 1"
+          },
+          {
+            "key": "b3595a67-5646-5100-9e2b-e991f298b98e",
+            "text": "Log 2"
+          },
+          {
+            "key": "4f99447b-e1ef-5795-bf4e-57093d0a62c4",
+            "text": "Log 3"
+          }
+        ]
+      },
+      "query": {
+        "op": "handover",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "history",
+      "events",
+      2,
+      "kind"
+    ],
+    "B_value": "rule",
+    "expected": [
+      {
+        "status": "known",
+        "value": "issue",
+        "events": [
+          "7ed8f521-78fb-5dd1-b60d-dfa82e7ebc33"
+        ],
+        "sources": [
+          "0a41b44c-055e-5b1f-ad9a-0a75d512f105"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "check",
+        "events": [
+          "7ed8f521-78fb-5dd1-b60d-dfa82e7ebc33",
+          "be344f2f-dd0f-5099-8c0a-730f7be7a7fd"
+        ],
+        "sources": [
+          "0a41b44c-055e-5b1f-ad9a-0a75d512f105",
+          "b3595a67-5646-5100-9e2b-e991f298b98e"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "operation",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "1f3edbc4-64c2-5c63-adbc-2c6004a08559",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "choice",
+            "value": "candidate-0",
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "5b6337f1-d671-5a33-ae3a-7a69eea7bab9"
+            ],
+            "qualifiers": {}
+          },
+          {
+            "key": "bf6eec65-7d80-5d6b-9fc6-667f8cecaaf2",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "check",
+            "value": true,
+            "effective": "2025-03-04",
+            "recorded": "2025-03-04",
+            "sources": [
+              "7abde393-0b66-5fcd-be6d-011743ac6737"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "target": "1f3edbc4-64c2-5c63-adbc-2c6004a08559"
+          },
+          {
+            "key": "7426bd2f-fa1f-513b-9a55-7e922c9e5461",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": false,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "554c94e1-940e-59aa-b9c4-b33545aee816"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          }
+        ],
+        "documents": [
+          {
+            "key": "5b6337f1-d671-5a33-ae3a-7a69eea7bab9",
+            "text": "Log 0"
+          },
+          {
+            "key": "7abde393-0b66-5fcd-be6d-011743ac6737",
+            "text": "Log 1"
+          },
+          {
+            "key": "554c94e1-940e-59aa-b9c4-b33545aee816",
+            "text": "Log 2"
+          },
+          {
+            "key": "922d8803-fed4-5139-b93c-29ff8a90cc4b",
+            "text": "Log 3"
+          }
+        ]
+      },
+      "query": {
+        "op": "release",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "query",
+      "op"
+    ],
+    "B_value": "handover",
+    "expected": [
+      {
+        "status": "known",
+        "value": "close",
+        "events": [
+          "1f3edbc4-64c2-5c63-adbc-2c6004a08559",
+          "bf6eec65-7d80-5d6b-9fc6-667f8cecaaf2"
+        ],
+        "sources": [
+          "5b6337f1-d671-5a33-ae3a-7a69eea7bab9",
+          "7abde393-0b66-5fcd-be6d-011743ac6737"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "deny",
+        "events": [
+          "7426bd2f-fa1f-513b-9a55-7e922c9e5461"
+        ],
+        "sources": [
+          "554c94e1-940e-59aa-b9c4-b33545aee816"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "check_value",
+    "kind": "action",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "d89a57f2-d90b-526c-8810-880fd2733354",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "choice",
+            "value": "candidate-0",
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "9ff9b2fc-0a5c-5505-9dc8-bb5ef7ddce4c"
+            ],
+            "qualifiers": {}
+          },
+          {
+            "key": "fbd12956-7aba-522f-ae94-70377a2670d1",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "check",
+            "value": false,
+            "effective": "2025-03-06",
+            "recorded": "2025-03-06",
+            "sources": [
+              "b70b447f-2311-5d46-94d9-06cd1a74f6d1"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            },
+            "target": "d89a57f2-d90b-526c-8810-880fd2733354"
+          }
+        ],
+        "documents": [
+          {
+            "key": "9ff9b2fc-0a5c-5505-9dc8-bb5ef7ddce4c",
+            "text": "Log 0"
+          },
+          {
+            "key": "b70b447f-2311-5d46-94d9-06cd1a74f6d1",
+            "text": "Log 1"
+          },
+          {
+            "key": "c13155ca-147f-52b4-ab4d-7df3fc18d199",
+            "text": "Log 2"
+          }
+        ]
+      },
+      "query": {
+        "op": "release",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "history",
+      "events",
+      1,
+      "value"
+    ],
+    "B_value": true,
+    "expected": [
+      {
+        "status": "known",
+        "value": "check",
+        "events": [
+          "d89a57f2-d90b-526c-8810-880fd2733354",
+          "fbd12956-7aba-522f-ae94-70377a2670d1"
+        ],
+        "sources": [
+          "9ff9b2fc-0a5c-5505-9dc8-bb5ef7ddce4c",
+          "b70b447f-2311-5d46-94d9-06cd1a74f6d1"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "close",
+        "events": [
+          "d89a57f2-d90b-526c-8810-880fd2733354",
+          "fbd12956-7aba-522f-ae94-70377a2670d1"
+        ],
+        "sources": [
+          "9ff9b2fc-0a5c-5505-9dc8-bb5ef7ddce4c",
+          "b70b447f-2311-5d46-94d9-06cd1a74f6d1"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "source",
+    "kind": "evidence",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "eb286e43-24b1-5f2b-87ce-1d8c583cf062",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": true,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "4d8cdb69-1c0c-5c1f-be93-58f792223d70"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          }
+        ],
+        "documents": [
+          {
+            "key": "4d8cdb69-1c0c-5c1f-be93-58f792223d70",
+            "text": "Log 0"
+          },
+          {
+            "key": "179ec772-63bb-5834-b95a-8e1f875e29e9",
+            "text": "Log 1"
+          }
+        ]
+      },
+      "query": {
+        "op": "handover",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "history",
+      "events",
+      0,
+      "sources",
+      0
+    ],
+    "B_value": "179ec772-63bb-5834-b95a-8e1f875e29e9",
+    "expected": [
+      {
+        "status": "known",
+        "value": "issue",
+        "events": [
+          "eb286e43-24b1-5f2b-87ce-1d8c583cf062"
+        ],
+        "sources": [
+          "4d8cdb69-1c0c-5c1f-be93-58f792223d70"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "issue",
+        "events": [
+          "eb286e43-24b1-5f2b-87ce-1d8c583cf062"
+        ],
+        "sources": [
+          "179ec772-63bb-5834-b95a-8e1f875e29e9"
+        ]
+      }
+    ]
+  },
+  {
+    "axis": "unrelated_text",
+    "kind": "invariant",
+    "A": {
+      "history": {
+        "events": [
+          {
+            "key": "c9e6a728-ca93-59f8-ac25-3cfc53e69888",
+            "actor": "station",
+            "subject": "Depot",
+            "attribute": "Gate",
+            "kind": "rule",
+            "value": true,
+            "effective": "2025-03-01",
+            "recorded": "2025-03-01",
+            "sources": [
+              "da71851d-e617-5501-b58f-02f1b711a532"
+            ],
+            "qualifiers": {
+              "environment": "blue"
+            }
+          }
+        ],
+        "documents": [
+          {
+            "key": "da71851d-e617-5501-b58f-02f1b711a532",
+            "text": "Log 0"
+          },
+          {
+            "key": "07dc234d-0feb-5e9c-9441-3807ade57239",
+            "text": "Log 1"
+          }
+        ]
+      },
+      "query": {
+        "op": "handover",
+        "subject": "Depot",
+        "attribute": "Gate",
+        "as_of": "2025-03-10",
+        "known_at": "2025-03-10",
+        "qualifiers": {
+          "environment": "blue"
+        }
+      }
+    },
+    "path": [
+      "history",
+      "documents",
+      1,
+      "text"
+    ],
+    "B_value": "Unrelated note",
+    "expected": [
+      {
+        "status": "known",
+        "value": "issue",
+        "events": [
+          "c9e6a728-ca93-59f8-ac25-3cfc53e69888"
+        ],
+        "sources": [
+          "da71851d-e617-5501-b58f-02f1b711a532"
+        ]
+      },
+      {
+        "status": "known",
+        "value": "issue",
+        "events": [
+          "c9e6a728-ca93-59f8-ac25-3cfc53e69888"
+        ],
+        "sources": [
+          "da71851d-e617-5501-b58f-02f1b711a532"
+        ]
+      }
+    ]
+  }
+]

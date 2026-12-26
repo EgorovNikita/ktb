@@ -4,6 +4,8 @@ KTB measures whether a reader can recover typed answers **and the evidence behin
 
 [KTB-007/1](DIRECT.md) tests direct local reading with one fresh message per request. Read the [paired model results](DIRECT_RESULTS.md). Planning, verification and tests run offline. Only the explicit live command can submit prompts.
 
+[KTB-008/1](NECESSITY.md) checks which single changes force a different action or proof. Generate and verify paired histories offline with a deterministic message-only reader.
+
 Read the [measured results](RESULTS.md) for the pilot reconciliation, control failures and transfer comparison.
 
 ## Reproduce the comparison
