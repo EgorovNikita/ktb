@@ -133,9 +133,14 @@ def summarize(cases, trials):
                 for target in a:
                     cells[cohort, arm, family, target].append((index, condition, a[target], b[target]))
                     count[target] += sum(line(x) == line(y) for x, y in zip(a[target], b[target], strict=True))
-                for gold, read in zip(expected, actual, strict=True):
+                from_history = {r["id"]: r for r in history["facts"]}
+                for q, gold, read in zip(queries, expected, actual, strict=True):
                     denied = gold["status"] == "denied"
                     require(not denied or line(gold) == line(read))
+                    early = any(from_history[key]["since"] > q["as_of"] or
+                                from_history[key]["seen"] > q["known_at"] for key in read["evidence"])
+                    require(arm != "full" or not early)
+                    count["premature_citations"] += early
                     count["required_denials"] += denied
                     count["extra_denials"] += not denied and read["status"] == "denied"
     end = object()

@@ -171,7 +171,8 @@ class Compatibility(unittest.TestCase):
         good = decide(h, q)
         for altered in [dict(good, evidence=good["evidence"][::-1]), dict(good, sources=good["sources"][:-1]),
                         dict(good, evidence=["a", "b", "r", "w", "z"]), dict(good, trace=[]),
-                        dict(good, status=False), dict(good, qid="next")]:
+                        dict(good, status=False), dict(good, qid="next"), {**good, 0: False},
+                        dict(good, evidence=[{"bad"}]), dict(good, sources=[False])]:
             with self.assertRaises(ValueError):
                 audit(h, q, altered)
         with self.assertRaises(ValueError):
@@ -214,6 +215,8 @@ class Compatibility(unittest.TestCase):
                 self.assertEqual(row["correct"], 8 if row["family"] == "familiar" else
                                  dict(full=8, no_seen=6, no_since=6, final=5)[row["arm"]])
         self.assertEqual({row["arm"] for row in totals["counts"]}, set(ARMS))
+        early = {row["arm"]: row["premature_citations"] for row in totals["counts"] if row["family"] == "new"}
+        self.assertEqual(early, {"full": 0, "no_seen": 4, "no_since": 4, "final": 10})
         for key in ["index", "message", "restored", "answers", "packet_sha256"]:
             altered = deepcopy(trials[0])
             if key == "index":
@@ -230,3 +233,40 @@ class Compatibility(unittest.TestCase):
                 summarize(cases, [altered, *trials[1:]])
         with self.assertRaises(ValueError):
             summarize(cases, [*trials, False])
+
+    def test_strict_witness_types_after_resealing(self):
+        import io
+        from contextlib import redirect_stdout
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from controls.recount_compat import recount
+        from ktb.compat.study import manifest
+
+        data = dataset(plan(211, 613, 1))
+        cases = data[:8] + data[-8:]
+        trials = list(measure(cases))
+        original = summarize(cases, trials)
+        with TemporaryDirectory() as work, redirect_stdout(io.StringIO()):
+            folder = Path(work)
+            (folder / "cases.jsonl").write_bytes(b"".join(map(line, cases)))
+            (folder / "trials.jsonl").write_bytes(b"".join(map(line, trials)))
+            (folder / "design.json").write_bytes(line(plan(211, 613, 1)))
+
+            def reseal(report):
+                (folder / "summary.json").write_bytes(line(report))
+                (folder / "manifest.json").write_bytes(manifest(folder))
+
+            reseal(original)
+            recount(folder)
+            for field, corrupt in [("cases", [False, 4]), ("cases", [-1, 4]), ("coordinate", False),
+                                   ("coordinate", -6), ("coordinate", 6), ("extra", True)]:
+                report = deepcopy(original)
+                cell = next(r for r in report["matrix"] if r["cohort"] == "base"
+                            and r["target"] == "status" and r["arm"] == "no_seen" and r["family"] == "new")
+                self.assertEqual(cell["witness"]["cases"], [0, 4])
+                self.assertEqual(cell["witness"]["coordinate"], 0)
+                cell["witness"][field] = corrupt
+                reseal(report)
+                with self.subTest(field=field, value=corrupt), self.assertRaises(ValueError):
+                    recount(folder)

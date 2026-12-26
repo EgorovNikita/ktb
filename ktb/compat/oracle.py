@@ -54,7 +54,12 @@ def reference(history, query):
 def audit(history, query, row):
     """Check exact types, source bindings, order and absence of surplus output."""
     expected = reference(history, query)
-    if type(row) is not dict or type(row.get("evidence")) is not list or type(row.get("sources")) is not list:
+    if type(row) is not dict or row.keys() != expected.keys():
         raise ValueError("invalid answer shape")
+    for field in ("evidence", "sources"):
+        if type(row[field]) is not list or any(type(key) is not str for key in row[field]):
+            raise ValueError("invalid citation")
+    if type(row["qid"]) is not str or type(row["status"]) is not str:
+        raise ValueError("invalid result type")
     if line(row) != line(expected):
         raise ValueError("answer differs from raw records")

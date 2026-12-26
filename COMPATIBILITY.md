@@ -97,7 +97,8 @@ for query in case["queries"]["familiar"]:
 For this case the statuses are allow, block, denied, block, block, denied.
 In a separate reader send only the packet over a protected channel.
 The verifier needs the raw history and belongs on the trusted side.
-The program launches a receiving process and a second answering process
+Identify a study by its Git commit and design digest alongside the
+package version. The program launches a receiving process and a second answering process
 with fresh working directories, separate from the evaluator. It sends
 one question at a time. This is data separation within trusted local
 software. It does not sandbox arbitrary code.
@@ -196,8 +197,13 @@ separately. There is no assumed cross-history cache.
 | final | 34,816 | 10,368 | 202,200 | 128,768 | 376,152 | 358,464 |
 
 Smaller payloads bring no net input savings here. The final arm also
-produces 48 additional denials. Shorter replies from failed tasks do
-not represent equally useful work. This byte count excludes local process
+produces 48 additional denials. The `premature_citations` column counts
+queries that cite at least one fact before its actual effective or
+registration tick. The full arm has zero such queries. Dropping either
+clock causes 64 of 768 and dropping both causes 160 of 768. These are
+errors inside the trusted synthetic comparison. Never use the reduced
+histories for disclosure decisions. A smaller reply caused by a refusal
+does not represent equally useful work. This byte count excludes local process
 framing, software distribution and transport security. No model is called.
 
 ## What the checks establish

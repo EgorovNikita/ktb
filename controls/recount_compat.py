@@ -50,6 +50,8 @@ def inspect(row, case):
     for family, qs in case["queries"].items():
         for q, reply in zip(qs, row["answers"][family], strict=True):
             check(set(reply) == {"qid", "evidence", "sources", "status"} and reply["qid"] == q["qid"])
+            check(reply["status"] in ("allow", "block", "unknown", "conflict", "denied"))
+            check(type(q["local"]["reviewed"]) is bool)
             check(reply["evidence"] == sorted(set(reply["evidence"])))
             check(reply["sources"] == sorted(ids[key] for key in reply["evidence"]))
             check(set(reply["sources"]).isdisjoint(q["local"]["hidden"]))
@@ -64,17 +66,24 @@ def witness(entry, by_case, cases):
     if entry["ambiguous"] == 0:
         check(w is None)
         return
+    check(type(w) is dict and set(w) == {"cases", "coordinate", "change", "message_sha256"})
+    check(type(w["cases"]) is list and len(w["cases"]) == 2)
     i, j = w["cases"]
-    check(i < j and cases[i]["block"] == cases[j]["block"])
+    check(type(i) is int and type(j) is int and 0 <= i < j < len(cases))
+    check(i in by_case and j in by_case and cases[i]["block"] == cases[j]["block"])
+    check(pack(cases[i]["queries"]) == pack(cases[j]["queries"]))
     x, y = by_case[i], by_case[j]
     check(x[0] == y[0] and x[1] != y[1])
     check(sha256(x[0]).hexdigest() == w["message_sha256"])
     if entry["target"] != "W":
         q = w["coordinate"]
-        check(pack(json.loads(x[1])[q]) != pack(json.loads(y[1])[q]))
+        left, right = json.loads(x[1]), json.loads(y[1])
+        check(type(q) is int and 0 <= q < len(left) == len(right))
+        check(pack(left[q]) != pack(right[q]))
     else:
         check(w["coordinate"] is None)
     a, b = [cases[k]["history"]["facts"] for k in (i, j)]
+    check(all(r.keys() == s.keys() for r, s in zip(a, b, strict=True)))
     diff = [[n, key, r[key], s[key]] for n, (r, s) in enumerate(zip(a, b, strict=True))
             for key in r if pack(r[key]) != pack(s[key])]
     check(pack(diff) == pack([w["change"]]))
@@ -106,9 +115,14 @@ def recount(folder):
                     stats[field + "_bytes"] += len(frame)
                 stats["questions"] += len(qs)
                 stats["histories"] += 1
-                for a, b in zip(gold[family], actual, strict=True):
+                for q, a, b in zip(qs, gold[family], actual, strict=True):
                     denied = a["status"] == "denied"
                     check(not denied or pack(a) == pack(b))
+                    eligible = {f["id"] for f in case["history"]["facts"]
+                                if f["since"] <= q["as_of"] and f["seen"] <= q["known_at"]}
+                    premature = not eligible.issuperset(b["evidence"])
+                    check(not premature or arm != "full")
+                    stats["premature_citations"] += premature
                     stats["required_denials"] += denied
                     stats["extra_denials"] += not denied and b["status"] == "denied"
                 for target, expected in targets(gold[family]).items():
@@ -118,7 +132,7 @@ def recount(folder):
     end = object()
     check(next(measured, end) is end)
     summary, = rows(folder / "summary.json")
-    check(summary["format"] == "compatibility-results/1")
+    check(set(summary) == {"format", "matrix", "counts"} and summary["format"] == "compatibility-results/1")
     for entry in summary["matrix"]:
         label = [entry[k] for k in ("cohort", "arm", "family", "target")]
         table = points.pop(tuple(label))
@@ -130,6 +144,8 @@ def recount(folder):
                         blocks_with_error=len({cases[i]["block"] for i in failures}),
                         sufficient=bad == 0, witness=entry["witness"])
         check(pack(entry) == pack(expected) and entry["correct"] <= best)
+        if entry["arm"] == "full":
+            check(entry["correct"] == best == len(table))
         witness(entry, table, cases)
     for entry in summary["counts"]:
         key = {k: entry[k] for k in ("cohort", "arm", "family")}

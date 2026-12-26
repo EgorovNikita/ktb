@@ -59,6 +59,8 @@ Without the revocation's registration date at most **96/128** exact
 vectors remain recoverable. Keeping only the final revocation state
 lowers that ceiling to **80/128**. Each vector includes all six decisions
 and their complete citations. The variants within a block are related.
+The shortened histories can cite a withdrawal before the original
+registration. Keep them inside the experiment.
 
 To integrate the reader, call `ktb.compat.decide(history, query)` inside a
 trusted application with a fresh local policy. For a separate answer
