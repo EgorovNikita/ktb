@@ -1,0 +1,268 @@
+[
+  {
+    "id": "role",
+    "world": "radio",
+    "question": "Q2",
+    "change": {
+      "event": "s4",
+      "field": "kind",
+      "op": "replace",
+      "before": "rule",
+      "after": "fact"
+    },
+    "expected_A": {
+      "status": "known",
+      "value": "issue",
+      "sources": [
+        "e7"
+      ]
+    },
+    "expected_B": {
+      "status": "known",
+      "value": "check",
+      "sources": []
+    }
+  },
+  {
+    "id": "scope",
+    "world": "greenhouse",
+    "question": "Q2",
+    "change": {
+      "event": "j2",
+      "field": "qualifiers",
+      "op": "remove",
+      "before": {
+        "zone": "nursery"
+      }
+    },
+    "expected_A": {
+      "status": "known",
+      "value": "check",
+      "sources": [
+        "i8"
+      ]
+    },
+    "expected_B": {
+      "status": "known",
+      "value": "close",
+      "sources": [
+        "i8",
+        "p4"
+      ]
+    }
+  },
+  {
+    "id": "scalar_type",
+    "world": "observatory",
+    "question": "Q1",
+    "change": {
+      "event": "p8",
+      "field": "value",
+      "op": "replace",
+      "before": 0,
+      "after": "0"
+    },
+    "expected_A": {
+      "status": "known",
+      "value": 0,
+      "sources": [
+        "s2"
+      ]
+    },
+    "expected_B": {
+      "status": "known",
+      "value": "0",
+      "sources": [
+        "s2"
+      ]
+    }
+  },
+  {
+    "id": "check_target",
+    "world": "concert",
+    "question": "Q5",
+    "change": {
+      "event": "c7",
+      "field": "target",
+      "op": "replace",
+      "before": "z2",
+      "after": "n8"
+    },
+    "expected_A": {
+      "status": "known",
+      "value": "close",
+      "sources": [
+        "s3",
+        "h5"
+      ]
+    },
+    "expected_B": {
+      "status": "known",
+      "value": "check",
+      "sources": [
+        "s3"
+      ]
+    }
+  },
+  {
+    "id": "rationale",
+    "world": "concert",
+    "question": "Q2",
+    "change": {
+      "event": "z2",
+      "field": "reason",
+      "op": "replace",
+      "before": "visibility",
+      "after": "acoustics"
+    },
+    "expected_A": {
+      "status": "known",
+      "value": "visibility",
+      "sources": [
+        "s3"
+      ]
+    },
+    "expected_B": {
+      "status": "known",
+      "value": "acoustics",
+      "sources": [
+        "s3"
+      ]
+    }
+  },
+  {
+    "id": "registered",
+    "world": "rental",
+    "question": "Q1",
+    "change": {
+      "event": "b3",
+      "field": "recorded",
+      "op": "replace",
+      "before": "2026-03-14",
+      "after": "2026-03-12"
+    },
+    "expected_A": {
+      "status": "known",
+      "value": "issue",
+      "sources": [
+        "k2"
+      ]
+    },
+    "expected_B": {
+      "status": "known",
+      "value": "deny",
+      "sources": [
+        "t5"
+      ]
+    }
+  },
+  {
+    "id": "effective",
+    "world": "radio",
+    "question": "Q2",
+    "change": {
+      "event": "s4",
+      "field": "effective",
+      "op": "replace",
+      "before": "2026-06-02",
+      "after": "2026-06-04"
+    },
+    "expected_A": {
+      "status": "known",
+      "value": "issue",
+      "sources": [
+        "e7"
+      ]
+    },
+    "expected_B": {
+      "status": "known",
+      "value": "check",
+      "sources": []
+    }
+  },
+  {
+    "id": "explicit_end",
+    "world": "rental",
+    "question": "Q1",
+    "change": {
+      "event": "r7",
+      "field": "until",
+      "op": "add",
+      "after": "2026-03-12"
+    },
+    "expected_A": {
+      "status": "known",
+      "value": "issue",
+      "sources": [
+        "k2"
+      ]
+    },
+    "expected_B": {
+      "status": "known",
+      "value": "check",
+      "sources": []
+    }
+  },
+  {
+    "id": "supersession",
+    "world": "observatory",
+    "question": "Q5",
+    "change": {
+      "event": "z9",
+      "field": "replaces",
+      "op": "remove",
+      "before": "p8"
+    },
+    "expected_A": {
+      "status": "known",
+      "value": 2.5,
+      "sources": [
+        "b5"
+      ]
+    },
+    "expected_B": {
+      "status": "conflict",
+      "value": null,
+      "sources": [
+        "s2",
+        "b5"
+      ]
+    }
+  },
+  {
+    "id": "source_identity",
+    "world": "concert",
+    "question": "Q5",
+    "change": {
+      "event": "c7",
+      "field": "sources",
+      "op": "replace",
+      "before": [
+        "h5"
+      ],
+      "after": [
+        "h6"
+      ]
+    },
+    "expected_A": {
+      "status": "known",
+      "value": "close",
+      "sources": [
+        "s3",
+        "h5"
+      ]
+    },
+    "expected_B": {
+      "status": "known",
+      "value": "close",
+      "sources": [
+        "s3",
+        "h6"
+      ]
+    },
+    "duplicate_document_in_both": {
+      "source": "h5",
+      "new_key": "h6"
+    }
+  }
+]

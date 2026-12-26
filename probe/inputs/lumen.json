@@ -1,0 +1,62 @@
+{
+  "events": [
+    {
+      "key": "l3",
+      "actor": "owner",
+      "subject": "Lumen",
+      "attribute": "channel",
+      "kind": "choice",
+      "value": "north",
+      "effective": "2026-02-01",
+      "recorded": "2026-02-01",
+      "sources": [
+        "q7"
+      ]
+    },
+    {
+      "key": "q7",
+      "actor": "owner",
+      "subject": "Lumen",
+      "attribute": "channel",
+      "kind": "choice",
+      "value": "south",
+      "replaces": "l3",
+      "effective": "2026-02-12",
+      "recorded": "2026-02-14",
+      "sources": [
+        "b9"
+      ]
+    },
+    {
+      "key": "b9",
+      "actor": "probe",
+      "subject": "Lumen",
+      "attribute": "channel",
+      "kind": "check",
+      "value": true,
+      "target": "q7",
+      "qualifiers": {
+        "environment": "production"
+      },
+      "effective": "2026-02-15",
+      "recorded": "2026-02-15",
+      "sources": [
+        "l3"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "key": "b9",
+      "text": "On February 14, the team recorded a channel change for Lumen. Effective February 12, south replaces north."
+    },
+    {
+      "key": "l3",
+      "text": "On February 15, a production check confirmed Lumen's new south channel."
+    },
+    {
+      "key": "q7",
+      "text": "On February 1, the team approved the north channel for Lumen."
+    }
+  ]
+}

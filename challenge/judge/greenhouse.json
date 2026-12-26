@@ -1,0 +1,96 @@
+[
+  {
+    "id": "Q1",
+    "question": "Is the reason for choosing pulse irrigation known?",
+    "query": {
+      "op": "reason",
+      "subject": "Fern",
+      "attribute": "irrigation",
+      "as_of": "2026-08-02",
+      "known_at": "2026-08-02"
+    },
+    "expected": {
+      "status": "unknown",
+      "value": null,
+      "sources": []
+    }
+  },
+  {
+    "id": "Q2",
+    "question": "Can we close the general check on August 4 without specifying a zone?",
+    "query": {
+      "op": "release",
+      "subject": "Fern",
+      "attribute": "irrigation",
+      "as_of": "2026-08-04",
+      "known_at": "2026-08-04"
+    },
+    "expected": {
+      "status": "known",
+      "value": "check",
+      "sources": [
+        "i8"
+      ]
+    }
+  },
+  {
+    "id": "Q3",
+    "question": "Can we close the nursery check on August 4?",
+    "query": {
+      "op": "release",
+      "subject": "Fern",
+      "attribute": "irrigation",
+      "as_of": "2026-08-04",
+      "known_at": "2026-08-04",
+      "qualifiers": {
+        "zone": "nursery"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": "close",
+      "sources": [
+        "i8",
+        "p4"
+      ]
+    }
+  },
+  {
+    "id": "Q4",
+    "question": "What was the result of the general check by August 5?",
+    "query": {
+      "op": "verified",
+      "subject": "Fern",
+      "attribute": "irrigation",
+      "as_of": "2026-08-05",
+      "known_at": "2026-08-05"
+    },
+    "expected": {
+      "status": "known",
+      "value": false,
+      "sources": [
+        "i8",
+        "d9"
+      ]
+    }
+  },
+  {
+    "id": "Q5",
+    "question": "What action follows from the general check on August 5?",
+    "query": {
+      "op": "release",
+      "subject": "Fern",
+      "attribute": "irrigation",
+      "as_of": "2026-08-05",
+      "known_at": "2026-08-05"
+    },
+    "expected": {
+      "status": "known",
+      "value": "check",
+      "sources": [
+        "i8",
+        "d9"
+      ]
+    }
+  }
+]

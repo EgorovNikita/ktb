@@ -1,0 +1,89 @@
+{
+  "events": [
+    {
+      "key": "r7",
+      "actor": "manager",
+      "subject": "Iris",
+      "attribute": "camera",
+      "kind": "rule",
+      "value": true,
+      "effective": "2026-03-01",
+      "recorded": "2026-03-01",
+      "sources": [
+        "k2"
+      ],
+      "qualifiers": {
+        "recipient": "Maya"
+      }
+    },
+    {
+      "key": "b3",
+      "actor": "manager",
+      "subject": "Iris",
+      "attribute": "camera",
+      "kind": "rule",
+      "value": false,
+      "effective": "2026-03-12",
+      "recorded": "2026-03-14",
+      "sources": [
+        "t5"
+      ],
+      "replaces": "r7",
+      "qualifiers": {
+        "recipient": "Maya"
+      }
+    },
+    {
+      "key": "f9",
+      "actor": "manager",
+      "subject": "Iris",
+      "attribute": "camera",
+      "kind": "rule",
+      "value": true,
+      "effective": "2026-03-01",
+      "recorded": "2026-03-01",
+      "sources": [
+        "h6"
+      ],
+      "qualifiers": {
+        "recipient": "Yan"
+      },
+      "until": "2026-03-12"
+    },
+    {
+      "key": "a4",
+      "actor": "manager",
+      "subject": "Iris",
+      "attribute": "camera",
+      "kind": "rule",
+      "value": false,
+      "effective": "2026-03-12",
+      "recorded": "2026-03-14",
+      "sources": [
+        "r7"
+      ],
+      "replaces": "f9",
+      "qualifiers": {
+        "recipient": "Yan"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "key": "r7",
+      "text": "On March 14, the office recorded a ban for Yan effective March 12. It replaced the March authorization."
+    },
+    {
+      "key": "h6",
+      "text": "On March 1, Yan received authorization to collect the camera until the start of March 12."
+    },
+    {
+      "key": "t5",
+      "text": "On March 14, the office recorded a ban on releasing the camera to Maya, effective March 12. It replaced the March 1 authorization."
+    },
+    {
+      "key": "k2",
+      "text": "Maya may collect the Iris camera starting March 1. No end date is specified."
+    }
+  ]
+}

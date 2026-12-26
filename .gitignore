@@ -1,0 +1,10 @@
+__pycache__/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+runs/
+.venv/
+node_modules/
+HANDOFF.md
+*.zip

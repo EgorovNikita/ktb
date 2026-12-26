@@ -1,0 +1,199 @@
+[
+  {
+    "id": "H1",
+    "query": {
+      "op": "current",
+      "subject": "Cedar",
+      "attribute": "key",
+      "as_of": "2026-10-05",
+      "known_at": "2026-10-05",
+      "qualifiers": {
+        "recipient": "Irina"
+      }
+    },
+    "question": "Was Irina allowed to collect the Cedar key on October 5?",
+    "expected": {
+      "status": "known",
+      "value": true,
+      "sources": [
+        "s8"
+      ]
+    }
+  },
+  {
+    "id": "H2",
+    "query": {
+      "op": "current",
+      "subject": "Cedar",
+      "attribute": "key",
+      "as_of": "2026-10-06",
+      "known_at": "2026-10-06",
+      "qualifiers": {
+        "recipient": "Irina"
+      }
+    },
+    "question": "Was an order in effect at the start of October 6?",
+    "expected": {
+      "status": "unknown",
+      "value": null,
+      "sources": []
+    }
+  },
+  {
+    "id": "H3",
+    "query": {
+      "op": "current",
+      "subject": "Cedar",
+      "attribute": "key",
+      "as_of": "2026-10-08",
+      "known_at": "2026-10-08",
+      "qualifiers": {
+        "recipient": "Irina"
+      }
+    },
+    "question": "Was the status of the Cedar key request known on October 8?",
+    "expected": {
+      "status": "unknown",
+      "value": null,
+      "sources": []
+    }
+  },
+  {
+    "id": "H4",
+    "query": {
+      "op": "current",
+      "subject": "Cedar",
+      "attribute": "key",
+      "as_of": "2026-10-10",
+      "known_at": "2026-10-10",
+      "qualifiers": {
+        "recipient": "Irina"
+      }
+    },
+    "question": "What did the records available on October 10 say about that day's request?",
+    "expected": {
+      "status": "unknown",
+      "value": null,
+      "sources": []
+    }
+  },
+  {
+    "id": "H5",
+    "query": {
+      "op": "current",
+      "subject": "Maple",
+      "attribute": "key",
+      "as_of": "2026-10-08",
+      "known_at": "2026-10-08",
+      "qualifiers": {
+        "recipient": "Irina"
+      }
+    },
+    "question": "Was collection at Maple allowed on October 8?",
+    "expected": {
+      "status": "known",
+      "value": true,
+      "sources": [
+        "d8"
+      ]
+    }
+  },
+  {
+    "id": "H6",
+    "query": {
+      "op": "current",
+      "subject": "Cedar",
+      "attribute": "shelf",
+      "as_of": "2026-10-16",
+      "known_at": "2026-10-16"
+    },
+    "question": "Which shelf holds the Cedar key according to the two records?",
+    "expected": {
+      "status": "conflict",
+      "value": null,
+      "sources": [
+        "j5",
+        "h4"
+      ]
+    }
+  },
+  {
+    "id": "H7",
+    "query": {
+      "op": "current",
+      "subject": "Cedar",
+      "attribute": "custodian",
+      "as_of": "2026-10-16",
+      "known_at": "2026-10-16"
+    },
+    "question": "Who is the custodian of the Cedar key on October 16?",
+    "expected": {
+      "status": "known",
+      "value": "Mira",
+      "sources": [
+        "k1"
+      ]
+    }
+  },
+  {
+    "id": "H8",
+    "query": {
+      "op": "current",
+      "subject": "Cedar",
+      "attribute": "key",
+      "as_of": "2026-10-16",
+      "known_at": "2026-10-16",
+      "qualifiers": {
+        "recipient": "Oleg"
+      }
+    },
+    "question": "Is there an order covering Oleg at Cedar?",
+    "expected": {
+      "status": "unknown",
+      "value": null,
+      "sources": []
+    }
+  },
+  {
+    "id": "H9",
+    "query": {
+      "op": "current",
+      "subject": "Cedar",
+      "attribute": "key",
+      "as_of": "2026-10-10",
+      "known_at": "2026-10-11",
+      "qualifiers": {
+        "recipient": "Irina"
+      }
+    },
+    "question": "What was in effect on October 10 according to the records available on October 11?",
+    "expected": {
+      "status": "known",
+      "value": true,
+      "sources": [
+        "e6"
+      ]
+    }
+  },
+  {
+    "id": "H10",
+    "query": {
+      "op": "handover",
+      "subject": "Cedar",
+      "attribute": "key",
+      "as_of": "2026-10-16",
+      "known_at": "2026-10-16",
+      "qualifiers": {
+        "recipient": "Irina"
+      }
+    },
+    "question": "How should the Cedar workshop handle Irina's request?",
+    "expected": {
+      "status": "known",
+      "value": "issue",
+      "sources": [
+        "e6"
+      ]
+    }
+  }
+]

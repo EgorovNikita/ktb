@@ -1,0 +1,101 @@
+[
+  {
+    "id": "Q1",
+    "question": "How should we handle a June 3 request with no channel specified?",
+    "query": {
+      "op": "handover",
+      "subject": "Cobalt",
+      "attribute": "audio_copy",
+      "as_of": "2026-06-03",
+      "known_at": "2026-06-03"
+    },
+    "expected": {
+      "status": "known",
+      "value": "check",
+      "sources": []
+    }
+  },
+  {
+    "id": "Q2",
+    "question": "How should we handle a June 3 request for the podcast?",
+    "query": {
+      "op": "handover",
+      "subject": "Cobalt",
+      "attribute": "audio_copy",
+      "as_of": "2026-06-03",
+      "known_at": "2026-06-03",
+      "qualifiers": {
+        "channel": "podcast"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": "issue",
+      "sources": [
+        "e7"
+      ]
+    }
+  },
+  {
+    "id": "Q3",
+    "question": "What was the status for the podcast on June 5?",
+    "query": {
+      "op": "current",
+      "subject": "Cobalt",
+      "attribute": "audio_copy",
+      "as_of": "2026-06-05",
+      "known_at": "2026-06-05",
+      "qualifiers": {
+        "channel": "podcast"
+      }
+    },
+    "expected": {
+      "status": "conflict",
+      "value": null,
+      "sources": [
+        "e7",
+        "m3"
+      ]
+    }
+  },
+  {
+    "id": "Q4",
+    "question": "How should we handle a June 5 request for the podcast?",
+    "query": {
+      "op": "handover",
+      "subject": "Cobalt",
+      "attribute": "audio_copy",
+      "as_of": "2026-06-05",
+      "known_at": "2026-06-05",
+      "qualifiers": {
+        "channel": "podcast"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": "check",
+      "sources": [
+        "e7",
+        "m3"
+      ]
+    }
+  },
+  {
+    "id": "Q5",
+    "question": "How should we handle a June 6 request with no channel specified?",
+    "query": {
+      "op": "handover",
+      "subject": "Cobalt",
+      "attribute": "audio_copy",
+      "as_of": "2026-06-06",
+      "known_at": "2026-06-06"
+    },
+    "expected": {
+      "status": "known",
+      "value": "deny",
+      "sources": [
+        "n8"
+      ]
+    }
+  }
+]

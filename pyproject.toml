@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowledge-transfer-benchmark"
+version = "0.5.1"
+description = "KTB-005 local transfer benchmark"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools]
+packages = ["ktb"]
+
+[tool.setuptools.package-data]
+ktb = ["suite.sha256", "MAPPING.md","STUDY.md"]
+
+[tool.ruff]
+line-length = 105
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "BLE", "C4", "TRY004"]

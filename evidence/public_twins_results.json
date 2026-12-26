@@ -1,0 +1,825 @@
+{
+  "snapshot": "aa8551db1655c34c90d49cdf9a54237ac1461d2c95fe1e8e8fa3075ad294251e",
+  "sdk": "0.5.0",
+  "public_calibration_only": true,
+  "pairs": [
+    {
+      "case": "unscoped_or_restricted",
+      "omitted_extension": "qualifiers",
+      "labels": [
+        "[\"known\",\"issue\"]",
+        "[\"known\",\"check\"]"
+      ],
+      "best_shared_exact": 1,
+      "possible": 2,
+      "full": {
+        "identical_input": false,
+        "input_bytes": [
+          1137,
+          1156
+        ],
+        "sha256": [
+          "7890856c67bba75e705d1e8a173d5932858edc0863429d9a3486cd00eb9c708a",
+          "cd8811b8d3eca37976eeaf1d5fdc07d34415551f863c9689836ab494a42413bd"
+        ],
+        "decoded_sha256": [
+          "418d069c5440b77b0812276562da53cea0939ac48de8e18a21345015440be9e5",
+          "8c810ab8b2beba86e9e49b91022074afb5bc878e6d1da4482da2317d4d4f8b85"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": "issue",
+              "sources": [
+                "doc-h"
+              ],
+              "events": [
+                "h"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "check",
+              "sources": [],
+              "events": [],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": null,
+            "proof_error": null
+          }
+        ]
+      },
+      "hidden": {
+        "identical_input": true,
+        "input_bytes": [
+          1121,
+          1121
+        ],
+        "sha256": [
+          "15b8333d54c99dc881a3eb152a5e68722c3c811ab54e25baf379b3abde1c06e2",
+          "15b8333d54c99dc881a3eb152a5e68722c3c811ab54e25baf379b3abde1c06e2"
+        ],
+        "decoded_sha256": [
+          "14005ac2815af75cb16a8a40ded267d1b1ed989657b1e21921c5f8caa928e4cf",
+          "14005ac2815af75cb16a8a40ded267d1b1ed989657b1e21921c5f8caa928e4cf"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": "issue",
+              "sources": [
+                "doc-h"
+              ],
+              "events": [
+                "h"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "issue",
+              "sources": [
+                "doc-h"
+              ],
+              "events": [
+                "h"
+              ],
+              "detail": ""
+            },
+            "semantic": false,
+            "proof": null,
+            "proof_error": "source set differs"
+          }
+        ]
+      }
+    },
+    {
+      "case": "local_allocation",
+      "omitted_extension": "qualifiers",
+      "labels": [
+        "[\"known\",\"deny\"]",
+        "[\"known\",\"issue\"]"
+      ],
+      "best_shared_exact": 1,
+      "possible": 2,
+      "full": {
+        "identical_input": false,
+        "input_bytes": [
+          2221,
+          2221
+        ],
+        "sha256": [
+          "66dc5c3fe3ad05b90676b16840197118cea066d852d69d08cd156b23c82db300",
+          "dec0216f0c26c9d9cc591e7e82a35894ca0ce896c946bac0fd2f27dd86e48630"
+        ],
+        "decoded_sha256": [
+          "dbdc59a8be8cdc24a76f371194f3bd32960b0322a9a03aab6c3968b8ffb6fae0",
+          "a5d80581b63b779b7fb2d82b6e1e96eba86b01e21e2eaea5ec1c27fb13fa4b09"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": "deny",
+              "sources": [
+                "doc-y"
+              ],
+              "events": [
+                "y"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "issue",
+              "sources": [
+                "doc-h"
+              ],
+              "events": [
+                "h"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          }
+        ]
+      },
+      "hidden": {
+        "identical_input": true,
+        "input_bytes": [
+          2151,
+          2151
+        ],
+        "sha256": [
+          "fa0f5df9fd7b498937c0ba3f4d5378fc2f49d96002c1a57e88e550b7cba2930e",
+          "fa0f5df9fd7b498937c0ba3f4d5378fc2f49d96002c1a57e88e550b7cba2930e"
+        ],
+        "decoded_sha256": [
+          "df606bd5dc051c6123531d8921edefc659b7a6f5d309a4c19af6b96e572683ec",
+          "df606bd5dc051c6123531d8921edefc659b7a6f5d309a4c19af6b96e572683ec"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": "check",
+              "sources": [],
+              "events": [],
+              "detail": ""
+            },
+            "semantic": false,
+            "proof": false,
+            "proof_error": "source set differs"
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "check",
+              "sources": [],
+              "events": [],
+              "detail": ""
+            },
+            "semantic": false,
+            "proof": false,
+            "proof_error": "source set differs"
+          }
+        ]
+      }
+    },
+    {
+      "case": "actual_target",
+      "omitted_extension": "target",
+      "labels": [
+        "[\"known\",\"check\"]",
+        "[\"known\",\"close\"]"
+      ],
+      "best_shared_exact": 1,
+      "possible": 2,
+      "full": {
+        "identical_input": false,
+        "input_bytes": [
+          3307,
+          3307
+        ],
+        "sha256": [
+          "25f3a3b3e5c24ec85bd82793426cce2224b0e29f27c4777e3ee191c895ada78e",
+          "b4cb828fb5373a583b7ceaebe220eeaa03f887afb26dc0a86eb10fb7dd88621f"
+        ],
+        "decoded_sha256": [
+          "bd792f0348bf64705e9e7942bf4ee9b14e6bad57bca14723ee49fa1139f76ff8",
+          "ee8d1f81a90686fb422b170f19640fd0f50c0987b75d1182a4afb21f7c900e3b"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": "check",
+              "sources": [
+                "doc-p"
+              ],
+              "events": [
+                "p"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "close",
+              "sources": [
+                "doc-b",
+                "doc-p"
+              ],
+              "events": [
+                "b",
+                "p"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          }
+        ]
+      },
+      "hidden": {
+        "identical_input": true,
+        "input_bytes": [
+          3254,
+          3254
+        ],
+        "sha256": [
+          "17e22c892b00cd209db4b66d44db3b78f8a1a32108a684f30a5c8bfbc3645da4",
+          "17e22c892b00cd209db4b66d44db3b78f8a1a32108a684f30a5c8bfbc3645da4"
+        ],
+        "decoded_sha256": [
+          "2d125e7562b6585bd4701081b894c5c2148e68987d62293a2c71861d27bb9a8b",
+          "2d125e7562b6585bd4701081b894c5c2148e68987d62293a2c71861d27bb9a8b"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "unsupported",
+              "value": null,
+              "sources": [],
+              "events": [],
+              "detail": "no check targets"
+            },
+            "semantic": false,
+            "proof": false,
+            "proof_error": "no valid submission"
+          },
+          {
+            "actual": {
+              "status": "unsupported",
+              "value": null,
+              "sources": [],
+              "events": [],
+              "detail": "no check targets"
+            },
+            "semantic": false,
+            "proof": false,
+            "proof_error": "no valid submission"
+          }
+        ]
+      }
+    },
+    {
+      "case": "end_known_in_advance",
+      "omitted_extension": "derivedEnd",
+      "labels": [
+        "[\"known\",\"issue\"]",
+        "[\"known\",\"check\"]"
+      ],
+      "best_shared_exact": 1,
+      "possible": 2,
+      "full": {
+        "identical_input": false,
+        "input_bytes": [
+          2332,
+          2314
+        ],
+        "sha256": [
+          "03ff7ab073c7bf7449e23f824f6ac23960b06a30e9d77a5815c55df8d9a10c8c",
+          "3b46cd85a2e26c203706f0fa75be86c83011793e34aff16102714f7c046e53f0"
+        ],
+        "decoded_sha256": [
+          "203fd8093b9a98b74a22ccf7b9d7033b17665d6509a9197bff905379babe6d4b",
+          "9d0620f3cb9bcf89ba9a93ddd37b90dfdf82055068802f8ec4a98bbe88a32fc7"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": "issue",
+              "sources": [
+                "doc-h"
+              ],
+              "events": [
+                "h"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "check",
+              "sources": [],
+              "events": [],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": null,
+            "proof_error": null
+          }
+        ]
+      },
+      "hidden": {
+        "identical_input": true,
+        "input_bytes": [
+          2314,
+          2314
+        ],
+        "sha256": [
+          "3b46cd85a2e26c203706f0fa75be86c83011793e34aff16102714f7c046e53f0",
+          "3b46cd85a2e26c203706f0fa75be86c83011793e34aff16102714f7c046e53f0"
+        ],
+        "decoded_sha256": [
+          "9d0620f3cb9bcf89ba9a93ddd37b90dfdf82055068802f8ec4a98bbe88a32fc7",
+          "9d0620f3cb9bcf89ba9a93ddd37b90dfdf82055068802f8ec4a98bbe88a32fc7"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": "check",
+              "sources": [],
+              "events": [],
+              "detail": ""
+            },
+            "semantic": false,
+            "proof": false,
+            "proof_error": "source set differs"
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "check",
+              "sources": [],
+              "events": [],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": null,
+            "proof_error": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "authority",
+      "omitted_extension": "kind",
+      "labels": [
+        "[\"known\",\"check\"]",
+        "[\"known\",\"issue\"]"
+      ],
+      "best_shared_exact": 1,
+      "possible": 2,
+      "full": {
+        "identical_input": false,
+        "input_bytes": [
+          1191,
+          1191
+        ],
+        "sha256": [
+          "df2bc30d2dc2ce5fe6f64b4ce133e6a72b92c4acac1a1304e8d30e6a9050ec34",
+          "3ee12de71a8e8c58ae7b3dff6b9eeffa75d7cd90c41dafec52eebddaf73ffc7a"
+        ],
+        "decoded_sha256": [
+          "15973cd2d53228ab2cedf48d6fc3b447e6c6da51dba5c254de399120ffe5f7e4",
+          "7bbff871e45bb00490252deb1346e1229f06a4ead8865a5f6a712016116800b9"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": "check",
+              "sources": [],
+              "events": [],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": null,
+            "proof_error": null
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "issue",
+              "sources": [
+                "doc-h"
+              ],
+              "events": [
+                "h"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          }
+        ]
+      },
+      "hidden": {
+        "identical_input": true,
+        "input_bytes": [
+          1177,
+          1177
+        ],
+        "sha256": [
+          "45c205691a2a67683160fe37b638c6b77e3828b58f060cf9e7acc3a62a7f6a00",
+          "45c205691a2a67683160fe37b638c6b77e3828b58f060cf9e7acc3a62a7f6a00"
+        ],
+        "decoded_sha256": [
+          "01be140e5cbca331e757c7d440d8bb9d0e4156b35a4994f18d7d3bbd72c1ca86",
+          "01be140e5cbca331e757c7d440d8bb9d0e4156b35a4994f18d7d3bbd72c1ca86"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "unsupported",
+              "value": null,
+              "sources": [],
+              "events": [],
+              "detail": "event role vocabulary unavailable"
+            },
+            "semantic": false,
+            "proof": null,
+            "proof_error": "no valid submission"
+          },
+          {
+            "actual": {
+              "status": "unsupported",
+              "value": null,
+              "sources": [],
+              "events": [],
+              "detail": "event role vocabulary unavailable"
+            },
+            "semantic": false,
+            "proof": false,
+            "proof_error": "no valid submission"
+          }
+        ]
+      }
+    },
+    {
+      "case": "scalar_identity",
+      "omitted_extension": "jsonScalar",
+      "labels": [
+        "[\"known\",0]",
+        "[\"known\",\"0\"]"
+      ],
+      "best_shared_exact": 1,
+      "possible": 2,
+      "full": {
+        "identical_input": false,
+        "input_bytes": [
+          1112,
+          1094
+        ],
+        "sha256": [
+          "0ece6d5dc14a564be7bf30922112f7c5b7519ac451befa60cea3d6acdba4d2ab",
+          "40f4673d13782e2f648172d0aa7f1608f5fe76230cd23efa99545b24a94b7212"
+        ],
+        "decoded_sha256": [
+          "b38c8e607c5c60cbe1564979df6f84b3e5e19ea707c0c9c7fff692d16608e9c4",
+          "a247362d0ab2eaf3ac0d6ccf915067c31a88d793f53f5d9397244bc47f4e93fd"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": 0,
+              "sources": [
+                "doc-n"
+              ],
+              "events": [
+                "n"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "0",
+              "sources": [
+                "doc-n"
+              ],
+              "events": [
+                "n"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          }
+        ]
+      },
+      "hidden": {
+        "identical_input": true,
+        "input_bytes": [
+          1094,
+          1094
+        ],
+        "sha256": [
+          "40f4673d13782e2f648172d0aa7f1608f5fe76230cd23efa99545b24a94b7212",
+          "40f4673d13782e2f648172d0aa7f1608f5fe76230cd23efa99545b24a94b7212"
+        ],
+        "decoded_sha256": [
+          "a247362d0ab2eaf3ac0d6ccf915067c31a88d793f53f5d9397244bc47f4e93fd",
+          "a247362d0ab2eaf3ac0d6ccf915067c31a88d793f53f5d9397244bc47f4e93fd"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": "0",
+              "sources": [
+                "doc-n"
+              ],
+              "events": [
+                "n"
+              ],
+              "detail": ""
+            },
+            "semantic": false,
+            "proof": false,
+            "proof_error": "changed supporting event n"
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "0",
+              "sources": [
+                "doc-n"
+              ],
+              "events": [
+                "n"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "recorded_reason",
+      "omitted_extension": "reason",
+      "labels": [
+        "[\"known\",\"calendar\"]",
+        "[\"known\",\"inventory\"]"
+      ],
+      "best_shared_exact": 1,
+      "possible": 2,
+      "full": {
+        "identical_input": false,
+        "input_bytes": [
+          1119,
+          1120
+        ],
+        "sha256": [
+          "66b40a407cce3dbe1be90af2a053897697ded38658c49c9d91d2696d8a59d132",
+          "57771eafc35219ffe4b59a4fe38a5bcbd740702ddc4fbf7f92ab0ebf44005a04"
+        ],
+        "decoded_sha256": [
+          "6e9cf0e1732536d98a55a24426b2aa729f5fc81a2cd393b8b3098b9f0ed9392e",
+          "b05ce1397908bc582bbf9284e6a1ce81fc3082b84a3525a6d24e305827188ccd"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": "calendar",
+              "sources": [
+                "doc-g"
+              ],
+              "events": [
+                "g"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "inventory",
+              "sources": [
+                "doc-g"
+              ],
+              "events": [
+                "g"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          }
+        ]
+      },
+      "hidden": {
+        "identical_input": true,
+        "input_bytes": [
+          1099,
+          1099
+        ],
+        "sha256": [
+          "bf709bed659387c90f3b6d29ac8f9ce60f74e9e065e96661fa2fc2b59cb1d21b",
+          "bf709bed659387c90f3b6d29ac8f9ce60f74e9e065e96661fa2fc2b59cb1d21b"
+        ],
+        "decoded_sha256": [
+          "a6ff3af86525400ba05292226921ca468f55099a168f618ebe1c2b765dfc79c3",
+          "a6ff3af86525400ba05292226921ca468f55099a168f618ebe1c2b765dfc79c3"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "unknown",
+              "value": null,
+              "sources": [],
+              "events": [],
+              "detail": ""
+            },
+            "semantic": false,
+            "proof": false,
+            "proof_error": "source set differs"
+          },
+          {
+            "actual": {
+              "status": "unknown",
+              "value": null,
+              "sources": [],
+              "events": [],
+              "detail": ""
+            },
+            "semantic": false,
+            "proof": false,
+            "proof_error": "source set differs"
+          }
+        ]
+      }
+    },
+    {
+      "case": "check_scope",
+      "omitted_extension": "qualifiers",
+      "labels": [
+        "[\"known\",\"check\"]",
+        "[\"known\",\"close\"]"
+      ],
+      "best_shared_exact": 1,
+      "possible": 2,
+      "full": {
+        "identical_input": false,
+        "input_bytes": [
+          3310,
+          3310
+        ],
+        "sha256": [
+          "7df01d4dc54afb2aa4b274115da92b22481677a5f6c694411d023f22521f3c70",
+          "99ba3e6ba05ff97c7d9b8f9798b703d1a1f2d2834327f11f2b19477a5fb8366d"
+        ],
+        "decoded_sha256": [
+          "9cc9e21f4cf3edccf050a857f23de23c8932ee159792bb343daef3da6a53c65f",
+          "7705cd6d6c8855917dad3fc7423a7bde841d1f8577508a6b0de82cb28c198408"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": "check",
+              "sources": [
+                "doc-c",
+                "doc-g"
+              ],
+              "events": [
+                "c",
+                "g"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "close",
+              "sources": [
+                "doc-b",
+                "doc-g"
+              ],
+              "events": [
+                "b",
+                "g"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": true,
+            "proof_error": null
+          }
+        ]
+      },
+      "hidden": {
+        "identical_input": true,
+        "input_bytes": [
+          3234,
+          3234
+        ],
+        "sha256": [
+          "8897c812d88827630aa1aaf26af7bb30efd1be7248771de73affa03196a90e64",
+          "8897c812d88827630aa1aaf26af7bb30efd1be7248771de73affa03196a90e64"
+        ],
+        "decoded_sha256": [
+          "257c8ab4c1fc809bbfc956577930f421d70caf0bbb8a38ad63568fac25f411b3",
+          "257c8ab4c1fc809bbfc956577930f421d70caf0bbb8a38ad63568fac25f411b3"
+        ],
+        "responses": [
+          {
+            "actual": {
+              "status": "known",
+              "value": "check",
+              "sources": [
+                "doc-g"
+              ],
+              "events": [
+                "g"
+              ],
+              "detail": ""
+            },
+            "semantic": true,
+            "proof": false,
+            "proof_error": "source set differs"
+          },
+          {
+            "actual": {
+              "status": "known",
+              "value": "check",
+              "sources": [
+                "doc-g"
+              ],
+              "events": [
+                "g"
+              ],
+              "detail": ""
+            },
+            "semantic": false,
+            "proof": false,
+            "proof_error": "source set differs"
+          }
+        ]
+      }
+    }
+  ]
+}

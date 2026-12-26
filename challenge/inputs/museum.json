@@ -1,0 +1,111 @@
+{
+  "events": [
+    {
+      "key": "n5",
+      "actor": "owner",
+      "subject": "Ochre",
+      "attribute": "tour",
+      "kind": "choice",
+      "value": "short",
+      "effective": "2026-05-01",
+      "recorded": "2026-05-01",
+      "sources": [
+        "f8"
+      ]
+    },
+    {
+      "key": "k2",
+      "actor": "probe",
+      "subject": "Ochre",
+      "attribute": "tour",
+      "kind": "check",
+      "value": true,
+      "effective": "2026-05-04",
+      "recorded": "2026-05-04",
+      "sources": [
+        "a4"
+      ],
+      "target": "n5",
+      "qualifiers": {
+        "environment": "kiosk",
+        "language": "pt"
+      }
+    },
+    {
+      "key": "u7",
+      "actor": "probe",
+      "subject": "Ochre",
+      "attribute": "tour",
+      "kind": "check",
+      "value": false,
+      "effective": "2026-05-04",
+      "recorded": "2026-05-04",
+      "sources": [
+        "f1"
+      ],
+      "target": "n5",
+      "qualifiers": {
+        "environment": "kiosk",
+        "language": "pt"
+      }
+    },
+    {
+      "key": "m2",
+      "actor": "probe",
+      "subject": "Ochre",
+      "attribute": "tour",
+      "kind": "check",
+      "value": true,
+      "effective": "2026-05-04",
+      "recorded": "2026-05-06",
+      "sources": [
+        "b6"
+      ],
+      "target": "n5",
+      "qualifiers": {
+        "environment": "kiosk",
+        "language": "pt"
+      }
+    },
+    {
+      "key": "c8",
+      "actor": "probe",
+      "subject": "Ochre",
+      "attribute": "tour",
+      "kind": "check",
+      "value": false,
+      "effective": "2026-05-05",
+      "recorded": "2026-05-05",
+      "sources": [
+        "j3"
+      ],
+      "target": "n5",
+      "qualifiers": {
+        "environment": "kiosk",
+        "language": "es"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "key": "j3",
+      "text": "On May 5, the Spanish version failed the kiosk check."
+    },
+    {
+      "key": "b6",
+      "text": "On May 6, the team recorded a final successful result for the May 4 check of the Portuguese kiosk version."
+    },
+    {
+      "key": "f1",
+      "text": "On May 4, a second check of the same Portuguese kiosk version failed."
+    },
+    {
+      "key": "a4",
+      "text": "On May 4, the first check of the Portuguese kiosk version passed."
+    },
+    {
+      "key": "f8",
+      "text": "The Ochre museum has used the short tour since May 1."
+    }
+  ]
+}

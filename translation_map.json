@@ -1,0 +1,140 @@
+{
+  "only_translated": [
+    "documents[].text",
+    "questions[].question"
+  ],
+  "files": [
+    {
+      "path": "acceptance/inputs/w17.json",
+      "original_sha256": "462cfb3b5ce5e5b64cbcef6c3f54b814cf5fe1b46e9fa112848bf04dc23a4779",
+      "english_sha256": "e306ce751bc5515dc5ce40bbe591f217d4b706a024a17a04e0a26035b0fa9dfa",
+      "structure_sha256": "731df819630c93e827487c83cf99247e2930325e00221356713b11cd9c8b33a1"
+    },
+    {
+      "path": "acceptance/inputs/w38.json",
+      "original_sha256": "858c7ed97aa5f7daa25d1e3dab02fa0c7cdc7f7c52f2675a3774390dc41e0208",
+      "english_sha256": "dad19797f4ce1877e414f0ddf7c7ebbd5048b7018392ec38624c5b87e6aed950",
+      "structure_sha256": "2dfc76732c841afd35b5661758ad890e49926e9dc0a4b7a33dd0d0c7f1ef94f6"
+    },
+    {
+      "path": "acceptance/inputs/w42.json",
+      "original_sha256": "1754107ffca4b45b496eb80760dc021867168a47fd1eae498c7c911b092065b9",
+      "english_sha256": "d49f5fdf0746512845552f6767e0a7439849c8bbea6c675225daaeef78f8f0c2",
+      "structure_sha256": "ab731834ffa51a0a4837744619eaa12264d20838cd9175417b9b54413a1c0b2f"
+    },
+    {
+      "path": "acceptance/inputs/w63.json",
+      "original_sha256": "8466da31927d1d63774125864bdb7fa2b784fc2ce754ff1be8fe5c5d465ffc2c",
+      "english_sha256": "907deb06c46e818197b63617c08e5a49ec68b1975793ae33426b459d28eed569",
+      "structure_sha256": "11bec4682bea2b4145c66521a742b482f5d0ceadc0df1853fcfbae5ba26c82ab"
+    },
+    {
+      "path": "acceptance/judge/w17.json",
+      "original_sha256": "4fc6804093881fee5ca440ab1ac7d6c5330193ccc68ed479bbb30eedce659589",
+      "english_sha256": "4aacd2efeefbf1aae7eeaac7b4cbb063c2307816322cd2ac91cb4fde75e5c9ee",
+      "structure_sha256": "52edb1b6dba1cf90d5647503d49420c5e54cc2f342ec462cef6c8f03ae384d1f"
+    },
+    {
+      "path": "acceptance/judge/w38.json",
+      "original_sha256": "0756bf4e195a303d941e5434ac240482ca6ff04af7f43996b50adbeb65d7256a",
+      "english_sha256": "b735716c196e80ad5a2f73c66df0b9409942c36855d3b318c01615ae40b77a93",
+      "structure_sha256": "56cb3b1aaff7d7db6c08a99cef75105a29fc64101dd63737148af168d8182352"
+    },
+    {
+      "path": "acceptance/judge/w42.json",
+      "original_sha256": "0e1fb5226e77eee23aa7a790a647d064c10fa2240ff9e99c51fc5c8d903812f7",
+      "english_sha256": "541c8923670d736f32a813ba540c99e2d712ed4b50b99e872a94471cd2cb0a51",
+      "structure_sha256": "1989153fe1b119cb546950af754f20adf6a70c7c932d38d7515ec2164fa623af"
+    },
+    {
+      "path": "acceptance/judge/w63.json",
+      "original_sha256": "a4e2337e7659927005c05296ddd77cc3d08b880789da95ab9fb3ade594e23e7d",
+      "english_sha256": "f835463d23ec8753b3d2a1f60fb9eff4bfd511ece8f9109d1bd9cb09ca249eca",
+      "structure_sha256": "69b4f7192d647c8315d4ae1c147a77e5412cb466379adb74a6ec46f0870d3313"
+    },
+    {
+      "path": "challenge/inputs/concert.json",
+      "original_sha256": "3a34ae6271b1460e628acd0fe152da5da57877c27fc64d3f3ee55703c0019719",
+      "english_sha256": "9606403e7255482621d23b30d2c1e0ea3f96b0659a1e850de3dbc371673ebbc1",
+      "structure_sha256": "db2045ff6e2e68f2183a9e24acb2cc80b3c61db30bcac844dd51792553833cdc"
+    },
+    {
+      "path": "challenge/inputs/greenhouse.json",
+      "original_sha256": "b3eb1c301d4158590933c13201cd93894084dc648a362de52ec012a441ee3f97",
+      "english_sha256": "ead3cd38ddeda2b15ccf077f0d2ffeec73e23c37f18626f08d450026a8028874",
+      "structure_sha256": "e1514281179377c4c7947406bc5e3e820c5d07a7e6f3b965f30c6ad3bd1f66ec"
+    },
+    {
+      "path": "challenge/inputs/museum.json",
+      "original_sha256": "e1981b0ea0624693c6c039a97bb8a70017da82690176a38303712b8d468e4f2c",
+      "english_sha256": "d68db2e1933c748d221e8c3c7ff4f361914e2e99c784578e126c88a650ca6745",
+      "structure_sha256": "55bc4706b2ace7f9f0b4bbdfcf2e0c3d037fe5357d71b16679e322d88ab4ffa9"
+    },
+    {
+      "path": "challenge/inputs/observatory.json",
+      "original_sha256": "583e2a1b7924e164a779e440dcd9207f6e51147e9254edca5b88e543ee276483",
+      "english_sha256": "cbdf813eac30f72dec62cc1e2c63bc8b6b70908d4c3f6b21be54ff270034c156",
+      "structure_sha256": "665ca8217d16ea4061e2a5a3c667f394e8e990465a11f93fe6d9d811a2446163"
+    },
+    {
+      "path": "challenge/inputs/radio.json",
+      "original_sha256": "50bf09e399c0af4769eff184c7b4a1637150ca1aa59173ed4d9526e1e88e0fe4",
+      "english_sha256": "50a7dc908858f054048584aa3de4de2ee282e9ac4ec889aa9c344b55a8640135",
+      "structure_sha256": "1132655e61e88aaf2ca92af2f265e7c9b1cfcae5b783cac6a8ceb74c0d490168"
+    },
+    {
+      "path": "challenge/inputs/rental.json",
+      "original_sha256": "af042e34062675eebfd3721bd6873bb55658a0b3e8a6f87dcb9c41993615efde",
+      "english_sha256": "19d65ac0d9030cd454f1a9b847d6535d13a9b9aec968fd6a6d874e414beba0f8",
+      "structure_sha256": "e0ec901b0ac633b9c073a881f43719043b6ba99d9e863239017c18611cab0ef4"
+    },
+    {
+      "path": "challenge/judge/concert.json",
+      "original_sha256": "d602a573099d4c62e4dfc7c3b04540a14a708fe904a1513784e38bacb97564a8",
+      "english_sha256": "0dbeb8f60bdce48a47f5ba83c9c6cb18c298ea4f7a1e2f0bc0ae1f3c7a94eac1",
+      "structure_sha256": "038997fb67244f3b057c2d85056a5ec97bd099fafe6b11e2b8d7252ac0ffe3ea"
+    },
+    {
+      "path": "challenge/judge/greenhouse.json",
+      "original_sha256": "de2397dbdb3193772a4a8901fa2d8c39a25a0f6195ebc19d773272076813d691",
+      "english_sha256": "a2c23fc221d96c7200819fdc9426de0e1b07a5253922b199bda16cf15dc84b28",
+      "structure_sha256": "7e77420ef4c6cd8716e15774ee334c4fda01892677e53ab0d3b5246a050c319f"
+    },
+    {
+      "path": "challenge/judge/museum.json",
+      "original_sha256": "88f228d0310df5986e8dc6e7c9ae79d38a2ebcff85e7aecba4af0477e0036c26",
+      "english_sha256": "20d9513987ff7194e2f6554e679be96b11601d266cb67748c0c1eeea01cc6f18",
+      "structure_sha256": "a83af98f6ca3b7cb43d176b97e64e31166648a4b4c985d20203ffd40851df12d"
+    },
+    {
+      "path": "challenge/judge/observatory.json",
+      "original_sha256": "046f659753d85dc49130f1b13f41cdfef30c3419faaf4890dd80b5d1d5393275",
+      "english_sha256": "da3d5424a22a94138d1ed80baede535dae55390937fd4b15a053d1e769e78188",
+      "structure_sha256": "669520b8b85755820679bf976a287091fbc9c2371a893d4a4332aec99797a299"
+    },
+    {
+      "path": "challenge/judge/radio.json",
+      "original_sha256": "211137d9a2993bc0cee25abbcb860d0846d201ac4fcb4925a601b74f810cfb7a",
+      "english_sha256": "81d0ba71f07dc01ec1f8251868b5a2cedb09666371398046fcdd58103bf561fb",
+      "structure_sha256": "d606888a1fd18deec16af75a5b2a788eca045f7cf1ade5ab18f3f0aca062c8ea"
+    },
+    {
+      "path": "challenge/judge/rental.json",
+      "original_sha256": "40fa3790fdd320427478724ebf81af918d64a66fd1e5f19b66193c980aeb06fc",
+      "english_sha256": "387abd3b29bc5a7b450043bfdd39691e4892a2d23d54c4c2021a0ed6440f05db",
+      "structure_sha256": "ba33ec80a2009ac4e373bd1a0f2e2c957da3919cd2163785ec91d947ad470f71"
+    },
+    {
+      "path": "probe/inputs/lumen.json",
+      "original_sha256": "9b1fb4981a1b406d3c8bac7baaf1c37d99fa33fdbd2e0a937a476930b8d58242",
+      "english_sha256": "dea5beda5d3561edd8bb4c9a39339cdc7d7c36958130f12cbfefbbe43342d03c",
+      "structure_sha256": "7ed679f0c1d2bb11e200705bc05aa6e043417f75f121f08620e17e21cae5edaf"
+    },
+    {
+      "path": "probe/judge/lumen.json",
+      "original_sha256": "fb36f677a3d8b46e7e5dc01f85862f9901bf8b4ac710f8bf40235acfaa659423",
+      "english_sha256": "67d8413ddf63da84a143c54fa8344101be67a09fe9e38559d2a28ce9f2758978",
+      "structure_sha256": "6e99a016733458b7910bcdbc10dada55aa1990beaa3128e4626a370e37b44271"
+    }
+  ]
+}

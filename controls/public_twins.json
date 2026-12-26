@@ -1,0 +1,899 @@
+[
+  {
+    "name": "unscoped_or_restricted",
+    "omitted_extension": "qualifiers",
+    "query": {
+      "op": "handover",
+      "subject": "unit-87",
+      "attribute": "selection",
+      "as_of": "2026-09-10",
+      "known_at": "2026-09-10"
+    },
+    "alternatives": [
+      {
+        "public": {
+          "events": [
+            {
+              "key": "h",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "manager",
+              "kind": "rule",
+              "value": true,
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-h"
+              ],
+              "qualifiers": {}
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-h",
+              "text": "Register entry 81. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "doc-h"
+          ]
+        }
+      },
+      {
+        "public": {
+          "events": [
+            {
+              "key": "h",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "manager",
+              "kind": "rule",
+              "value": true,
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-h"
+              ],
+              "qualifiers": {
+                "recipient": "R-291"
+              }
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-h",
+              "text": "Register entry 81. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "check",
+          "sources": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "local_allocation",
+    "omitted_extension": "qualifiers",
+    "query": {
+      "op": "handover",
+      "subject": "unit-87",
+      "attribute": "selection",
+      "as_of": "2026-09-10",
+      "known_at": "2026-09-10",
+      "qualifiers": {
+        "recipient": "R-742"
+      }
+    },
+    "alternatives": [
+      {
+        "public": {
+          "events": [
+            {
+              "key": "h",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "manager",
+              "kind": "rule",
+              "value": true,
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-h"
+              ],
+              "qualifiers": {
+                "recipient": "R-291"
+              }
+            },
+            {
+              "key": "y",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "manager",
+              "kind": "rule",
+              "value": false,
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-y"
+              ],
+              "qualifiers": {
+                "recipient": "R-742"
+              }
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-h",
+              "text": "Register entry 81. The structured record carries the decision data."
+            },
+            {
+              "key": "doc-y",
+              "text": "Register entry 72. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "doc-y"
+          ]
+        }
+      },
+      {
+        "public": {
+          "events": [
+            {
+              "key": "h",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "manager",
+              "kind": "rule",
+              "value": true,
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-h"
+              ],
+              "qualifiers": {
+                "recipient": "R-742"
+              }
+            },
+            {
+              "key": "y",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "manager",
+              "kind": "rule",
+              "value": false,
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-y"
+              ],
+              "qualifiers": {
+                "recipient": "R-291"
+              }
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-h",
+              "text": "Register entry 81. The structured record carries the decision data."
+            },
+            {
+              "key": "doc-y",
+              "text": "Register entry 72. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "doc-h"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "actual_target",
+    "omitted_extension": "target",
+    "query": {
+      "op": "release",
+      "subject": "unit-87",
+      "attribute": "selection",
+      "as_of": "2026-09-10",
+      "known_at": "2026-09-10",
+      "qualifiers": {
+        "environment": "zone-2"
+      }
+    },
+    "alternatives": [
+      {
+        "public": {
+          "events": [
+            {
+              "key": "g",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "owner",
+              "kind": "choice",
+              "value": "K-7",
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-g"
+              ]
+            },
+            {
+              "key": "p",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "owner",
+              "kind": "choice",
+              "value": "V-3",
+              "effective": "2026-09-04",
+              "recorded": "2026-09-04",
+              "sources": [
+                "doc-p"
+              ],
+              "replaces": "g"
+            },
+            {
+              "key": "b",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "probe",
+              "kind": "check",
+              "value": true,
+              "effective": "2026-09-05",
+              "recorded": "2026-09-05",
+              "sources": [
+                "doc-b"
+              ],
+              "target": "g",
+              "qualifiers": {
+                "environment": "zone-2"
+              }
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-g",
+              "text": "Register entry 81. The structured record carries the decision data."
+            },
+            {
+              "key": "doc-p",
+              "text": "Register entry 72. The structured record carries the decision data."
+            },
+            {
+              "key": "doc-b",
+              "text": "Register entry 63. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "check",
+          "sources": [
+            "doc-p"
+          ]
+        }
+      },
+      {
+        "public": {
+          "events": [
+            {
+              "key": "g",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "owner",
+              "kind": "choice",
+              "value": "K-7",
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-g"
+              ]
+            },
+            {
+              "key": "p",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "owner",
+              "kind": "choice",
+              "value": "V-3",
+              "effective": "2026-09-04",
+              "recorded": "2026-09-04",
+              "sources": [
+                "doc-p"
+              ],
+              "replaces": "g"
+            },
+            {
+              "key": "b",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "probe",
+              "kind": "check",
+              "value": true,
+              "effective": "2026-09-05",
+              "recorded": "2026-09-05",
+              "sources": [
+                "doc-b"
+              ],
+              "target": "p",
+              "qualifiers": {
+                "environment": "zone-2"
+              }
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-g",
+              "text": "Register entry 81. The structured record carries the decision data."
+            },
+            {
+              "key": "doc-p",
+              "text": "Register entry 72. The structured record carries the decision data."
+            },
+            {
+              "key": "doc-b",
+              "text": "Register entry 63. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "close",
+          "sources": [
+            "doc-p",
+            "doc-b"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "end_known_in_advance",
+    "omitted_extension": "derivedEnd",
+    "query": {
+      "op": "handover",
+      "subject": "unit-87",
+      "attribute": "selection",
+      "as_of": "2026-09-10",
+      "known_at": "2026-09-10",
+      "qualifiers": {
+        "recipient": "R-742"
+      }
+    },
+    "alternatives": [
+      {
+        "public": {
+          "events": [
+            {
+              "key": "h",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "manager",
+              "kind": "rule",
+              "value": true,
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-h"
+              ],
+              "qualifiers": {
+                "recipient": "R-742"
+              }
+            },
+            {
+              "key": "y",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "manager",
+              "kind": "rule",
+              "value": false,
+              "effective": "2026-09-08",
+              "recorded": "2026-09-12",
+              "sources": [
+                "doc-y"
+              ],
+              "qualifiers": {
+                "recipient": "R-742"
+              },
+              "replaces": "h"
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-h",
+              "text": "Register entry 81. The structured record carries the decision data."
+            },
+            {
+              "key": "doc-y",
+              "text": "Register entry 72. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "doc-h"
+          ]
+        }
+      },
+      {
+        "public": {
+          "events": [
+            {
+              "key": "h",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "manager",
+              "kind": "rule",
+              "value": true,
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-h"
+              ],
+              "qualifiers": {
+                "recipient": "R-742"
+              },
+              "until": "2026-09-08"
+            },
+            {
+              "key": "y",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "manager",
+              "kind": "rule",
+              "value": false,
+              "effective": "2026-09-08",
+              "recorded": "2026-09-12",
+              "sources": [
+                "doc-y"
+              ],
+              "qualifiers": {
+                "recipient": "R-742"
+              },
+              "replaces": "h"
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-h",
+              "text": "Register entry 81. The structured record carries the decision data."
+            },
+            {
+              "key": "doc-y",
+              "text": "Register entry 72. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "check",
+          "sources": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "authority",
+    "omitted_extension": "kind",
+    "query": {
+      "op": "handover",
+      "subject": "unit-87",
+      "attribute": "selection",
+      "as_of": "2026-09-10",
+      "known_at": "2026-09-10",
+      "qualifiers": {
+        "recipient": "R-742"
+      }
+    },
+    "alternatives": [
+      {
+        "public": {
+          "events": [
+            {
+              "key": "h",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "manager",
+              "kind": "fact",
+              "value": true,
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-h"
+              ],
+              "qualifiers": {
+                "recipient": "R-742"
+              }
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-h",
+              "text": "Register entry 81. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "check",
+          "sources": []
+        }
+      },
+      {
+        "public": {
+          "events": [
+            {
+              "key": "h",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "manager",
+              "kind": "rule",
+              "value": true,
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-h"
+              ],
+              "qualifiers": {
+                "recipient": "R-742"
+              }
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-h",
+              "text": "Register entry 81. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "doc-h"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "scalar_identity",
+    "omitted_extension": "jsonScalar",
+    "query": {
+      "op": "current",
+      "subject": "unit-87",
+      "attribute": "selection",
+      "as_of": "2026-09-10",
+      "known_at": "2026-09-10"
+    },
+    "alternatives": [
+      {
+        "public": {
+          "events": [
+            {
+              "key": "n",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "owner",
+              "kind": "fact",
+              "value": 0,
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-n"
+              ]
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-n",
+              "text": "Register entry 81. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": 0,
+          "sources": [
+            "doc-n"
+          ]
+        }
+      },
+      {
+        "public": {
+          "events": [
+            {
+              "key": "n",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "owner",
+              "kind": "fact",
+              "value": "0",
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-n"
+              ]
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-n",
+              "text": "Register entry 81. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "0",
+          "sources": [
+            "doc-n"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "recorded_reason",
+    "omitted_extension": "reason",
+    "query": {
+      "op": "reason",
+      "subject": "unit-87",
+      "attribute": "selection",
+      "as_of": "2026-09-10",
+      "known_at": "2026-09-10"
+    },
+    "alternatives": [
+      {
+        "public": {
+          "events": [
+            {
+              "key": "g",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "owner",
+              "kind": "choice",
+              "value": "K-7",
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-g"
+              ],
+              "reason": "calendar"
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-g",
+              "text": "Register entry 81. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "calendar",
+          "sources": [
+            "doc-g"
+          ]
+        }
+      },
+      {
+        "public": {
+          "events": [
+            {
+              "key": "g",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "owner",
+              "kind": "choice",
+              "value": "K-7",
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-g"
+              ],
+              "reason": "inventory"
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-g",
+              "text": "Register entry 81. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "inventory",
+          "sources": [
+            "doc-g"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "check_scope",
+    "omitted_extension": "qualifiers",
+    "query": {
+      "op": "release",
+      "subject": "unit-87",
+      "attribute": "selection",
+      "as_of": "2026-09-10",
+      "known_at": "2026-09-10",
+      "qualifiers": {
+        "environment": "zone-2"
+      }
+    },
+    "alternatives": [
+      {
+        "public": {
+          "events": [
+            {
+              "key": "g",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "owner",
+              "kind": "choice",
+              "value": "K-7",
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-g"
+              ]
+            },
+            {
+              "key": "b",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "probe",
+              "kind": "check",
+              "value": true,
+              "effective": "2026-09-05",
+              "recorded": "2026-09-05",
+              "sources": [
+                "doc-b"
+              ],
+              "target": "g",
+              "qualifiers": {
+                "environment": "zone-9"
+              }
+            },
+            {
+              "key": "c",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "probe",
+              "kind": "check",
+              "value": false,
+              "effective": "2026-09-05",
+              "recorded": "2026-09-05",
+              "sources": [
+                "doc-c"
+              ],
+              "target": "g",
+              "qualifiers": {
+                "environment": "zone-2"
+              }
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-g",
+              "text": "Register entry 81. The structured record carries the decision data."
+            },
+            {
+              "key": "doc-b",
+              "text": "Register entry 72. The structured record carries the decision data."
+            },
+            {
+              "key": "doc-c",
+              "text": "Register entry 63. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "check",
+          "sources": [
+            "doc-g",
+            "doc-c"
+          ]
+        }
+      },
+      {
+        "public": {
+          "events": [
+            {
+              "key": "g",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "owner",
+              "kind": "choice",
+              "value": "K-7",
+              "effective": "2026-09-01",
+              "recorded": "2026-09-01",
+              "sources": [
+                "doc-g"
+              ]
+            },
+            {
+              "key": "b",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "probe",
+              "kind": "check",
+              "value": true,
+              "effective": "2026-09-05",
+              "recorded": "2026-09-05",
+              "sources": [
+                "doc-b"
+              ],
+              "target": "g",
+              "qualifiers": {
+                "environment": "zone-2"
+              }
+            },
+            {
+              "key": "c",
+              "subject": "unit-87",
+              "attribute": "selection",
+              "actor": "probe",
+              "kind": "check",
+              "value": false,
+              "effective": "2026-09-05",
+              "recorded": "2026-09-05",
+              "sources": [
+                "doc-c"
+              ],
+              "target": "g",
+              "qualifiers": {
+                "environment": "zone-9"
+              }
+            }
+          ],
+          "documents": [
+            {
+              "key": "doc-g",
+              "text": "Register entry 81. The structured record carries the decision data."
+            },
+            {
+              "key": "doc-b",
+              "text": "Register entry 72. The structured record carries the decision data."
+            },
+            {
+              "key": "doc-c",
+              "text": "Register entry 63. The structured record carries the decision data."
+            }
+          ]
+        },
+        "expected": {
+          "status": "known",
+          "value": "close",
+          "sources": [
+            "doc-g",
+            "doc-b"
+          ]
+        }
+      }
+    ]
+  }
+]

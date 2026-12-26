@@ -1,0 +1,119 @@
+[
+  {
+    "id": "Q1",
+    "question": "What was the result for the Portuguese kiosk tour as of May 5?",
+    "query": {
+      "op": "verified",
+      "subject": "Ochre",
+      "attribute": "tour",
+      "as_of": "2026-05-05",
+      "known_at": "2026-05-05",
+      "qualifiers": {
+        "environment": "kiosk",
+        "language": "pt"
+      }
+    },
+    "expected": {
+      "status": "conflict",
+      "value": null,
+      "sources": [
+        "f8",
+        "a4",
+        "f1"
+      ]
+    }
+  },
+  {
+    "id": "Q2",
+    "question": "Can we close the check for the Portuguese version on May 5?",
+    "query": {
+      "op": "release",
+      "subject": "Ochre",
+      "attribute": "tour",
+      "as_of": "2026-05-05",
+      "known_at": "2026-05-05",
+      "qualifiers": {
+        "environment": "kiosk",
+        "language": "pt"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": "check",
+      "sources": [
+        "f8",
+        "a4",
+        "f1"
+      ]
+    }
+  },
+  {
+    "id": "Q3",
+    "question": "As of May 6, what do we know about the Portuguese version on May 5?",
+    "query": {
+      "op": "verified",
+      "subject": "Ochre",
+      "attribute": "tour",
+      "as_of": "2026-05-05",
+      "known_at": "2026-05-06",
+      "qualifiers": {
+        "environment": "kiosk",
+        "language": "pt"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": true,
+      "sources": [
+        "f8",
+        "b6"
+      ]
+    }
+  },
+  {
+    "id": "Q4",
+    "question": "Can we close the May 5 Portuguese check using the records available on May 6?",
+    "query": {
+      "op": "release",
+      "subject": "Ochre",
+      "attribute": "tour",
+      "as_of": "2026-05-05",
+      "known_at": "2026-05-06",
+      "qualifiers": {
+        "environment": "kiosk",
+        "language": "pt"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": "close",
+      "sources": [
+        "f8",
+        "b6"
+      ]
+    }
+  },
+  {
+    "id": "Q5",
+    "question": "What was the result for the Spanish version as of May 6?",
+    "query": {
+      "op": "verified",
+      "subject": "Ochre",
+      "attribute": "tour",
+      "as_of": "2026-05-06",
+      "known_at": "2026-05-06",
+      "qualifiers": {
+        "environment": "kiosk",
+        "language": "es"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": false,
+      "sources": [
+        "f8",
+        "j3"
+      ]
+    }
+  }
+]

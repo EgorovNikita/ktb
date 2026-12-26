@@ -1,0 +1,100 @@
+[
+  {
+    "id": "L1",
+    "question": "Which channel was on record as of February 13?",
+    "query": {
+      "op": "current",
+      "subject": "Lumen",
+      "attribute": "channel",
+      "as_of": "2026-02-13",
+      "known_at": "2026-02-13"
+    },
+    "expected": {
+      "status": "known",
+      "value": "north",
+      "sources": [
+        "q7"
+      ]
+    }
+  },
+  {
+    "id": "L2",
+    "question": "According to the February 14 records, which channel applied on February 13?",
+    "query": {
+      "op": "current",
+      "subject": "Lumen",
+      "attribute": "channel",
+      "as_of": "2026-02-13",
+      "known_at": "2026-02-14"
+    },
+    "expected": {
+      "status": "known",
+      "value": "south",
+      "sources": [
+        "b9"
+      ]
+    }
+  },
+  {
+    "id": "L3",
+    "question": "Can we close the production check on February 14?",
+    "query": {
+      "op": "release",
+      "subject": "Lumen",
+      "attribute": "channel",
+      "as_of": "2026-02-14",
+      "known_at": "2026-02-14",
+      "qualifiers": {
+        "environment": "production"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": "check",
+      "sources": [
+        "b9"
+      ]
+    }
+  },
+  {
+    "id": "L4",
+    "question": "Can we close the production check on February 15?",
+    "query": {
+      "op": "release",
+      "subject": "Lumen",
+      "attribute": "channel",
+      "as_of": "2026-02-15",
+      "known_at": "2026-02-15",
+      "qualifiers": {
+        "environment": "production"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": "close",
+      "sources": [
+        "b9",
+        "l3"
+      ]
+    }
+  },
+  {
+    "id": "L5",
+    "question": "Is a staging check result available for the new channel on February 15?",
+    "query": {
+      "op": "verified",
+      "subject": "Lumen",
+      "attribute": "channel",
+      "as_of": "2026-02-15",
+      "known_at": "2026-02-15",
+      "qualifiers": {
+        "environment": "staging"
+      }
+    },
+    "expected": {
+      "status": "unknown",
+      "value": null,
+      "sources": []
+    }
+  }
+]

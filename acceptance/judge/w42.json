@@ -1,0 +1,192 @@
+[
+  {
+    "id": "A1",
+    "query": {
+      "op": "current",
+      "subject": "Atlas",
+      "attribute": "search",
+      "as_of": "2026-10-06",
+      "known_at": "2026-10-06"
+    },
+    "question": "Which search engine had Atlas approved as of October 6?",
+    "expected": {
+      "status": "known",
+      "value": "PostgreSQL",
+      "sources": [
+        "k5"
+      ]
+    }
+  },
+  {
+    "id": "A2",
+    "query": {
+      "op": "current",
+      "subject": "Atlas",
+      "attribute": "search",
+      "as_of": "2026-10-11",
+      "known_at": "2026-10-11"
+    },
+    "question": "Which choice was on record as of October 11?",
+    "expected": {
+      "status": "known",
+      "value": "PostgreSQL",
+      "sources": [
+        "k5"
+      ]
+    }
+  },
+  {
+    "id": "A3",
+    "query": {
+      "op": "current",
+      "subject": "Atlas",
+      "attribute": "search",
+      "as_of": "2026-10-11",
+      "known_at": "2026-10-16"
+    },
+    "question": "According to the record as of October 16, which choice was effective on October 11?",
+    "expected": {
+      "status": "known",
+      "value": "Meilisearch",
+      "sources": [
+        "p3"
+      ]
+    }
+  },
+  {
+    "id": "A4",
+    "query": {
+      "op": "reason",
+      "subject": "Atlas",
+      "attribute": "search",
+      "as_of": "2026-10-16",
+      "known_at": "2026-10-16"
+    },
+    "question": "Why did Atlas change its search engine?",
+    "expected": {
+      "status": "known",
+      "value": "typos",
+      "sources": [
+        "p3"
+      ]
+    }
+  },
+  {
+    "id": "A5",
+    "query": {
+      "op": "current",
+      "subject": "Atlas",
+      "attribute": "storage",
+      "as_of": "2026-10-16",
+      "known_at": "2026-10-16"
+    },
+    "question": "Where does Atlas store originals?",
+    "expected": {
+      "status": "known",
+      "value": "PostgreSQL",
+      "sources": [
+        "n2"
+      ]
+    }
+  },
+  {
+    "id": "A6",
+    "query": {
+      "op": "current",
+      "subject": "Orion",
+      "attribute": "search",
+      "as_of": "2026-10-16",
+      "known_at": "2026-10-16"
+    },
+    "question": "Which search engine did Orion approve?",
+    "expected": {
+      "status": "known",
+      "value": "SQLite",
+      "sources": [
+        "z6"
+      ]
+    }
+  },
+  {
+    "id": "A7",
+    "query": {
+      "op": "verified",
+      "subject": "Atlas",
+      "attribute": "search",
+      "as_of": "2026-10-14",
+      "known_at": "2026-10-14",
+      "qualifiers": {
+        "environment": "production"
+      }
+    },
+    "question": "Had the current choice been verified in production by October 14?",
+    "expected": {
+      "status": "unknown",
+      "value": null,
+      "sources": []
+    }
+  },
+  {
+    "id": "A8",
+    "query": {
+      "op": "verified",
+      "subject": "Atlas",
+      "attribute": "search",
+      "as_of": "2026-10-16",
+      "known_at": "2026-10-16",
+      "qualifiers": {
+        "environment": "staging"
+      }
+    },
+    "question": "What does the staging check show for the current choice?",
+    "expected": {
+      "status": "unknown",
+      "value": null,
+      "sources": []
+    }
+  },
+  {
+    "id": "A9",
+    "query": {
+      "op": "verified",
+      "subject": "Atlas",
+      "attribute": "search",
+      "as_of": "2026-10-16",
+      "known_at": "2026-10-16",
+      "qualifiers": {
+        "environment": "production"
+      }
+    },
+    "question": "What does the production check show for the current choice?",
+    "expected": {
+      "status": "known",
+      "value": true,
+      "sources": [
+        "p3",
+        "f9"
+      ]
+    }
+  },
+  {
+    "id": "A10",
+    "query": {
+      "op": "release",
+      "subject": "Atlas",
+      "attribute": "search",
+      "as_of": "2026-10-16",
+      "known_at": "2026-10-16",
+      "qualifiers": {
+        "environment": "production"
+      }
+    },
+    "question": "Can we close the production check, or do we need to verify the current choice?",
+    "expected": {
+      "status": "known",
+      "value": "close",
+      "sources": [
+        "p3",
+        "f9"
+      ]
+    }
+  }
+]

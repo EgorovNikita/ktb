@@ -1,0 +1,63 @@
+{
+  "events": [
+    {
+      "key": "s4",
+      "actor": "manager",
+      "subject": "Cobalt",
+      "attribute": "audio_copy",
+      "kind": "rule",
+      "value": true,
+      "effective": "2026-06-02",
+      "recorded": "2026-06-02",
+      "sources": [
+        "e7"
+      ],
+      "qualifiers": {
+        "channel": "podcast"
+      }
+    },
+    {
+      "key": "t1",
+      "actor": "manager",
+      "subject": "Cobalt",
+      "attribute": "audio_copy",
+      "kind": "rule",
+      "value": false,
+      "effective": "2026-06-05",
+      "recorded": "2026-06-05",
+      "sources": [
+        "m3"
+      ],
+      "qualifiers": {
+        "channel": "podcast"
+      }
+    },
+    {
+      "key": "g6",
+      "actor": "manager",
+      "subject": "Cobalt",
+      "attribute": "audio_copy",
+      "kind": "rule",
+      "value": false,
+      "effective": "2026-06-06",
+      "recorded": "2026-06-06",
+      "sources": [
+        "n8"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "key": "n8",
+      "text": "From June 6, a separate general rule prohibits release when no channel is specified."
+    },
+    {
+      "key": "m3",
+      "text": "On June 5, a second order of equal authority prohibited release for the podcast. The previous order remains in effect."
+    },
+    {
+      "key": "e7",
+      "text": "From June 2, the Cobalt archive authorized release of the recording for the podcast only."
+    }
+  ]
+}

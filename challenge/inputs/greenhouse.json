@@ -1,0 +1,62 @@
+{
+  "events": [
+    {
+      "key": "l3",
+      "actor": "owner",
+      "subject": "Fern",
+      "attribute": "irrigation",
+      "kind": "choice",
+      "value": "pulse",
+      "effective": "2026-08-01",
+      "recorded": "2026-08-01",
+      "sources": [
+        "i8"
+      ]
+    },
+    {
+      "key": "j2",
+      "actor": "probe",
+      "subject": "Fern",
+      "attribute": "irrigation",
+      "kind": "check",
+      "value": true,
+      "effective": "2026-08-03",
+      "recorded": "2026-08-03",
+      "sources": [
+        "p4"
+      ],
+      "target": "l3",
+      "qualifiers": {
+        "zone": "nursery"
+      }
+    },
+    {
+      "key": "o5",
+      "actor": "probe",
+      "subject": "Fern",
+      "attribute": "irrigation",
+      "kind": "check",
+      "value": false,
+      "effective": "2026-08-05",
+      "recorded": "2026-08-05",
+      "sources": [
+        "d9"
+      ],
+      "target": "l3"
+    }
+  ],
+  "documents": [
+    {
+      "key": "d9",
+      "text": "On August 5, the general check of pulse irrigation failed."
+    },
+    {
+      "key": "p4",
+      "text": "On August 3, pulse irrigation passed a check limited to the nursery."
+    },
+    {
+      "key": "i8",
+      "text": "On August 1, the team chose pulse irrigation. The minutes give no reason."
+    }
+  ]
+}

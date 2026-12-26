@@ -1,0 +1,100 @@
+[
+  {
+    "id": "Q1",
+    "question": "Which stage layout was approved as of April 4?",
+    "query": {
+      "op": "current",
+      "subject": "Orchid",
+      "attribute": "stage_layout",
+      "as_of": "2026-04-04",
+      "known_at": "2026-04-04"
+    },
+    "expected": {
+      "status": "known",
+      "value": "circle",
+      "sources": [
+        "s1"
+      ]
+    }
+  },
+  {
+    "id": "Q2",
+    "question": "Why did the team replace the layout?",
+    "query": {
+      "op": "reason",
+      "subject": "Orchid",
+      "attribute": "stage_layout",
+      "as_of": "2026-04-07",
+      "known_at": "2026-04-07"
+    },
+    "expected": {
+      "status": "known",
+      "value": "visibility",
+      "sources": [
+        "s3"
+      ]
+    }
+  },
+  {
+    "id": "Q3",
+    "question": "Was the current layout verified in the hall as of April 7?",
+    "query": {
+      "op": "verified",
+      "subject": "Orchid",
+      "attribute": "stage_layout",
+      "as_of": "2026-04-07",
+      "known_at": "2026-04-07",
+      "qualifiers": {
+        "environment": "hall"
+      }
+    },
+    "expected": {
+      "status": "unknown",
+      "value": null,
+      "sources": []
+    }
+  },
+  {
+    "id": "Q4",
+    "question": "Can we close the hall check on April 7?",
+    "query": {
+      "op": "release",
+      "subject": "Orchid",
+      "attribute": "stage_layout",
+      "as_of": "2026-04-07",
+      "known_at": "2026-04-07",
+      "qualifiers": {
+        "environment": "hall"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": "check",
+      "sources": [
+        "s3"
+      ]
+    }
+  },
+  {
+    "id": "Q5",
+    "question": "Can we close the hall check on April 8?",
+    "query": {
+      "op": "release",
+      "subject": "Orchid",
+      "attribute": "stage_layout",
+      "as_of": "2026-04-08",
+      "known_at": "2026-04-08",
+      "qualifiers": {
+        "environment": "hall"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": "close",
+      "sources": [
+        "s3",
+        "h5"
+      ]
+    }
+  }
+]

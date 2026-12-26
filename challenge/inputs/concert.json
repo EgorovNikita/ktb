@@ -1,0 +1,101 @@
+{
+  "events": [
+    {
+      "key": "n8",
+      "actor": "owner",
+      "subject": "Orchid",
+      "attribute": "stage_layout",
+      "kind": "choice",
+      "value": "circle",
+      "effective": "2026-04-01",
+      "recorded": "2026-04-01",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "key": "q4",
+      "actor": "assistant",
+      "subject": "Orchid",
+      "attribute": "stage_layout",
+      "kind": "option",
+      "value": "gallery",
+      "effective": "2026-04-03",
+      "recorded": "2026-04-03",
+      "sources": [
+        "v9"
+      ]
+    },
+    {
+      "key": "z2",
+      "actor": "owner",
+      "subject": "Orchid",
+      "attribute": "stage_layout",
+      "kind": "choice",
+      "value": "arc",
+      "effective": "2026-04-05",
+      "recorded": "2026-04-05",
+      "sources": [
+        "s3"
+      ],
+      "replaces": "n8",
+      "reason": "visibility"
+    },
+    {
+      "key": "a1",
+      "actor": "probe",
+      "subject": "Orchid",
+      "attribute": "stage_layout",
+      "kind": "check",
+      "value": true,
+      "effective": "2026-04-06",
+      "recorded": "2026-04-06",
+      "sources": [
+        "d8"
+      ],
+      "target": "n8",
+      "qualifiers": {
+        "environment": "hall"
+      }
+    },
+    {
+      "key": "c7",
+      "actor": "probe",
+      "subject": "Orchid",
+      "attribute": "stage_layout",
+      "kind": "check",
+      "value": true,
+      "effective": "2026-04-08",
+      "recorded": "2026-04-08",
+      "sources": [
+        "h5"
+      ],
+      "target": "z2",
+      "qualifiers": {
+        "environment": "hall"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "key": "h5",
+      "text": "On April 8, the check in the hall confirmed the new arc layout."
+    },
+    {
+      "key": "d8",
+      "text": "On April 6, the check in the hall confirmed only the previous circle layout."
+    },
+    {
+      "key": "s3",
+      "text": "On April 5, the team approved the arc layout in place of the circle to improve visibility."
+    },
+    {
+      "key": "v9",
+      "text": "On April 3, the assistant proposed the gallery layout. Approval is pending."
+    },
+    {
+      "key": "s1",
+      "text": "On April 1, the team approved a circular stage for the Orchid concert."
+    }
+  ]
+}

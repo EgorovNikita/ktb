@@ -1,0 +1,135 @@
+{
+  "events": [
+    {
+      "key": "m7",
+      "actor": "owner",
+      "subject": "Atlas",
+      "attribute": "search",
+      "kind": "choice",
+      "value": "PostgreSQL",
+      "effective": "2026-10-01",
+      "recorded": "2026-10-01",
+      "sources": [
+        "k5"
+      ]
+    },
+    {
+      "key": "b2",
+      "actor": "probe",
+      "subject": "Atlas",
+      "attribute": "search",
+      "kind": "check",
+      "value": true,
+      "effective": "2026-10-03",
+      "recorded": "2026-10-03",
+      "sources": [
+        "r8"
+      ],
+      "target": "m7",
+      "qualifiers": {
+        "environment": "production"
+      }
+    },
+    {
+      "key": "q6",
+      "actor": "assistant",
+      "subject": "Atlas",
+      "attribute": "search",
+      "kind": "option",
+      "value": "Elastic",
+      "effective": "2026-10-05",
+      "recorded": "2026-10-05",
+      "sources": [
+        "a4"
+      ]
+    },
+    {
+      "key": "c4",
+      "actor": "owner",
+      "subject": "Orion",
+      "attribute": "search",
+      "kind": "choice",
+      "value": "SQLite",
+      "effective": "2026-10-07",
+      "recorded": "2026-10-07",
+      "sources": [
+        "z6"
+      ]
+    },
+    {
+      "key": "u8",
+      "actor": "owner",
+      "subject": "Atlas",
+      "attribute": "search",
+      "kind": "choice",
+      "value": "Meilisearch",
+      "effective": "2026-10-10",
+      "recorded": "2026-10-12",
+      "sources": [
+        "p3"
+      ],
+      "replaces": "m7",
+      "reason": "typos"
+    },
+    {
+      "key": "h3",
+      "actor": "owner",
+      "subject": "Atlas",
+      "attribute": "storage",
+      "kind": "fact",
+      "value": "PostgreSQL",
+      "effective": "2026-10-13",
+      "recorded": "2026-10-13",
+      "sources": [
+        "n2"
+      ]
+    },
+    {
+      "key": "z1",
+      "actor": "probe",
+      "subject": "Atlas",
+      "attribute": "search",
+      "kind": "check",
+      "value": true,
+      "effective": "2026-10-15",
+      "recorded": "2026-10-15",
+      "sources": [
+        "f9"
+      ],
+      "target": "u8",
+      "qualifiers": {
+        "environment": "production"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "key": "k5",
+      "text": "On October 1, the owner chose PostgreSQL for title search in Atlas."
+    },
+    {
+      "key": "r8",
+      "text": "On October 3, a production trace confirmed PostgreSQL for the original Atlas decision."
+    },
+    {
+      "key": "a4",
+      "text": "On October 5, the assistant proposed Elastic. The owner has yet to approve it."
+    },
+    {
+      "key": "z6",
+      "text": "On October 7, Orion approved SQLite for search."
+    },
+    {
+      "key": "p3",
+      "text": "On October 12, the team recorded the owner's decision effective October 10. Meilisearch replaced the original Atlas title search engine because searches with typos had missed matches."
+    },
+    {
+      "key": "n2",
+      "text": "On October 13, the owner confirmed that Atlas stores originals in PostgreSQL."
+    },
+    {
+      "key": "f9",
+      "text": "On October 15, a trace in production confirmed Meilisearch for the new Atlas decision."
+    }
+  ]
+}

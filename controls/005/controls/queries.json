@@ -1,0 +1,1562 @@
+[
+  {
+    "id": "Q01",
+    "axis": "as_of",
+    "group": "switch",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-09",
+          "recorded": "2026-03-11",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          },
+          "replaces": "h"
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-08",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q02",
+    "axis": "as_of",
+    "group": "switch",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-09",
+          "recorded": "2026-03-11",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          },
+          "replaces": "h"
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-08",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "axis": "as_of",
+    "group": "stable",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-09",
+          "recorded": "2026-03-11",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          },
+          "replaces": "h"
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-08",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "axis": "as_of",
+    "group": "stable",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-09",
+          "recorded": "2026-03-11",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          },
+          "replaces": "h"
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-08",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "axis": "known_at",
+    "group": "switch",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-09",
+          "recorded": "2026-03-11",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          },
+          "replaces": "h"
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-08",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q06",
+    "axis": "known_at",
+    "group": "switch",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-09",
+          "recorded": "2026-03-11",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          },
+          "replaces": "h"
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-08",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q07",
+    "axis": "known_at",
+    "group": "stable",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-09",
+          "recorded": "2026-03-11",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          },
+          "replaces": "h"
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-08",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "axis": "known_at",
+    "group": "stable",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-09",
+          "recorded": "2026-03-11",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          },
+          "replaces": "h"
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-08",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "axis": "subject",
+    "group": "switch",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Depot",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Depot",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "axis": "subject",
+    "group": "switch",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Depot",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Depot",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q11",
+    "axis": "subject",
+    "group": "stable",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Depot",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Depot",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "axis": "subject",
+    "group": "stable",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Depot",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Depot",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q13",
+    "axis": "attribute",
+    "group": "switch",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Archive",
+          "attribute": "access",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "access",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q14",
+    "axis": "attribute",
+    "group": "switch",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Archive",
+          "attribute": "access",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "access",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "axis": "attribute",
+    "group": "stable",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Archive",
+          "attribute": "access",
+          "actor": "manager",
+          "kind": "rule",
+          "value": true,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "access",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "issue",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "axis": "attribute",
+    "group": "stable",
+    "public": {
+      "events": [
+        {
+          "key": "h",
+          "subject": "Archive",
+          "attribute": "permit",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-h"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        {
+          "key": "z",
+          "subject": "Archive",
+          "attribute": "access",
+          "actor": "manager",
+          "kind": "rule",
+          "value": false,
+          "effective": "2026-03-01",
+          "recorded": "2026-03-01",
+          "sources": [
+            "src-z"
+          ],
+          "qualifiers": {
+            "recipient": "R"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "key": "src-h",
+          "text": "Registry item h."
+        },
+        {
+          "key": "src-z",
+          "text": "Registry item z."
+        }
+      ]
+    },
+    "worlds": [
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "permit",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-h"
+          ]
+        },
+        "events": [
+          "h"
+        ]
+      },
+      {
+        "query": {
+          "op": "handover",
+          "subject": "Archive",
+          "attribute": "access",
+          "as_of": "2026-03-16",
+          "known_at": "2026-03-16",
+          "qualifiers": {
+            "recipient": "R"
+          }
+        },
+        "expected": {
+          "status": "known",
+          "value": "deny",
+          "sources": [
+            "src-z"
+          ]
+        },
+        "events": [
+          "z"
+        ]
+      }
+    ]
+  }
+]

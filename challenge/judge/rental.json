@@ -1,0 +1,103 @@
+[
+  {
+    "id": "Q1",
+    "question": "How should we respond to Maya on March 13 using that day's records?",
+    "query": {
+      "op": "handover",
+      "subject": "Iris",
+      "attribute": "camera",
+      "as_of": "2026-03-13",
+      "known_at": "2026-03-13",
+      "qualifiers": {
+        "recipient": "Maya"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": "issue",
+      "sources": [
+        "k2"
+      ]
+    }
+  },
+  {
+    "id": "Q2",
+    "question": "What is the decision for Maya for the same date using records available on March 14?",
+    "query": {
+      "op": "handover",
+      "subject": "Iris",
+      "attribute": "camera",
+      "as_of": "2026-03-13",
+      "known_at": "2026-03-14",
+      "qualifiers": {
+        "recipient": "Maya"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": "deny",
+      "sources": [
+        "t5"
+      ]
+    }
+  },
+  {
+    "id": "Q3",
+    "question": "How should we respond to Yan on March 13 using that day's records?",
+    "query": {
+      "op": "handover",
+      "subject": "Iris",
+      "attribute": "camera",
+      "as_of": "2026-03-13",
+      "known_at": "2026-03-13",
+      "qualifiers": {
+        "recipient": "Yan"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": "check",
+      "sources": []
+    }
+  },
+  {
+    "id": "Q4",
+    "question": "What do we know about Yan's authorization at the start of March 12?",
+    "query": {
+      "op": "current",
+      "subject": "Iris",
+      "attribute": "camera",
+      "as_of": "2026-03-12",
+      "known_at": "2026-03-12",
+      "qualifiers": {
+        "recipient": "Yan"
+      }
+    },
+    "expected": {
+      "status": "unknown",
+      "value": null,
+      "sources": []
+    }
+  },
+  {
+    "id": "Q5",
+    "question": "As of March 14, what was Yan's status on March 12?",
+    "query": {
+      "op": "current",
+      "subject": "Iris",
+      "attribute": "camera",
+      "as_of": "2026-03-12",
+      "known_at": "2026-03-14",
+      "qualifiers": {
+        "recipient": "Yan"
+      }
+    },
+    "expected": {
+      "status": "known",
+      "value": false,
+      "sources": [
+        "r7"
+      ]
+    }
+  }
+]

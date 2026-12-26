@@ -1,0 +1,92 @@
+{
+  "events": [
+    {
+      "key": "p8",
+      "actor": "owner",
+      "subject": "Vega",
+      "attribute": "offset",
+      "kind": "fact",
+      "value": 0,
+      "effective": "2026-07-01",
+      "recorded": "2026-07-01",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "key": "r1",
+      "actor": "owner",
+      "subject": "Vega",
+      "attribute": "label",
+      "kind": "fact",
+      "value": "0",
+      "effective": "2026-07-02",
+      "recorded": "2026-07-02",
+      "sources": [
+        "v3"
+      ]
+    },
+    {
+      "key": "a2",
+      "actor": "probe",
+      "subject": "Vega",
+      "attribute": "ready",
+      "kind": "fact",
+      "value": false,
+      "effective": "2026-07-03",
+      "recorded": "2026-07-03",
+      "sources": [
+        "n6"
+      ]
+    },
+    {
+      "key": "u4",
+      "actor": "owner",
+      "subject": "Vega",
+      "attribute": "ready",
+      "kind": "fact",
+      "value": "false",
+      "effective": "2026-07-04",
+      "recorded": "2026-07-04",
+      "sources": [
+        "a2"
+      ]
+    },
+    {
+      "key": "z9",
+      "actor": "owner",
+      "subject": "Vega",
+      "attribute": "offset",
+      "kind": "fact",
+      "value": 2.5,
+      "effective": "2026-07-05",
+      "recorded": "2026-07-05",
+      "sources": [
+        "b5"
+      ],
+      "replaces": "p8"
+    }
+  ],
+  "documents": [
+    {
+      "key": "b5",
+      "text": "Effective July 5, Vega's offset is 2.5. This replaces the previous zero offset."
+    },
+    {
+      "key": "a2",
+      "text": "On July 4, the string \"false\" was recorded in the same ready field. No correction is on file."
+    },
+    {
+      "key": "n6",
+      "text": "On July 3, the automated system reported the Boolean value false for the ready signal."
+    },
+    {
+      "key": "v3",
+      "text": "On July 2, the instrument's calibration label was the string \"0\"."
+    },
+    {
+      "key": "s2",
+      "text": "On July 1, Vega's numeric offset was zero."
+    }
+  ]
+}

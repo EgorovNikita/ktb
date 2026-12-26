@@ -1,0 +1,136 @@
+{
+  "events": [
+    {
+      "key": "g4",
+      "actor": "manager",
+      "subject": "Cedar",
+      "attribute": "key",
+      "kind": "rule",
+      "value": true,
+      "effective": "2026-10-01",
+      "recorded": "2026-10-01",
+      "sources": [
+        "s8"
+      ],
+      "until": "2026-10-06",
+      "qualifiers": {
+        "recipient": "Irina"
+      }
+    },
+    {
+      "key": "e9",
+      "actor": "manager",
+      "subject": "Cedar",
+      "attribute": "custodian",
+      "kind": "fact",
+      "value": "Alex",
+      "effective": "2026-10-02",
+      "recorded": "2026-10-02",
+      "sources": [
+        "c3"
+      ]
+    },
+    {
+      "key": "t8",
+      "actor": "manager",
+      "subject": "Cedar",
+      "attribute": "shelf",
+      "kind": "fact",
+      "value": "A2",
+      "effective": "2026-10-03",
+      "recorded": "2026-10-03",
+      "sources": [
+        "j5"
+      ]
+    },
+    {
+      "key": "a7",
+      "actor": "manager",
+      "subject": "Cedar",
+      "attribute": "shelf",
+      "kind": "fact",
+      "value": "B4",
+      "effective": "2026-10-03",
+      "recorded": "2026-10-03",
+      "sources": [
+        "h4"
+      ]
+    },
+    {
+      "key": "d3",
+      "actor": "manager",
+      "subject": "Maple",
+      "attribute": "key",
+      "kind": "rule",
+      "value": true,
+      "effective": "2026-10-07",
+      "recorded": "2026-10-07",
+      "sources": [
+        "d8"
+      ],
+      "qualifiers": {
+        "recipient": "Irina"
+      }
+    },
+    {
+      "key": "r2",
+      "actor": "manager",
+      "subject": "Cedar",
+      "attribute": "key",
+      "kind": "rule",
+      "value": false,
+      "effective": "2026-10-09",
+      "recorded": "2026-10-11",
+      "sources": [
+        "e6"
+      ],
+      "qualifiers": {
+        "recipient": "Irina"
+      }
+    },
+    {
+      "key": "y6",
+      "actor": "manager",
+      "subject": "Cedar",
+      "attribute": "custodian",
+      "kind": "fact",
+      "value": "Mira",
+      "effective": "2026-10-12",
+      "recorded": "2026-10-12",
+      "sources": [
+        "k1"
+      ],
+      "replaces": "e9"
+    }
+  ],
+  "documents": [
+    {
+      "key": "s8",
+      "text": "Irina may collect the key to the Cedar workshop from October 1 until the start of October 6."
+    },
+    {
+      "key": "c3",
+      "text": "On October 2, Alex became the custodian of the Cedar key."
+    },
+    {
+      "key": "j5",
+      "text": "The first record dated October 3 places the Cedar key on shelf A2."
+    },
+    {
+      "key": "h4",
+      "text": "A second record dated October 3 with equal authority places the Cedar key on shelf B4. No correction is on file."
+    },
+    {
+      "key": "d8",
+      "text": "Beginning October 7, Irina may collect the key to a different workshop, Maple."
+    },
+    {
+      "key": "e6",
+      "text": "An order for the Cedar workshop arrived on October 11. Effective October 9, it prohibits release of the key to Irina."
+    },
+    {
+      "key": "k1",
+      "text": "On October 12, Mira took over from Alex as custodian of the Cedar key."
+    }
+  ]
+}
