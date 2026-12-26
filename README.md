@@ -2,7 +2,7 @@
 
 KTB measures whether a reader can recover typed answers **and the evidence behind them** after a history passes through a transport. All shipped examples are synthetic. [KTB-006/1](REPRESENT.md) compares representations separately from the accepted [KTB-005/2 score](GENERALIZE.md).
 
-[KTB-007/1](DIRECT.md) tests direct local reading with one fresh message per request. Planning, verification and tests run offline. Only the explicit live command can submit prompts.
+[KTB-007/1](DIRECT.md) tests direct local reading with one fresh message per request. Read the [paired model results](DIRECT_RESULTS.md). Planning, verification and tests run offline. Only the explicit live command can submit prompts.
 
 Read the [measured results](RESULTS.md) for the pilot reconciliation, control failures and transfer comparison.
 

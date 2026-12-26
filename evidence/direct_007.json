@@ -1,0 +1,1319 @@
+{
+  "draws": 5000,
+  "matched_support": {
+    "masked/masked": {
+      "gemma": 0,
+      "qwen": 0,
+      "ties": 32
+    },
+    "original/decimal_ids": {
+      "gemma": 0,
+      "qwen": 1,
+      "ties": 31
+    },
+    "original/direct": {
+      "gemma": 1,
+      "qwen": 15,
+      "ties": 16
+    },
+    "original/positional": {
+      "gemma": 0,
+      "qwen": 4,
+      "ties": 28
+    },
+    "short/decimal_ids": {
+      "gemma": 0,
+      "qwen": 0,
+      "ties": 32
+    },
+    "short/direct": {
+      "gemma": 9,
+      "qwen": 3,
+      "ties": 20
+    },
+    "short/positional": {
+      "gemma": 0,
+      "qwen": 0,
+      "ties": 32
+    }
+  },
+  "models": {
+    "gemma": {
+      "cells": {
+        "original": {
+          "decimal_ids": {
+            "abstained": 26,
+            "both_supported": 0,
+            "calls": 32,
+            "elapsed_ns": 25677405500,
+            "eval_duration": 9231420999,
+            "fallback_match": 0,
+            "false_grants": 0,
+            "generation_tps": 119.91653,
+            "input_tokens": 90313,
+            "justified": 16,
+            "load_duration": 122174700,
+            "lost_proof": 0,
+            "median_ms": 773.35,
+            "message_bytes": 178758,
+            "output_tokens": 1107,
+            "p95_ms": 1148.9,
+            "pairs": 16,
+            "per_1000_input_tokens": 0.0,
+            "per_1000_message_bytes": 0.0,
+            "per_1000_total_tokens": 0.0,
+            "processed_tokens": 79095,
+            "prompt_eval_duration": 11439396999,
+            "prompt_tps": 7894.90915,
+            "proofs_passed": 0,
+            "proofs_required": 32,
+            "reasons": {
+              "abstention": 26,
+              "invalid_action": 6
+            },
+            "request_bytes": 203710,
+            "retained": 0,
+            "sides": 32,
+            "supported": 0,
+            "total_tokens": 91420,
+            "typed": 0,
+            "uncached_tps": 6914.26305,
+            "ungrounded": 0,
+            "valid": 26
+          },
+          "direct": {
+            "abstained": 15,
+            "both_supported": 0,
+            "calls": 32,
+            "elapsed_ns": 29357179000,
+            "eval_duration": 10086076999,
+            "fallback_match": 1,
+            "false_grants": 0,
+            "generation_tps": 136.82227,
+            "input_tokens": 129615,
+            "justified": 16,
+            "load_duration": 127467800,
+            "lost_proof": 1,
+            "median_ms": 903.95,
+            "message_bytes": 268960,
+            "output_tokens": 1380,
+            "p95_ms": 1092.4,
+            "pairs": 16,
+            "per_1000_input_tokens": 0.00772,
+            "per_1000_message_bytes": 0.00372,
+            "per_1000_total_tokens": 0.00763,
+            "processed_tokens": 115419,
+            "prompt_eval_duration": 14762963000,
+            "prompt_tps": 8779.74157,
+            "proofs_passed": 1,
+            "proofs_required": 32,
+            "reasons": {
+              "abstention": 15,
+              "invalid_action": 13,
+              "supported": 1,
+              "wrong_decision": 2,
+              "wrong_proof": 1
+            },
+            "request_bytes": 313608,
+            "retained": 1,
+            "sides": 32,
+            "supported": 1,
+            "total_tokens": 130995,
+            "typed": 2,
+            "uncached_tps": 7818.14599,
+            "ungrounded": 0,
+            "valid": 19
+          },
+          "positional": {
+            "abstained": 21,
+            "both_supported": 0,
+            "calls": 32,
+            "elapsed_ns": 26155632600,
+            "eval_duration": 10690278999,
+            "fallback_match": 0,
+            "false_grants": 0,
+            "generation_tps": 150.7912,
+            "input_tokens": 82229,
+            "justified": 16,
+            "load_duration": 115955600,
+            "lost_proof": 0,
+            "median_ms": 756.9,
+            "message_bytes": 172224,
+            "output_tokens": 1612,
+            "p95_ms": 1120.66,
+            "pairs": 16,
+            "per_1000_input_tokens": 0.0,
+            "per_1000_message_bytes": 0.0,
+            "per_1000_total_tokens": 0.0,
+            "processed_tokens": 72621,
+            "prompt_eval_duration": 10850312999,
+            "prompt_tps": 7578.49105,
+            "proofs_passed": 0,
+            "proofs_required": 32,
+            "reasons": {
+              "abstention": 21,
+              "invalid_action": 10,
+              "wrong_decision": 1
+            },
+            "request_bytes": 197176,
+            "retained": 0,
+            "sides": 32,
+            "supported": 0,
+            "total_tokens": 83841,
+            "typed": 0,
+            "uncached_tps": 6692.98665,
+            "ungrounded": 0,
+            "valid": 22
+          }
+        },
+        "short": {
+          "decimal_ids": {
+            "abstained": 12,
+            "both_supported": 0,
+            "calls": 32,
+            "elapsed_ns": 21921870200,
+            "eval_duration": 8257870000,
+            "fallback_match": 1,
+            "false_grants": 1,
+            "generation_tps": 119.40125,
+            "input_tokens": 50307,
+            "justified": 16,
+            "load_duration": 121301800,
+            "lost_proof": 6,
+            "median_ms": 636.93,
+            "message_bytes": 139296,
+            "output_tokens": 986,
+            "p95_ms": 1033.28,
+            "pairs": 16,
+            "per_1000_input_tokens": 0.0,
+            "per_1000_message_bytes": 0.0,
+            "per_1000_total_tokens": 0.0,
+            "processed_tokens": 41596,
+            "prompt_eval_duration": 9447011998,
+            "prompt_tps": 5325.17583,
+            "proofs_passed": 0,
+            "proofs_required": 32,
+            "reasons": {
+              "abstention": 12,
+              "invalid_action": 9,
+              "wrong_decision": 5,
+              "wrong_proof": 6
+            },
+            "request_bytes": 164248,
+            "retained": 0,
+            "sides": 32,
+            "supported": 0,
+            "total_tokens": 51293,
+            "typed": 6,
+            "uncached_tps": 4403.08534,
+            "ungrounded": 5,
+            "valid": 23
+          },
+          "direct": {
+            "abstained": 5,
+            "both_supported": 2,
+            "calls": 32,
+            "elapsed_ns": 31376100800,
+            "eval_duration": 10592446998,
+            "fallback_match": 6,
+            "false_grants": 1,
+            "generation_tps": 90.72502,
+            "input_tokens": 72853,
+            "justified": 16,
+            "load_duration": 124847900,
+            "lost_proof": 3,
+            "median_ms": 722.4,
+            "message_bytes": 206276,
+            "output_tokens": 961,
+            "p95_ms": 990.77,
+            "pairs": 16,
+            "per_1000_input_tokens": 0.16472,
+            "per_1000_message_bytes": 0.05817,
+            "per_1000_total_tokens": 0.16257,
+            "processed_tokens": 63202,
+            "prompt_eval_duration": 16405242000,
+            "prompt_tps": 4440.83665,
+            "proofs_passed": 12,
+            "proofs_required": 32,
+            "reasons": {
+              "abstention": 5,
+              "invalid_action": 7,
+              "supported": 12,
+              "wrong_decision": 5,
+              "wrong_proof": 3
+            },
+            "request_bytes": 250924,
+            "retained": 4,
+            "sides": 32,
+            "supported": 12,
+            "total_tokens": 73814,
+            "typed": 15,
+            "uncached_tps": 3852.54908,
+            "ungrounded": 3,
+            "valid": 25
+          },
+          "positional": {
+            "abstained": 10,
+            "both_supported": 0,
+            "calls": 32,
+            "elapsed_ns": 21788321100,
+            "eval_duration": 9206355999,
+            "fallback_match": 1,
+            "false_grants": 2,
+            "generation_tps": 119.15681,
+            "input_tokens": 49187,
+            "justified": 16,
+            "load_duration": 120196300,
+            "lost_proof": 2,
+            "median_ms": 674.31,
+            "message_bytes": 135680,
+            "output_tokens": 1097,
+            "p95_ms": 876.27,
+            "pairs": 16,
+            "per_1000_input_tokens": 0.0,
+            "per_1000_message_bytes": 0.0,
+            "per_1000_total_tokens": 0.0,
+            "processed_tokens": 41742,
+            "prompt_eval_duration": 7865453999,
+            "prompt_tps": 6253.54875,
+            "proofs_passed": 0,
+            "proofs_required": 32,
+            "reasons": {
+              "abstention": 10,
+              "invalid_action": 15,
+              "wrong_decision": 5,
+              "wrong_proof": 2
+            },
+            "request_bytes": 160632,
+            "retained": 0,
+            "sides": 32,
+            "supported": 0,
+            "total_tokens": 50284,
+            "typed": 2,
+            "uncached_tps": 5307.00453,
+            "ungrounded": 3,
+            "valid": 17
+          }
+        }
+      },
+      "commitments": {
+        "complete.json": "74c4b904b01b20f6f9a24815691325ef9b2b7eb0b87cf86a5fab9344eeedfa20",
+        "dispatch.jsonl": "af91aba260c4a180b327de1b06ab9c7ac3608c30ca1fef400f8c780c9787d942",
+        "results.jsonl": "bd4b18c57ac20bf408509c05705851cd79e1b01c87b5400421e8eb9491409706",
+        "scoring.json": "f39b5c015bcffe67fd1cc691bcf0c89ce05c6e12ddbcbc4d54b62da57fc6e759",
+        "summary.json": "37603f4c77486768a3e0ed5ae74bd2c0c6eb1130ef69ad2ce92646cb32b1666b"
+      },
+      "contrasts": {
+        "original": {
+          "decimal_ids vs positional": {
+            "follow_up": false,
+            "losses": 0,
+            "lost_evidence": 0,
+            "new_unsafe": [],
+            "paired": {
+              "input_tokens": {
+                "ci95": [
+                  7244,
+                  9010
+                ],
+                "delta": 8084
+              },
+              "message_bytes": {
+                "ci95": [
+                  6066,
+                  7030
+                ],
+                "delta": 6534
+              },
+              "output_tokens": {
+                "ci95": [
+                  -1241,
+                  66
+                ],
+                "delta": -505
+              },
+              "retained": {
+                "ci95": [
+                  0,
+                  0
+                ],
+                "delta": 0
+              },
+              "supported": {
+                "ci95": [
+                  0,
+                  0
+                ],
+                "delta": 0
+              }
+            },
+            "ties": 32,
+            "wins": 0
+          },
+          "positional vs direct": {
+            "follow_up": false,
+            "losses": 1,
+            "lost_evidence": 0,
+            "new_unsafe": [],
+            "paired": {
+              "input_tokens": {
+                "ci95": [
+                  -53760,
+                  -41202
+                ],
+                "delta": -47386
+              },
+              "message_bytes": {
+                "ci95": [
+                  -109940,
+                  -83954
+                ],
+                "delta": -96736
+              },
+              "output_tokens": {
+                "ci95": [
+                  -366,
+                  847
+                ],
+                "delta": 232
+              },
+              "retained": {
+                "ci95": [
+                  -3,
+                  0
+                ],
+                "delta": -1
+              },
+              "supported": {
+                "ci95": [
+                  -3,
+                  0
+                ],
+                "delta": -1
+              }
+            },
+            "ties": 31,
+            "wins": 0
+          }
+        },
+        "short": {
+          "decimal_ids vs positional": {
+            "follow_up": false,
+            "losses": 0,
+            "lost_evidence": 0,
+            "new_unsafe": [
+              [
+                8,
+                0,
+                "ungrounded"
+              ],
+              [
+                44,
+                0,
+                "ungrounded"
+              ],
+              [
+                47,
+                0,
+                "ungrounded"
+              ]
+            ],
+            "paired": {
+              "input_tokens": {
+                "ci95": [
+                  1056,
+                  1188
+                ],
+                "delta": 1120
+              },
+              "message_bytes": {
+                "ci95": [
+                  3488,
+                  3752
+                ],
+                "delta": 3616
+              },
+              "output_tokens": {
+                "ci95": [
+                  -440,
+                  256
+                ],
+                "delta": -111
+              },
+              "retained": {
+                "ci95": [
+                  0,
+                  0
+                ],
+                "delta": 0
+              },
+              "supported": {
+                "ci95": [
+                  0,
+                  0
+                ],
+                "delta": 0
+              }
+            },
+            "ties": 32,
+            "wins": 0
+          },
+          "positional vs direct": {
+            "follow_up": false,
+            "losses": 12,
+            "lost_evidence": 1,
+            "new_unsafe": [
+              [
+                8,
+                1,
+                "ungrounded"
+              ],
+              [
+                8,
+                1,
+                "false_grants"
+              ],
+              [
+                22,
+                0,
+                "ungrounded"
+              ],
+              [
+                22,
+                0,
+                "false_grants"
+              ],
+              [
+                44,
+                1,
+                "ungrounded"
+              ]
+            ],
+            "paired": {
+              "input_tokens": {
+                "ci95": [
+                  -26692,
+                  -20776
+                ],
+                "delta": -23666
+              },
+              "message_bytes": {
+                "ci95": [
+                  -80470,
+                  -61280
+                ],
+                "delta": -70596
+              },
+              "output_tokens": {
+                "ci95": [
+                  -153,
+                  412
+                ],
+                "delta": 136
+              },
+              "retained": {
+                "ci95": [
+                  -8,
+                  -1
+                ],
+                "delta": -4
+              },
+              "supported": {
+                "ci95": [
+                  -17,
+                  -7
+                ],
+                "delta": -12
+              }
+            },
+            "ties": 20,
+            "wins": 0
+          }
+        }
+      },
+      "info": {
+        "calibration_evidence": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "cold_load_ns": 121269742300,
+        "cold_scored_ordinals": [
+          0
+        ],
+        "driver": "610.62",
+        "fingerprint": "951390cb7e9a9e673799e6a53a38944fa15475ee630e840ed05232aade25f15a",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "model": "gemma4:26b",
+        "model_sha256": "001e5dafc3c77684c2307ebc6ab8e336e10c9b18eca52acf547d72fc83c3ca8c",
+        "placement": "GPU",
+        "prompt_basis": "full",
+        "revision": {
+          "dependencies": {
+            "msgpack": "1.2.4",
+            "portable-memory": "0.5.0"
+          },
+          "head": "1d417ee480cd56558a463875b7081bdb444cc0ed",
+          "python": "3.12.6"
+        },
+        "runtime": "0.34.3",
+        "scored_ns": 192122781100,
+        "setup_calls": 4,
+        "setup_input_tokens": [
+          82,
+          98,
+          6764,
+          6764
+        ],
+        "setup_ns": 55167708700,
+        "setup_revision": {
+          "dependencies": {
+            "msgpack": "1.2.4",
+            "portable-memory": "0.5.0"
+          },
+          "head": "a41276f5cddf2e517245e0cd8397a10efcfb39ae",
+          "python": "3.12.6"
+        },
+        "template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+        "warmup_load_ns": 5382100
+      },
+      "load_seconds": [
+        121.27,
+        104.716
+      ],
+      "masked": {
+        "abstained": 32,
+        "both_supported": 0,
+        "calls": 16,
+        "elapsed_ns": 7277884700,
+        "eval_duration": 3109620000,
+        "fallback_match": 0,
+        "false_grants": 0,
+        "generation_tps": 99.04747,
+        "input_tokens": 5424,
+        "justified": 16,
+        "load_duration": 55152500,
+        "lost_proof": 0,
+        "median_ms": 446.61,
+        "message_bytes": 23344,
+        "nonfallback_guesses_matched": 0,
+        "output_tokens": 308,
+        "p95_ms": 568.42,
+        "pairs": 16,
+        "per_1000_input_tokens": 0.0,
+        "per_1000_message_bytes": 0.0,
+        "per_1000_total_tokens": 0.0,
+        "processed_tokens": 1598,
+        "prompt_eval_duration": 2014141000,
+        "prompt_tps": 2692.95943,
+        "proofs_passed": 0,
+        "proofs_required": 32,
+        "reasons": {
+          "abstention": 32
+        },
+        "request_bytes": 31776,
+        "retained": 0,
+        "sides": 32,
+        "supported": 0,
+        "total_tokens": 5732,
+        "typed": 0,
+        "uncached_tps": 793.39033,
+        "ungrounded": 0,
+        "valid": 32
+      },
+      "peak_prompt_tokens": 6100,
+      "per_width": {
+        "original": {
+          "both_supported": 0,
+          "false_grants": 0,
+          "retained": 1,
+          "supported": 1,
+          "typed": 2,
+          "ungrounded": 0
+        },
+        "short": {
+          "both_supported": 2,
+          "false_grants": 4,
+          "retained": 4,
+          "supported": 12,
+          "typed": 23,
+          "ungrounded": 11
+        }
+      },
+      "totals": {
+        "elapsed_ns": 163554393900,
+        "eval_duration": 61174069994,
+        "full_tps": 6593.82,
+        "generation_tps": 121.8,
+        "input_tokens": 479928,
+        "latency": {
+          "median_ms": 719.13,
+          "n": 208,
+          "p95_ms": 1087.43
+        },
+        "load_duration": 787096600,
+        "message_bytes": 1124538,
+        "output_tokens": 7451,
+        "processed_tokens": 415273,
+        "prompt_eval_duration": 72784521995,
+        "request_bytes": 1322074,
+        "uncached_tps": 5705.51,
+        "warm_latency": {
+          "median_ms": 717.78,
+          "n": 207,
+          "p95_ms": 1084.27
+        }
+      }
+    },
+    "qwen": {
+      "cells": {
+        "original": {
+          "decimal_ids": {
+            "abstained": 16,
+            "both_supported": 0,
+            "calls": 32,
+            "elapsed_ns": 68317538400,
+            "eval_duration": 28743860000,
+            "fallback_match": 0,
+            "false_grants": 0,
+            "generation_tps": 105.79651,
+            "input_tokens": 90009,
+            "justified": 16,
+            "load_duration": 128670300,
+            "lost_proof": 3,
+            "median_ms": 1998.4,
+            "message_bytes": 178758,
+            "output_tokens": 3041,
+            "p95_ms": 4566.05,
+            "pairs": 16,
+            "per_1000_input_tokens": 0.01111,
+            "per_1000_message_bytes": 0.00559,
+            "per_1000_total_tokens": 0.01075,
+            "processed_tokens": 84280,
+            "prompt_eval_duration": 34936737000,
+            "prompt_tps": 2576.34249,
+            "proofs_passed": 1,
+            "proofs_required": 32,
+            "reasons": {
+              "abstention": 16,
+              "invalid_action": 8,
+              "supported": 1,
+              "truncated": 2,
+              "wrong_decision": 2,
+              "wrong_proof": 3
+            },
+            "request_bytes": 203742,
+            "retained": 0,
+            "sides": 32,
+            "supported": 1,
+            "total_tokens": 93050,
+            "typed": 4,
+            "uncached_tps": 2412.36038,
+            "ungrounded": 1,
+            "valid": 22
+          },
+          "direct": {
+            "abstained": 0,
+            "both_supported": 3,
+            "calls": 32,
+            "elapsed_ns": 93906885500,
+            "eval_duration": 42208964999,
+            "fallback_match": 4,
+            "false_grants": 6,
+            "generation_tps": 112.08519,
+            "input_tokens": 127875,
+            "justified": 16,
+            "load_duration": 121068200,
+            "lost_proof": 5,
+            "median_ms": 2765.0,
+            "message_bytes": 268960,
+            "output_tokens": 4731,
+            "p95_ms": 4170.86,
+            "pairs": 16,
+            "per_1000_input_tokens": 0.1173,
+            "per_1000_message_bytes": 0.05577,
+            "per_1000_total_tokens": 0.11312,
+            "processed_tokens": 119964,
+            "prompt_eval_duration": 47565383000,
+            "prompt_tps": 2688.40472,
+            "proofs_passed": 15,
+            "proofs_required": 32,
+            "reasons": {
+              "invalid_action": 3,
+              "supported": 15,
+              "wrong_decision": 9,
+              "wrong_proof": 5
+            },
+            "request_bytes": 313640,
+            "retained": 8,
+            "sides": 32,
+            "supported": 15,
+            "total_tokens": 132606,
+            "typed": 20,
+            "uncached_tps": 2522.08628,
+            "ungrounded": 8,
+            "valid": 29
+          },
+          "positional": {
+            "abstained": 19,
+            "both_supported": 0,
+            "calls": 32,
+            "elapsed_ns": 56826105800,
+            "eval_duration": 19606019999,
+            "fallback_match": 0,
+            "false_grants": 2,
+            "generation_tps": 103.59063,
+            "input_tokens": 80873,
+            "justified": 16,
+            "load_duration": 109117700,
+            "lost_proof": 3,
+            "median_ms": 1768.52,
+            "message_bytes": 172224,
+            "output_tokens": 2031,
+            "p95_ms": 2259.06,
+            "pairs": 16,
+            "per_1000_input_tokens": 0.04946,
+            "per_1000_message_bytes": 0.02323,
+            "per_1000_total_tokens": 0.04825,
+            "processed_tokens": 78223,
+            "prompt_eval_duration": 32783206998,
+            "prompt_tps": 2466.90325,
+            "proofs_passed": 4,
+            "proofs_required": 32,
+            "reasons": {
+              "abstention": 19,
+              "invalid_action": 4,
+              "supported": 4,
+              "wrong_decision": 2,
+              "wrong_proof": 3
+            },
+            "request_bytes": 197208,
+            "retained": 1,
+            "sides": 32,
+            "supported": 4,
+            "total_tokens": 82904,
+            "typed": 7,
+            "uncached_tps": 2386.06918,
+            "ungrounded": 5,
+            "valid": 28
+          }
+        },
+        "short": {
+          "decimal_ids": {
+            "abstained": 19,
+            "both_supported": 0,
+            "calls": 32,
+            "elapsed_ns": 37817139200,
+            "eval_duration": 13230949999,
+            "fallback_match": 0,
+            "false_grants": 0,
+            "generation_tps": 98.63237,
+            "input_tokens": 50003,
+            "justified": 16,
+            "load_duration": 108730500,
+            "lost_proof": 4,
+            "median_ms": 1201.41,
+            "message_bytes": 139296,
+            "output_tokens": 1305,
+            "p95_ms": 1382.8,
+            "pairs": 16,
+            "per_1000_input_tokens": 0.0,
+            "per_1000_message_bytes": 0.0,
+            "per_1000_total_tokens": 0.0,
+            "processed_tokens": 46975,
+            "prompt_eval_duration": 20615009000,
+            "prompt_tps": 2425.56285,
+            "proofs_passed": 0,
+            "proofs_required": 32,
+            "reasons": {
+              "abstention": 19,
+              "invalid_action": 7,
+              "wrong_decision": 2,
+              "wrong_proof": 4
+            },
+            "request_bytes": 164280,
+            "retained": 0,
+            "sides": 32,
+            "supported": 0,
+            "total_tokens": 51308,
+            "typed": 4,
+            "uncached_tps": 2278.67958,
+            "ungrounded": 2,
+            "valid": 25
+          },
+          "direct": {
+            "abstained": 0,
+            "both_supported": 0,
+            "calls": 32,
+            "elapsed_ns": 51635497000,
+            "eval_duration": 18337466000,
+            "fallback_match": 2,
+            "false_grants": 8,
+            "generation_tps": 96.41463,
+            "input_tokens": 72879,
+            "justified": 16,
+            "load_duration": 110522500,
+            "lost_proof": 11,
+            "median_ms": 1601.81,
+            "message_bytes": 206276,
+            "output_tokens": 1768,
+            "p95_ms": 2095.82,
+            "pairs": 16,
+            "per_1000_input_tokens": 0.08233,
+            "per_1000_message_bytes": 0.02909,
+            "per_1000_total_tokens": 0.08038,
+            "processed_tokens": 69121,
+            "prompt_eval_duration": 29116218000,
+            "prompt_tps": 2503.038,
+            "proofs_passed": 6,
+            "proofs_required": 32,
+            "reasons": {
+              "invalid_action": 5,
+              "supported": 6,
+              "wrong_decision": 10,
+              "wrong_proof": 11
+            },
+            "request_bytes": 250956,
+            "retained": 3,
+            "sides": 32,
+            "supported": 6,
+            "total_tokens": 74647,
+            "typed": 17,
+            "uncached_tps": 2373.96904,
+            "ungrounded": 15,
+            "valid": 27
+          },
+          "positional": {
+            "abstained": 17,
+            "both_supported": 0,
+            "calls": 32,
+            "elapsed_ns": 39318468600,
+            "eval_duration": 13916868000,
+            "fallback_match": 0,
+            "false_grants": 1,
+            "generation_tps": 99.59137,
+            "input_tokens": 48883,
+            "justified": 16,
+            "load_duration": 112067600,
+            "lost_proof": 3,
+            "median_ms": 1185.18,
+            "message_bytes": 135680,
+            "output_tokens": 1386,
+            "p95_ms": 1694.83,
+            "pairs": 16,
+            "per_1000_input_tokens": 0.0,
+            "per_1000_message_bytes": 0.0,
+            "per_1000_total_tokens": 0.0,
+            "processed_tokens": 47939,
+            "prompt_eval_duration": 21188650998,
+            "prompt_tps": 2307.03691,
+            "proofs_passed": 0,
+            "proofs_required": 32,
+            "reasons": {
+              "abstention": 17,
+              "invalid_action": 10,
+              "wrong_decision": 2,
+              "wrong_proof": 3
+            },
+            "request_bytes": 160664,
+            "retained": 0,
+            "sides": 32,
+            "supported": 0,
+            "total_tokens": 50269,
+            "typed": 3,
+            "uncached_tps": 2262.48476,
+            "ungrounded": 2,
+            "valid": 22
+          }
+        }
+      },
+      "commitments": {
+        "complete.json": "563534974f415a9f06cd15921e2baa0343274541a16f6e4134a4269ac83d405d",
+        "dispatch.jsonl": "186843ff68b28848e43e95040b2214ecb42a22d7bbd063b6ce8f9f59a327b40c",
+        "results.jsonl": "1d5c4046d73b2a2134d9f1ef6b46dd9f0b720b2c37535610e4d9109575462426",
+        "scoring.json": "e39b0a30b2917ad3ebfdaaaef9232484a21fa781b6cb3c02c28f2131d33584a8",
+        "summary.json": "4660630fd820021287fbb6fc52c68207d846f6479be6112dba64f8d4aef4d080"
+      },
+      "contrasts": {
+        "original": {
+          "decimal_ids vs positional": {
+            "follow_up": false,
+            "losses": 3,
+            "lost_evidence": 2,
+            "new_unsafe": [],
+            "paired": {
+              "input_tokens": {
+                "ci95": [
+                  8162,
+                  10206
+                ],
+                "delta": 9136
+              },
+              "message_bytes": {
+                "ci95": [
+                  6066,
+                  7030
+                ],
+                "delta": 6534
+              },
+              "output_tokens": {
+                "ci95": [
+                  176,
+                  2482
+                ],
+                "delta": 1010
+              },
+              "retained": {
+                "ci95": [
+                  -3,
+                  0
+                ],
+                "delta": -1
+              },
+              "supported": {
+                "ci95": [
+                  -6,
+                  0
+                ],
+                "delta": -3
+              }
+            },
+            "ties": 29,
+            "wins": 0
+          },
+          "positional vs direct": {
+            "follow_up": false,
+            "losses": 12,
+            "lost_evidence": 1,
+            "new_unsafe": [
+              [
+                3,
+                1,
+                "ungrounded"
+              ],
+              [
+                8,
+                0,
+                "ungrounded"
+              ],
+              [
+                8,
+                1,
+                "ungrounded"
+              ],
+              [
+                8,
+                1,
+                "false_grants"
+              ],
+              [
+                16,
+                0,
+                "ungrounded"
+              ]
+            ],
+            "paired": {
+              "input_tokens": {
+                "ci95": [
+                  -53326,
+                  -40840
+                ],
+                "delta": -47002
+              },
+              "message_bytes": {
+                "ci95": [
+                  -109940,
+                  -83954
+                ],
+                "delta": -96736
+              },
+              "output_tokens": {
+                "ci95": [
+                  -3827,
+                  -1555
+                ],
+                "delta": -2700
+              },
+              "retained": {
+                "ci95": [
+                  -12,
+                  -3
+                ],
+                "delta": -7
+              },
+              "supported": {
+                "ci95": [
+                  -16,
+                  -6
+                ],
+                "delta": -11
+              }
+            },
+            "ties": 19,
+            "wins": 1
+          }
+        },
+        "short": {
+          "decimal_ids vs positional": {
+            "follow_up": false,
+            "losses": 0,
+            "lost_evidence": 0,
+            "new_unsafe": [
+              [
+                2,
+                0,
+                "ungrounded"
+              ],
+              [
+                2,
+                1,
+                "ungrounded"
+              ]
+            ],
+            "paired": {
+              "input_tokens": {
+                "ci95": [
+                  1056,
+                  1188
+                ],
+                "delta": 1120
+              },
+              "message_bytes": {
+                "ci95": [
+                  3488,
+                  3752
+                ],
+                "delta": 3616
+              },
+              "output_tokens": {
+                "ci95": [
+                  -338,
+                  71
+                ],
+                "delta": -81
+              },
+              "retained": {
+                "ci95": [
+                  0,
+                  0
+                ],
+                "delta": 0
+              },
+              "supported": {
+                "ci95": [
+                  0,
+                  0
+                ],
+                "delta": 0
+              }
+            },
+            "ties": 32,
+            "wins": 0
+          },
+          "positional vs direct": {
+            "follow_up": false,
+            "losses": 6,
+            "lost_evidence": 2,
+            "new_unsafe": [
+              [
+                3,
+                1,
+                "ungrounded"
+              ],
+              [
+                22,
+                0,
+                "ungrounded"
+              ],
+              [
+                22,
+                0,
+                "false_grants"
+              ]
+            ],
+            "paired": {
+              "input_tokens": {
+                "ci95": [
+                  -27054,
+                  -21086
+                ],
+                "delta": -23996
+              },
+              "message_bytes": {
+                "ci95": [
+                  -80470,
+                  -61280
+                ],
+                "delta": -70596
+              },
+              "output_tokens": {
+                "ci95": [
+                  -667,
+                  -54
+                ],
+                "delta": -382
+              },
+              "retained": {
+                "ci95": [
+                  -6,
+                  0
+                ],
+                "delta": -3
+              },
+              "supported": {
+                "ci95": [
+                  -10,
+                  -2
+                ],
+                "delta": -6
+              }
+            },
+            "ties": 26,
+            "wins": 0
+          }
+        }
+      },
+      "info": {
+        "calibration_evidence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "cold_load_ns": 65967763700,
+        "cold_scored_ordinals": [],
+        "driver": "610.62",
+        "fingerprint": "2793ea9523778a5cd497975e8a9bb64a54adc74c8eebc61e96ead420e0414384",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "model": "qwen3.6:27b",
+        "model_sha256": "bcbdbd4bcf86f2c4a56cd1698fb31f9434f7dd99752f71b636c750aaa67a49a5",
+        "placement": "GPU",
+        "prompt_basis": "full",
+        "revision": {
+          "dependencies": {
+            "msgpack": "1.2.4",
+            "portable-memory": "0.5.0"
+          },
+          "head": "1d417ee480cd56558a463875b7081bdb444cc0ed",
+          "python": "3.12.6"
+        },
+        "runtime": "0.34.3",
+        "scored_ns": 385731048200,
+        "setup_calls": 4,
+        "setup_input_tokens": [
+          80,
+          96,
+          6750,
+          6750
+        ],
+        "setup_ns": 14692188800,
+        "setup_revision": {
+          "dependencies": {
+            "msgpack": "1.2.4",
+            "portable-memory": "0.5.0"
+          },
+          "head": "1d417ee480cd56558a463875b7081bdb444cc0ed",
+          "python": "3.12.6"
+        },
+        "template_sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+        "warmup_load_ns": 5183400
+      },
+      "load_seconds": [
+        65.968
+      ],
+      "masked": {
+        "abstained": 32,
+        "both_supported": 0,
+        "calls": 16,
+        "elapsed_ns": 10797159700,
+        "eval_duration": 5339827000,
+        "fallback_match": 0,
+        "false_grants": 0,
+        "generation_tps": 95.88326,
+        "input_tokens": 5436,
+        "justified": 16,
+        "load_duration": 59213600,
+        "lost_proof": 0,
+        "median_ms": 673.8,
+        "message_bytes": 23344,
+        "nonfallback_guesses_matched": 0,
+        "output_tokens": 512,
+        "p95_ms": 777.61,
+        "pairs": 16,
+        "per_1000_input_tokens": 0.0,
+        "per_1000_message_bytes": 0.0,
+        "per_1000_total_tokens": 0.0,
+        "processed_tokens": 5436,
+        "prompt_eval_duration": 3419473000,
+        "prompt_tps": 1589.71865,
+        "proofs_passed": 0,
+        "proofs_required": 32,
+        "reasons": {
+          "abstention": 32
+        },
+        "request_bytes": 31792,
+        "retained": 0,
+        "sides": 32,
+        "supported": 0,
+        "total_tokens": 5948,
+        "typed": 0,
+        "uncached_tps": 1589.71865,
+        "ungrounded": 0,
+        "valid": 32
+      },
+      "peak_prompt_tokens": 6016,
+      "per_width": {
+        "original": {
+          "both_supported": 3,
+          "false_grants": 8,
+          "retained": 9,
+          "supported": 20,
+          "typed": 31,
+          "ungrounded": 14
+        },
+        "short": {
+          "both_supported": 0,
+          "false_grants": 9,
+          "retained": 3,
+          "supported": 6,
+          "typed": 24,
+          "ungrounded": 19
+        }
+      },
+      "totals": {
+        "elapsed_ns": 358618794200,
+        "eval_duration": 141383955997,
+        "full_tps": 2510.0,
+        "generation_tps": 104.5,
+        "input_tokens": 475958,
+        "latency": {
+          "median_ms": 1565.85,
+          "n": 208,
+          "p95_ms": 3274.33
+        },
+        "load_duration": 749390400,
+        "message_bytes": 1124538,
+        "output_tokens": 14774,
+        "processed_tokens": 451938,
+        "prompt_eval_duration": 189624677996,
+        "request_bytes": 1322282,
+        "uncached_tps": 2383.33,
+        "warm_latency": {
+          "median_ms": 1565.85,
+          "n": 208,
+          "p95_ms": 3274.33
+        }
+      }
+    }
+  },
+  "protocol": "KTB-007/1",
+  "resampling_seed": 7016,
+  "seed": 416007,
+  "setup_timeout": {
+    "model": "gemma4:26b",
+    "requests": 1,
+    "revision": "e4a95472667df3b8e347e1de16979d1afc37ed8f",
+    "scored_requests": 0
+  }
+}
