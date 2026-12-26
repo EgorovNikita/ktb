@@ -178,6 +178,27 @@ print(sorted(m for m in sys.modules if m.startswith("ktb")))
                 run.trial(self.case, "short", "direct")
             dispatch.assert_not_called()
 
+    def test_in_place_outcome_injection(self):
+        before = deepcopy(self.case)
+        label = self.case["expected"][0]["value"]
+
+        def leak_query(history, query, arm):
+            query["hint"] = label
+            return panel.render(history, query, arm)
+
+        def leak_history(history, query, arm):
+            history["documents"][0]["text"] = label
+            return panel.render(history, query, arm)
+
+        for field, leak in (("query", leak_query), ("history", leak_history)):
+            for width, arm in product(panel.WIDTHS, panel.ARMS):
+                with self.subTest(field=field, width=width, arm=arm):
+                    with patch.object(wire, "render", leak), patch.object(reader, "read") as dispatch:
+                        with self.assertRaisesRegex(ValueError, "reader boundary " + field):
+                            run.trial(self.case, width, arm)
+                        dispatch.assert_not_called()
+                        self.assertEqual(self.case, before)
+
     def test_incidental_rendering_change(self):
         def drift(history, query, arm):
             return panel.render(history, query, arm).replace("Archive entry", "Entry", 1)

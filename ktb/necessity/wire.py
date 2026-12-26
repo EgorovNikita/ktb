@@ -80,22 +80,25 @@ def prompts(worlds, path, width, arm):
     names = aliases(worlds[0]["history"], width)
     mapping = visible(names, arm)
     need(len(set(mapping.values())) == len(names), "non-bijective labels")
-    messages = []
+    # Freeze both inputs before rendering. Preserve object order for the direct wire.
+    expected_header = TASK + "\nFormat\n" + LEGENDS[arm]
+    frozen = []
     for world in worlds:
-        history, query = world["history"], world["query"]
+        history = world["history"]
         need(names == aliases(history, width), "alias drift")
         data = rename(history, names)
-        message = render(data, query, arm)
+        frozen.append((compact(data), pack(data), pack(world["query"]), CODECS[arm].encode(data)))
+
+    messages = []
+    for raw, expected_history, expected_query, expected_payload in frozen:
+        message = render(decode(raw), decode(expected_query), arm)
         header, rest = message.split("\nHistory\n")
         payload, question = rest.split("\nQuery\n")
         # Inspect the actual dispatch text, including material outside the JSON.
-        need(header == TASK + "\nFormat\n" + LEGENDS[arm], "reader boundary header")
-        need(question == pack(query), "reader boundary query")
-        restored = CODECS[arm].receive(payload)
-        need(
-            pack(restored) == pack(data) and payload.encode() == CODECS[arm].encode(data),
-            "reader boundary history",
-        )
+        need(header == expected_header, "reader boundary header")
+        need(question == expected_query, "reader boundary query")
+        need(payload.encode() == expected_payload, "reader boundary history")
+        need(pack(CODECS[arm].receive(payload)) == expected_history, "reader boundary history")
         messages.append(message)
     wire_path = coordinate(path, arm)
     masked = project(messages, wire_path)
