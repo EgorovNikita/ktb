@@ -175,7 +175,24 @@ def slices(rows):
 
 def csv_bytes(records):
     out = io.StringIO()
-    writer = csv.DictWriter(out, fieldnames=records[0].keys(), lineterminator="\n")
+    leading = [
+        key
+        for key in (
+            "panel",
+            "profile",
+            "codec",
+            "reader",
+            "change",
+            "axis",
+            "op",
+            "candidate",
+            "baseline",
+            "cost",
+        )
+        if key in records[0]
+    ]
+    columns = leading + sorted(records[0].keys() - set(leading))
+    writer = csv.DictWriter(out, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
     writer.writerows(records)
     return out.getvalue().encode()

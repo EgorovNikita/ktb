@@ -56,7 +56,7 @@ def plan(seed):
         "gzip": {"mtime": 0, "os": 3, "levels": [1, 6, 9]},
         "limit_bytes": LIMIT,
         "batching": "one packet per distinct history within each block",
-        "reader_path": "symbolic after software decoding; stock only on labelled, stock and safe elsewhere",
+        "reader_path": "symbolic after software decoding. Stock only on labelled, stock and safe elsewhere",
         "population": "pilot and crossed cells"
         if seed == 416005
         else "public transfer within known templates",

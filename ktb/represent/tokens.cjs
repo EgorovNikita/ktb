@@ -11,4 +11,3 @@ for (const name of ["o200k_base","cl100k_base"]) {
     result[name] = inputs.map(text => enc.encode(text, [], []).length);
 }
 process.stdout.write(JSON.stringify(result));
-

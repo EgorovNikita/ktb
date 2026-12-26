@@ -237,6 +237,7 @@ class Codec:
             raise ValueError(f"invalid packet: {e}") from e
 
     def send(self, data):
+        validate(data)
         blob = self.encode(data)
         text = base64.b64encode(blob) if self.binary else blob
         decoded = self.receive(text.decode())
