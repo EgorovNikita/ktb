@@ -90,4 +90,4 @@ jobs:
           (root / "manifest.json").write_bytes(manifest(root))
           PY
           if python -B -m ktb.compat verify "$plan" "$out" 2>"$RUNNER_TEMP/rejection-011"; then exit 1; fi
-          grep -F 'changed trials.jsonl' "$RUNNER_TEMP/rejection-011"
+          printf '%s\n' 'FAIL changed trials.jsonl' | cmp - "$RUNNER_TEMP/rejection-011"

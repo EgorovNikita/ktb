@@ -3,6 +3,7 @@
 import os
 import subprocess
 import sys
+import time
 from contextlib import contextmanager
 from hashlib import sha256
 from pathlib import Path
@@ -14,11 +15,29 @@ from .wire import encode
 
 
 @contextmanager
+def _workspace():
+    directory = TemporaryDirectory()
+    try:
+        yield directory.name
+    finally:
+        # Windows can briefly retain the child's cwd after process exit.
+        # Retry only sharing violations. Surface persistent cleanup failures.
+        for attempt in range(6):
+            try:
+                directory.cleanup()
+                break
+            except OSError as exc:
+                if getattr(exc, "winerror", None) != 32 or attempt == 5:
+                    raise
+                time.sleep(0.01 * 2**attempt)
+
+
+@contextmanager
 def _worker(role):
     keep = {"PATH", "SYSTEMROOT", "WINDIR", "LANG", "LC_ALL", "PATHEXT"}
     env = {k: v for k, v in os.environ.items() if k.upper() in keep}
     script = Path(__file__).with_name("worker.py").resolve()
-    with TemporaryDirectory() as work:
+    with _workspace() as work:
         env.update(TMP=work, TEMP=work, TMPDIR=work)
         with subprocess.Popen(
             [sys.executable, "-I", "-B", "-X", "pycache_prefix=" + str(Path(work) / "empty"),
@@ -35,12 +54,18 @@ def _worker(role):
 
             try:
                 yield call
-                process.stdin.close()
-                require(process.wait(timeout=20) == 0)
-                require(not process.stdout.read() and not process.stderr.read() and not any(Path(work).iterdir()))
             finally:
-                if process.poll() is None:
-                    process.kill()
+                # Early verification failures must also let the child exit on EOF.
+                try:
+                    process.stdin.close()
+                    require(process.wait(timeout=20) == 0)
+                except subprocess.TimeoutExpired:
+                    raise ValueError("worker timeout") from None
+                finally:
+                    if process.poll() is None:
+                        process.kill()
+                        process.wait()
+                require(not process.stdout.read() and not process.stderr.read() and not any(Path(work).iterdir()))
 
 
 def check_packet(history, query, packet):

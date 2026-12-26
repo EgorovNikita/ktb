@@ -2,6 +2,7 @@
 
 import json
 import os
+from contextlib import closing
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -68,7 +69,8 @@ def run(plan_path: Path, folder: Path):
         stage.mkdir()
         (stage / "design.json").write_bytes(original)
         _rows(stage / "cases.jsonl", cases)
-        _rows(stage / "trials.jsonl", measure(cases))
+        with closing(measure(cases)) as trials:
+            _rows(stage / "trials.jsonl", trials)
         result = summarize(cases, _trials(stage))
         (stage / "summary.json").write_bytes(line(result))
         require(plan_path.read_bytes() == original and not os.path.lexists(folder))
@@ -97,7 +99,8 @@ def verify(plan_path: Path, folder: Path):
     require((folder / "manifest.json").read_bytes() == initial)
     require((folder / "design.json").read_bytes() == original)
     _compare(folder, "cases.jsonl", cases)
-    _compare(folder, "trials.jsonl", measure(cases))
+    with closing(measure(cases)) as trials:
+        _compare(folder, "trials.jsonl", trials)
     result = summarize(cases, _trials(folder))
     _compare(folder, "summary.json", [result])
     require(manifest(folder) == initial == (folder / "manifest.json").read_bytes())

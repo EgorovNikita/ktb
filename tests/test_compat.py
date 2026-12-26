@@ -270,3 +270,58 @@ class Compatibility(unittest.TestCase):
                 reseal(report)
                 with self.subTest(field=field, value=corrupt), self.assertRaises(ValueError):
                     recount(folder)
+
+    def test_worker_workspace_sharing_violation(self):
+        from unittest.mock import patch
+
+        from ktb.compat.execute import _workspace
+
+        busy = PermissionError("locked")
+        busy.winerror = 32
+        with patch("ktb.compat.execute.TemporaryDirectory") as temp, \
+                patch("ktb.compat.execute.time.sleep") as sleep:
+            cleanup = temp.return_value.cleanup
+            cleanup.side_effect = [busy, busy, None]
+            with _workspace() as folder:
+                self.assertEqual(folder, temp.return_value.name)
+            self.assertEqual(cleanup.call_count, 3)
+            self.assertEqual(sleep.call_count, 2)
+            for error, attempts in [(busy, 6), (PermissionError("unrelated"), 1)]:
+                cleanup.reset_mock()
+                cleanup.side_effect = error
+                with self.assertRaises(PermissionError), _workspace():
+                    pass
+                self.assertEqual(cleanup.call_count, attempts)
+
+    def test_aborted_replay_closes_workers_before_return(self):
+        import os
+        import subprocess
+        import sys
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from ktb.compat.study import manifest
+
+        config = plan(211, 613, 1)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            scratch = root / "processes"
+            scratch.mkdir()
+            plan_path = root / "plan.json"
+            plan_path.write_bytes(line(config))
+            folder = root / "experiment"
+            folder.mkdir()
+            (folder / "design.json").write_bytes(line(config))
+            (folder / "cases.jsonl").write_bytes(b"".join(map(line, dataset(config))))
+            (folder / "trials.jsonl").write_bytes(line({"unexpected": "sensitive"}))
+            (folder / "summary.json").write_bytes(line({}))
+            (folder / "manifest.json").write_bytes(manifest(folder))
+            env = dict(os.environ, TEMP=str(scratch), TMP=str(scratch), TMPDIR=str(scratch))
+            result = subprocess.run(
+                [sys.executable, "-B", "-m", "ktb.compat", "verify", plan_path, folder],
+                env=env, capture_output=True, timeout=60,
+            )
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(result.stdout, b"")
+            self.assertEqual(result.stderr.splitlines(), [b"FAIL changed trials.jsonl"])
+            self.assertEqual(list(scratch.iterdir()), [])
