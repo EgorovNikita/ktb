@@ -1,7 +1,7 @@
 name: Verify KTB
 on:
   push:
-    branches: [ktb-009, ktb-010, ktb-011, main]
+    branches: [ktb-009, ktb-010, ktb-011, ktb-012, main]
   pull_request:
     branches: [main]
 permissions:
@@ -24,6 +24,14 @@ jobs:
           node --version
           npm ci --ignore-scripts --no-audit --no-fund
       - run: python check_release.py
+      - name: Replay bounded task reads and recount transcript classes
+        run: |
+          out="$RUNNER_TEMP/resume"
+          python -B -m ktb.resume --trace
+          python -B -m ktb.resume.study freeze "$out"
+          python -B -m ktb.resume.study run "$out" --seed 1347a201cb4c11bb907053ea5472d116
+          python -B -m ktb.resume.study verify "$out"
+          python -I -B controls/recount_resume.py "$out"
       - run: python -m unittest -q
       - name: Reproduce KTB-009 and reject an altered bound
         run: |

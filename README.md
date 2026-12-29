@@ -6,6 +6,40 @@ KTB is a collection of reproducible experiments with synthetic histories. A send
 
 [Run an experiment](#reproduce-the-comparison) · [Study a counterexample](SUFFICIENCY.md#distinguishing-examples) · [Inspect the model pilot](DIRECT_RESULTS.md) · [Cite KTB](CITATION.cff)
 
+## How much task history should a fresh reader get?
+
+Run with Python 3.12 from a checkout. A late receipt changes the answer
+about the same day from **prepare** to **stop**. Try changing the actor.
+
+```sh
+python -B -m ktb.resume --trace
+python -B -m ktb.resume --known-at 3 --actor jordan
+python -B -m ktb.resume.study freeze ../example
+python -B -m ktb.resume.study run ../example --seed 1347a201cb4c11bb907053ea5472d116
+python -B -m ktb.resume.study verify ../example
+python -I -B controls/recount_resume.py ../example
+```
+
+With a cold reader and 4096 bytes per question on this **development**
+grid, selecting one revision and fetching its evidence answered all 384
+questions exactly (64 complete six-answer vectors, 698 bytes on average).
+Full history under the same cap answered 232 (24 complete vectors).
+Uncapped full history answered all 384 at 5334 bytes on average.
+The targeted method needs a trusted selector and a second request for
+a visible card. To inspect the entire history, use the full method.
+
+Call `ktb.resume.trial(cards, q, method="target", budget=4096, mode="cold")`
+on a single task. Each card has rev, stage, goal, owner, source, since and
+seen. Supply as_of, known_at, actor, read, act and a journal mapping goals
+to pending or done in q. Use the answer only when missing is empty.
+Storage and preparation counters are private evaluator diagnostics.
+For the separate linear dependency profile, `ktb.resume.strict.solve` takes
+facts and queries as UTF-8 bytes under the [chain rules](COMPATIBILITY.md).
+
+See [the full protocol](RESUME.md) for reproduction, ambiguity bounds,
+uncertainty and limits. These synthetic programmatic reads cannot establish
+a minimum context size or predict language model behavior.
+
 ## A result you can reproduce
 
 A team records an earlier decision in March. Suppose you replace its exact registration date with a single bit saying whether it was recorded by March 10. How much does that cost in accuracy?
