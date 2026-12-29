@@ -6,6 +6,14 @@ KTB is a collection of reproducible experiments with synthetic histories. A send
 
 [Run an experiment](#reproduce-the-comparison) · [Study a counterexample](SUFFICIENCY.md#distinguishing-examples) · [Inspect the model pilot](DIRECT_RESULTS.md) · [Cite KTB](CITATION.cff)
 
+## Does an earlier review still apply?
+
+Run `python -B -m ktb.basis` with Git and Python 3.12. The
+[offline example](BASIS.md) changes a test in a disposable copy.
+It recovers the same approval, stops on a dirty checkout and requests
+a fresh test and review after commit. Reviews are synthetic. Even a
+match grants no write permission. PIM is optional.
+
 ## Returning after a plan change
 
 [Try a single cut with an offline stub or a local model](CUT_READER.md).

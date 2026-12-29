@@ -1,7 +1,7 @@
 name: Verify KTB
 on:
   push:
-    branches: [ktb-009, ktb-010, ktb-011, ktb-012, ktb-013, ktb-014, main]
+    branches: [ktb-009, ktb-010, ktb-011, ktb-012, ktb-013, ktb-014, ktb-015, main]
   pull_request:
     branches: [main]
 permissions:
