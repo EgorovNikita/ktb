@@ -8,6 +8,8 @@ KTB is a collection of reproducible experiments with synthetic histories. A send
 
 ## Returning after a plan change
 
+[Try a single cut with an offline stub or a local model](CUT_READER.md).
+
 Run `python -B -m ktb.continuation` to see a late withdrawal in a fresh process.
 The [sequential protocol](CONTINUATION.md) measures six reads including recovery.
 

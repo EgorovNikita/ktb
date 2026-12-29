@@ -1,7 +1,7 @@
 name: Verify KTB
 on:
   push:
-    branches: [ktb-009, ktb-010, ktb-011, ktb-012, ktb-013, main]
+    branches: [ktb-009, ktb-010, ktb-011, ktb-012, ktb-013, ktb-014, main]
   pull_request:
     branches: [main]
 permissions:
@@ -24,6 +24,7 @@ jobs:
           node --version
           npm ci --ignore-scripts --no-audit --no-fund
       - run: python check_release.py
+      - run: python -B -m ktb.cut_reader
       - name: Replay bounded task reads and recount transcript classes
         run: |
           out="$RUNNER_TEMP/resume"
