@@ -1,7 +1,7 @@
 name: Verify KTB
 on:
   push:
-    branches: [ktb-009, ktb-010, ktb-011, ktb-012, main]
+    branches: [ktb-009, ktb-010, ktb-011, ktb-012, ktb-013, main]
   pull_request:
     branches: [main]
 permissions:
@@ -32,6 +32,13 @@ jobs:
           python -B -m ktb.resume.study run "$out" --seed 1347a201cb4c11bb907053ea5472d116
           python -B -m ktb.resume.study verify "$out"
           python -I -B controls/recount_resume.py "$out"
+      - name: Check sequential reads after a plan change
+        run: |
+          out="$RUNNER_TEMP/continuation"
+          python -B -m ktb.continuation
+          python -B -m ktb.continuation.study freeze "$out" --pilot
+          python -B -m ktb.continuation.study run "$out" --pilot
+          python -B -m ktb.continuation.study check "$out" --pilot
       - run: python -m unittest -q
       - name: Reproduce KTB-009 and reject an altered bound
         run: |

@@ -6,6 +6,11 @@ KTB is a collection of reproducible experiments with synthetic histories. A send
 
 [Run an experiment](#reproduce-the-comparison) · [Study a counterexample](SUFFICIENCY.md#distinguishing-examples) · [Inspect the model pilot](DIRECT_RESULTS.md) · [Cite KTB](CITATION.cff)
 
+## Returning after a plan change
+
+Run `python -B -m ktb.continuation` to see a late withdrawal in a fresh process.
+The [sequential protocol](CONTINUATION.md) measures six reads including recovery.
+
 ## How much task history should a fresh reader get?
 
 Run with Python 3.12 from a checkout. A late receipt changes the answer

@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [tool.setuptools]
-packages = ["ktb", "ktb.represent", "ktb.direct", "ktb.necessity", "ktb.sufficiency", "ktb.transfer", "ktb.compat", "ktb.resume", "review"]
+packages = ["ktb", "ktb.represent", "ktb.direct", "ktb.necessity", "ktb.sufficiency", "ktb.transfer", "ktb.compat", "ktb.resume", "ktb.continuation", "review"]
 
 [project.optional-dependencies]
 represent = ["msgpack==1.2.4", "portable-memory==0.5.0"]
