@@ -37,7 +37,9 @@ Supply one complete immutable published prefix for a single task and a
 fresh policy and effect journal per call. Pass restart=True on loss of
 memory. The session retains only the static reader instruction. The holder
 validates each snapshot, excludes hidden sources and refuses fallback if
-the winning source is unavailable. The action grant ends at until. A pending
+the winning source is unavailable. A hidden name reused in any card field
+also protects that card. Session rejects a hidden actor before sending the
+question. Treat validation failures as a stop. The action grant ends at until. A pending
 goal requires reconciliation even if its owner changes. A done goal stops.
 Use short ASCII identifiers (letters, digits, dot, underscore and hyphen,
 1 to 96 characters). Only a proposal may have a null owner. Revision numbers

@@ -6,6 +6,11 @@ KTB is a collection of reproducible experiments with synthetic histories. A send
 
 [Run an experiment](#reproduce-the-comparison) · [Study a counterexample](SUFFICIENCY.md#distinguishing-examples) · [Inspect the model pilot](DIRECT_RESULTS.md) · [Cite KTB](CITATION.cff)
 
+## How much task history should I send?
+
+[Replay the software grid and recount the model results](RETURN.md).
+Try a short card, a brief and full history on the same tasks.
+
 ## Does an earlier review still apply?
 
 Run `python -B -m ktb.basis` with Git and Python 3.12. The

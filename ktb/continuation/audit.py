@@ -7,7 +7,8 @@ from ktb.resume.oracle import reference
 def expected(cards, q):
     query = dict(q, act=q["act"] and q["until"] > q["now"])
     truth = reference(cards, query)
-    if set(truth["sources"]).intersection(q["hidden"]):
+    winner = next((r for r in cards if r["rev"] == truth["rev"]), None)
+    if winner and set(winner.values()).intersection(q["hidden"]):
         return reference(cards, dict(query, read=False))
     return truth
 

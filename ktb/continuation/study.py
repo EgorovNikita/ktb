@@ -80,7 +80,7 @@ def check_frames(row, truth, prefix, query):
                     as_of=query["as_of"], known_at=query["known_at"])
     if not sent or line(sent[0]) != line(question):
         raise ValueError("question mismatch")
-    allowed = [c for c in prefix if c["source"] not in query["hidden"]]
+    allowed = [c for c in prefix if set(query["hidden"]).isdisjoint(c.values())]
     if row["method"] == "handoff":
         allowed = sorted(allowed, key=lambda c: -c["rev"])[:4]
     visible = [c for c in allowed if c["seen"] <= query["known_at"] and c["since"] <= query["as_of"]]

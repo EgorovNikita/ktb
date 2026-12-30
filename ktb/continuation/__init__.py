@@ -84,9 +84,9 @@ def _gate(cards, q):
                 _name(card[key])
     if hidden:
         current = engine._current(cards, query)
-        if current and current["source"] in hidden:
+        if current and not hidden.isdisjoint(current.values()):
             query["read"] = False  # Never fall back to a superseded approval.
-        cards = [c for c in cards if c["source"] not in hidden]
+        cards = [c for c in cards if hidden.isdisjoint(c.values())]
     query["act"] &= q["now"] < q["until"]
     return cards, query
 
@@ -106,6 +106,8 @@ class Session:
         if restart:
             self._schema = None
         prefix, q = _gate(cards, query)
+        # The question itself names the actor. Never send a protected alias.
+        _require(q["actor"] not in query["hidden"])
         if self.method == "index":
             row = _indexed(prefix, q, self.budget, mode)
         else:

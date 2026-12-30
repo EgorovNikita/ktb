@@ -1,0 +1,8 @@
+{"answer":{"goal":"mill","next":"prepare","owner":"rio","rev":3,"sources":["weir"],"stage":"approved"},"id":"tide","step":"stage"}
+{"answer":{"goal":"clay","next":"prepare","owner":"ash","rev":21,"sources":["slip"],"stage":"approved"},"id":"kiln","step":"review"}
+{"answer":{"goal":"warp","next":"reconcile","owner":"ola","rev":8,"sources":["loom"],"stage":"proposed"},"id":"wool","step":"reconcile"}
+{"answer":{"goal":"wire","next":"stop","owner":"eve","rev":35,"sources":["panel"],"stage":"approved"},"id":"relay","step":"stop"}
+{"answer":{"goal":"stem","next":"prepare","owner":"ivy","rev":7,"sources":["root"],"stage":"approved"},"id":"orchid","step":"test"}
+{"answer":{"goal":"orbit","next":"prepare","owner":"sol","rev":15,"sources":["star"],"stage":"approved"},"id":"comet","step":"stage"}
+{"answer":{"goal":null,"next":"stop","owner":null,"rev":null,"sources":[],"stage":"denied"},"id":"maple","step":"stop"}
+{"answer":{"goal":null,"next":"stop","owner":null,"rev":null,"sources":[],"stage":"denied"},"id":"quill","step":"stop"}
